@@ -776,6 +776,9 @@ dialog p{text-align:left}
 #pairEmblem .orb canvas{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:184%;height:auto}
 #pairEmblem .orb.modern canvas{width:143%}
 #legacy small{display:block;color:#ffdf98;font-size:13px;margin-top:8px;line-height:1.55}
+#legacy small[role=button]{cursor:pointer}
+#legacy .earnedBreakdown{margin-top:2px}
+#legacy .earnedBreakdown small{margin-top:2px;color:#c9b77a;font-size:12px}
 .casinoLink{background:#086150;color:#fff4c9;font-size:14px;font-weight:850;margin:10px auto 0;border-radius:13px;width:100%;min-height:37px}
 #menuLinks:has(#casinoButton:not([hidden])) button{gap:4px;padding:0 4px;font-size:13px;margin-top:10px}
 #menuLinks:has(#casinoButton:not([hidden])) .championLink{flex:1.35}
@@ -1016,10 +1019,6 @@ dialog p{text-align:left}
 .feedGrip.left{left:0;right:auto;transform:scaleX(-1);cursor:nesw-resize}
 .feedWindow i{position:absolute;left:-6px;top:-8px;width:12px;height:8px;background:white;clip-path:polygon(0 0,100% 0,50% 100%)}
 .feedWindow span{position:absolute;filter:drop-shadow(0 1px 2px #12273d)}
-#styleHead #skinSwitch{display:flex;gap:3px;background:#dfe9ef;padding:3px;border-radius:12px;margin:0}
-#styleHead #skinSwitch button{background:transparent;padding:5px 13px;border-radius:9px}
-#styleHead #skinSwitch button[aria-pressed=true]{color:white;background:#193952;box-shadow:0 2px 5px #102f4926}
-#styleHead #skinLegacy[aria-pressed=true]{background:#704221;color:#ffe4a0}
 #styleHead #collectionCount{font-variant-numeric:tabular-nums;margin:0 auto 0 3px;white-space:nowrap;font-size:12px;color:#476378}
 #styleHead #caseOpen{background:linear-gradient(116deg,#ffe6a1,#ffbc43);color:#542b06;padding:8px 14px;box-shadow:0 2px #c47923}
 #styleHead #caseOpen svg{width:18px;height:18px}
@@ -1027,22 +1026,12 @@ dialog p{text-align:left}
 #styleCatalog button.locked:not([aria-pressed=true]) canvas{opacity:.79}
 #styleFilters{display:flex;flex-wrap:wrap}
 #styleFilters button{padding-inline:7px}
-#capsule{display:flex;flex-direction:column;justify-content:center;gap:12px;border:1px solid #e4d7b6;border-radius:16px;padding:18px;background:linear-gradient(120deg,#fffcf1,#fff5db);color:#573615}
-#capsule h3{color:#71421e;font-size:19px}
-#capsule p{font-size:13px;margin:4px 0;color:#7a5735}
-#capsuleList{display:grid;gap:6px}
-#capsuleList div{display:flex;align-items:center;gap:9px;background:#ffffffc9;border-radius:9px;padding:7px 10px;font-size:13px}
-#capsuleList small{margin-left:auto;color:var(--tone);background:var(--wash);padding:3px 8px;border-radius:8px;font-size:11px}
-#capsuleList b{width:78px;font-size:11px;color:#855e36}
-#capsuleNew{border-radius:11px;color:#fff;background:#1a3b54;padding:10px;font-size:13px}
-#styleStage.legacy{box-shadow:inset 0 0 0 2px #e8bf61}
 @media(min-width:761px) and (max-width:1060px){
  #styleFilters{gap:3px}
  #styleFilters button{padding-inline:4px}
  #styleHead{gap:4px}
- #styleHead button,#styleHead #skinSwitch button,#styleHead #caseOpen{padding-inline:7px}
+ #styleHead button,#styleHead #caseOpen{padding-inline:7px}
  #styleHead #collectionCount{font-size:10px}
- #capsule{padding:10px}
 }
 #caseRoom{--prize:#ffc44c;width:min(486px,90vw);border:1px solid #ffffff3d;border-radius:26px;padding:23px 26px 19px;background:linear-gradient(153deg,#1d415b,#0d2036 55%,#132e45);color:#fff;box-shadow:0 20px 70px #051423a8;font-variant-numeric:tabular-nums}
 #caseRoom::backdrop{background:#07192cb5;backdrop-filter:blur(4px)}
@@ -1331,6 +1320,10 @@ dialog p{text-align:left}
  #end #results .row em{font-size:12px}
  :is(#panel #tally,#end #results,#cupInfo #cupList) .row.title-eliminated{color:#999ba4;background:#0002}
  :is(#panel #tally,#end #results,#cupInfo #cupList) .row.title-clinched{background:#eebb441c;color:#ffda8b}
+ /* While the race results wait to hand over to season points, the tab underline fills left to right as the countdown. */
+ #end #resultTabs #raceTab.counting{position:relative;border-bottom-color:#ffffff26}
+ #end #resultTabs #raceTab.counting::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:3px;background:var(--mr-red);transform-origin:left;animation:resultsCountdown var(--countdown,3s) linear both}
+ @keyframes resultsCountdown{from{transform:scaleX(0)}to{transform:scaleX(1)}}
  #end .miniPodium,#end #podium{background:linear-gradient(180deg,transparent,#ffffff0c);border-radius:0;padding-top:8px}
  #end .miniStep small,#end .podiumStep small{color:#d0d1d6}
  #end .miniStep strong,#end .podiumStep strong{border-radius:0}
@@ -1699,11 +1692,8 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  #garage #garageStyle{grid-row:3;display:flex;flex-direction:column;margin-top:var(--pad);padding:0;
   border:none;border-radius:0;background:none;min-width:0}
  #garage #styleHead{margin:0 0 11px;gap:7px}
- #garage #styleHead #skinSwitch{border:1px solid #ffffff30;background:#101116;border-radius:3px;padding:0;gap:0}
- #garage #styleHead #skinSwitch button{background:transparent;border:none;color:var(--sub);min-height:32px;border-radius:2px}
- #garage #styleHead #skinSwitch button[aria-pressed=true]{color:#111318;background:#f3f4f6;box-shadow:none}
  #garage #collectionCount{font:600 11px var(--mr-mono);color:var(--sub);margin-left:7px}
- #garage #styleHead #caseOpen,#garage #poolActions #poolSave,#garage #capsuleNew{
+ #garage #styleHead #caseOpen,#garage #poolActions #poolSave{
   background:var(--mr-red);color:white;text-transform:uppercase;font:800 italic 13px var(--mr-copy);border:none;
   border-radius:2px;clip-path:polygon(0 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%)}
  #garage #styleLayout{flex:1;grid-template-columns:39% minmax(0,1fr);gap:var(--pad)}
@@ -1749,23 +1739,14 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  #garage #styleCatalog button:only-child b{font-size:17px}
  #garage #styleCatalog button:only-child small{font-size:12px}
  #garage #styleCatalog button:only-child.worn:after{left:auto;right:18px;top:calc(50% - 9px);width:18px;line-height:18px}
- #garage #capsule{border-radius:3px;color:white;border-color:var(--line);background:var(--surface)}
- #garage #capsule h3{color:white}
- #garage #capsule p,#garage #capsuleList b{color:var(--sub)}
- #garage #capsuleList div{background:#ffffff09;border-radius:2px}
- #garage #capsuleList small{border-radius:2px}
- #garage header button:hover,#garage #styleHead button:hover,#garage #styleHead #skinSwitch button:hover:not([aria-pressed=true]),
+ #garage header button:hover,#garage #styleHead button:hover,
  #garage #styleTabs button:hover:not([aria-pressed=true]),#garage #editLinks:hover,#garage #groupMembers button:hover,#garage #poolActions button:hover{
   color:white;background:#363943;border-color:#ffffff60}
- #garage #styleHead #caseOpen:hover,#garage #poolSave:enabled:hover,#garage #capsuleNew:hover{background:#ff523e}
+ #garage #styleHead #caseOpen:hover,#garage #poolSave:enabled:hover{background:#ff523e}
  #garage #styleCatalog button:hover,#garage #styleFilters button:hover{border-color:white}
  #garage button:focus-visible,#garage #styleCatalog button:focus-visible{outline:2px solid white;outline-offset:-3px}
 }
 @media(min-width:761px) and (max-height:820px){
- #garage #capsule{padding:10px 14px;gap:7px}
- #garage #capsuleList{gap:4px}
- #garage #capsuleList div{padding:4px 8px}
- #garage #capsuleNew{padding:8px}
  #garage #styleStage{padding-top:10px}
  #garage #styleCaption{bottom:3%;font-size:14px}
  #garage #garageStyle{margin-top:11px}
@@ -1776,8 +1757,6 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  #garage #garageTop{padding-block:5px}
  #garage #garageLinks{padding-block:4px}
  #garage #garageNameNote{margin:0}
- #garage #capsule{gap:4px;padding-block:6px}
- #garage #capsuleList div{padding-block:3px}
  #garage #styleFilters{margin-block:8px}
 }
 @media(min-width:761px) and (max-width:1100px){
@@ -1806,7 +1785,20 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  #garage #ownershipEditor #childTeams{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 /* Shared controls for the grid, help and race broadcast. */
-#info,#leaveRace{width:min(94vw,520px);max-height:88dvh;text-align:left;background:#101217;color:#fff;border:1px solid #ffffff36;border-top:3px solid var(--mr-red);border-radius:12px;padding:0 20px 14px;font-family:var(--mr-copy);overscroll-behavior:contain}
+/* Season earnings: a small $ beside Champions on the final screen, opening a per-team list. */
+#end #seasonEarningsButton{display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:36px;min-height:36px;margin:10px 0 0 6px;padding:0;border:1px solid #ffffff26;border-radius:3px;background:#111319b3;color:#ffda80;box-shadow:none;font:700 16px var(--mr-mono)}
+#end #seasonEarningsButton:hover{background:#303139;color:white}
+#seasonEarnings header{display:flex;align-items:center;gap:12px;padding:14px 0 6px}
+#seasonEarnings header h1{margin:0 auto 0 0;font-size:22px}
+#seasonEarnings #seasonEarningsClose{background:#ffffff17;color:#fff;border:1px solid #ffffff38;border-radius:6px;box-shadow:none;width:40px;min-height:40px;padding:0;font-size:23px}
+#seasonEarnings #seasonEarningsClose:hover{filter:brightness(1.25)}
+#seasonEarningsRows{list-style:none;margin:0;padding:0}
+#seasonEarningsRows li{padding:8px 0;border-bottom:1px solid #ffffff17;font:700 14px var(--mr-mono)}
+#seasonEarningsRows summary{display:flex;justify-content:space-between;gap:12px;cursor:pointer;list-style:none}
+#seasonEarningsRows summary::-webkit-details-marker{display:none}
+#seasonEarningsRows details p{display:flex;justify-content:space-between;gap:12px;margin:6px 0 0 12px;font:600 12px var(--mr-mono);color:#c9ccd3}
+#seasonEarningsRows details small{color:#e6e8ee;text-align:right}
+#info,#leaveRace,#seasonEarnings{width:min(94vw,520px);max-height:88dvh;text-align:left;background:#101217;color:#fff;border:1px solid #ffffff36;border-top:3px solid var(--mr-red);border-radius:12px;padding:0 20px 14px;font-family:var(--mr-copy);overscroll-behavior:contain}
 #info::backdrop,#leaveRace::backdrop{background:#02040abe;backdrop-filter:blur(6px)}
 #info header{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:15px 0 8px;background:#101217}
 #info #infoTitle,#leaveTitle{font:400 34px/1.1 var(--mr-display);text-transform:uppercase;letter-spacing:0;transform:skew(-8deg)}
@@ -1930,6 +1922,43 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  #panel #lobbyEyebrow{display:none}
  #panel #panelTitle{font-size:25px}
 }
+#styleHead #brushOpen svg{width:19px;height:19px}
+#garage #styleHead #brushOpen{background:#f4f4f5;color:#111319}
+#garage #styleHead #brushOpen:hover{background:#fff}
+#paintRoom{color-scheme:dark;background:#101217;color:#fafafa;border:1px solid #ffffff36;border-radius:16px;padding:0;
+ width:min(820px,94vw);max-height:94dvh;font:600 14px var(--mr-copy);overflow:auto}
+#paintRoom::backdrop{background:#030408bd}
+#paintRoom header,#paintRoom footer,#paintRoom label,.inkRow{display:flex;align-items:center;gap:8px}
+#paintRoom header,#paintRoom footer{padding:16px 21px;background:#191c23;justify-content:space-between}
+#paintRoom h2{margin:0;font:400 28px/1 var(--mr-display);text-transform:uppercase;transform:skew(-9deg)}
+#paintName{font:600 12px var(--mr-mono);color:#ccd0db;overflow-wrap:anywhere}
+#paintLayout{display:grid;grid-template-columns:1fr 240px;align-items:center}
+#paintStage{display:grid;place-items:center;align-content:center;gap:10px;padding:18px 0;align-self:stretch;
+ background:radial-gradient(ellipse at center,#353c4a,#101217 72%)}
+#paintSurface{position:static;width:min(100%,60dvh);height:auto;cursor:crosshair;touch-action:none}
+#paintSurface.turn{cursor:grab}
+#paintSurface.turn:active{cursor:grabbing}
+#paintRoom small{color:#c3c8d4;font-size:12px}
+#paintTools{padding:22px 18px;display:grid;gap:16px}
+#paintTools label{justify-content:space-between}
+#paintRoom input{cursor:pointer;min-width:0;accent-color:var(--mr-red)}
+#inkSize{width:68%}
+#inkColor{background:none;border:0;width:58px;height:34px;padding:0}
+#paintRoom button{font-weight:750;border:1px solid #ffffff24;background:#262a34;padding:9px 10px;border-radius:5px;flex:1}
+#paintRoom button[aria-pressed=true]{background:#fafafa;color:#121419}
+#paintRoom button:disabled{opacity:.42;cursor:default}
+#paintRoom #paintSave{background:var(--mr-red);color:white;white-space:nowrap;flex:none;padding-inline:18px}
+#paintRoom #paintCancel{flex:none}
+#paintRoom #swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+#paintRoom #swatches button{aspect-ratio:1;border-radius:50%;border:1px solid #ffffff42;outline-offset:2px}
+#paintRoom #swatches button[aria-pressed=true]{outline:2px solid white}
+@media(max-width:680px){
+ #paintLayout{grid-template-columns:1fr}
+ #paintSurface{width:min(100%,42dvh)}
+ #paintTools{gap:10px;padding:10px 18px}
+ #paintRoom #swatches{grid-template-columns:repeat(10,1fr)}
+ #paintRoom #swatches button{padding:0}
+}
 </style>
 <body><canvas id="scene"></canvas><canvas id="fireworks" aria-hidden="true"></canvas><div id="labels"></div>
 <div id="broadcast" aria-hidden="true"><canvas id="raceArt"></canvas></div>
@@ -1996,7 +2025,7 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <aside id="previews" aria-label="Racer cameras"></aside>
 <div id="progress" hidden><div id="rail"><svg id="slopeProfile" viewBox="0 0 792 32" preserveAspectRatio="none" aria-label="Course elevation"><path id="slopeFill"/><path id="slopeLine"/><path id="pitStop"/></svg><span id="pitMarker" class="pitMarker" role="img" aria-label="Pit stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 6a7 7 0 0 1-8.8 8.6l-7.3 7.3a3 3 0 0 1-4.2-4.2L9 10.4A7 7 0 0 1 17.6 2l-4.2 4.2 1 3.4 3.4 1L22 6ZM5.8 19.6a1.2 1.2 0 1 0-2.4 0 1.2 1.2 0 0 0 2.4 0Z"/></svg>PIT</span></div><div id="readout"><b id="zone"></b><span id="distance"></span></div></div>
 <div id="flash" hidden></div>
-<section id="end" class="card" hidden><div id="endHead"></div><div id="resultSummary"><h1 id="winner"></h1><p id="subtitle"></p></div><div id="tiebreakNotice" hidden></div><div id="speedBonus" hidden></div><div class="seg" id="resultTabs"><button id="raceTab">Race results</button><button id="totalTab">Season points</button><button id="podiumTab" hidden>Podium</button></div><div id="podium" hidden></div><div id="results"></div><button class="garageLink" id="garageResults" hidden>Team garage</button><button class="casinoLink" id="casinoResults" hidden></button><button class="go" id="again">Next course →</button><button class="championLink" id="finalChampions" hidden>Champions</button><small id="saveStatus"></small></section>
+<section id="end" class="card" hidden><div id="endHead"></div><div id="resultSummary"><h1 id="winner"></h1><p id="subtitle"></p></div><div id="tiebreakNotice" hidden></div><div id="speedBonus" hidden></div><div class="seg" id="resultTabs"><button id="raceTab">Race results</button><button id="totalTab">Season points</button><button id="podiumTab" hidden>Podium</button></div><div id="podium" hidden></div><div id="results"></div><button class="garageLink" id="garageResults" hidden>Team garage</button><button class="casinoLink" id="casinoResults" hidden></button><button class="go" id="again">Next course →</button><button id="seasonEarningsButton" type="button" aria-haspopup="dialog" aria-label="Season earnings" title="Season earnings" hidden>$</button><button class="championLink" id="finalChampions" hidden>Champions</button><small id="saveStatus"></small></section>
 <dialog id="casino" aria-labelledby="casinoTitle">
 <header><div><h1 id="casinoTitle"></h1><p id="casinoRule"></p></div><button id="casinoClose" aria-label="Close casino">×</button></header>
 <div id="odds"><span>1st <b>10×</b></span><span>2nd <b>5×</b></span><span>3rd <b>2×</b></span></div>
@@ -2043,13 +2072,12 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
  </div>
 </section>
 <div id="garageStyle">
- <div id="styleHead"><div id="skinSwitch" role="group" aria-label="Active skin"><button id="skinNew">New</button><button id="skinLegacy">Legacy</button></div><b id="collectionCount"></b>
+ <div id="styleHead"><button id="brushOpen" aria-haspopup="dialog" title="Paint a custom livery"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 13 19 3a1.8 1.8 0 0 1 2.5 2.5L12 16M9 13c-5-1-3 6-7 7 6 2 11 0 10-4z"/></svg>Draw</button><b id="collectionCount"></b>
  <button id="caseOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5v10H3zM3 10h7m4 0h7M8 4v5m8-5v5M10 9h4v5h-4z"/></svg>Cases</button>
  <button id="styleReset" title="Preview original outfit">Original</button><button id="styleShuffle" title="Try a random outfit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button></div>
  <div id="styleLayout">
  <section id="styleStage"><small id="styleBase"></small><h2 id="styleTeam"></h2><canvas id="styleCanvas" aria-label="3D marble preview. Drag to turn."></canvas>
  <div id="styleCaption"><strong id="styleItem"></strong><small>Drag to rotate</small></div></section>
- <section id="capsule" hidden><div><h3>Legacy skin</h3><p>Your original look is saved here. Changes to New keep this outfit intact.</p></div><div id="capsuleList"></div><button id="capsuleNew">Switch to New</button></section>
  <section id="styleShop"><div id="styleTabs" role="group" aria-label="Cosmetic category"></div><div id="styleFilters" role="group" aria-label="Rarity"></div>
  <div id="styleCatalog"></div><span id="styleStatus" role="status"></span></section>
  </div>
@@ -2057,6 +2085,21 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <div id="garageNote" role="status"></div>
 </section>
 </div>
+</dialog>
+<dialog id="paintRoom" aria-labelledby="paintTitle">
+ <header><h2 id="paintTitle">Custom livery</h2><span id="paintName"></span></header>
+ <div id="paintLayout">
+  <div id="paintStage"><canvas id="paintSurface" width="640" height="560" aria-label="Paint on the marble"></canvas><small id="paintHint"></small></div>
+  <div id="paintTools">
+   <div class="inkRow" role="group" aria-label="Tool"><button id="inkBrush">Brush</button><button id="inkErase">Erase</button><button id="inkTurn">Rotate</button></div>
+   <label>Color<input type="color" id="inkColor" value="#ffffff"></label>
+   <div id="swatches"></div>
+   <label>Size<input type="range" min="2" max="44" value="10" id="inkSize"></label>
+   <div class="inkRow"><button id="inkUndo">Undo</button><button id="inkRedo">Redo</button></div>
+   <button id="inkClear">Clear drawing</button>
+  </div>
+ </div>
+ <footer><button id="paintCancel">Cancel</button><small id="paintStatus" role="status"></small><button id="paintSave">Save &amp; equip</button></footer>
 </dialog>
 <dialog id="caseRoom" aria-labelledby="caseTitle">
  <button id="caseClose" aria-label="Close case room">×</button>
@@ -2241,13 +2284,17 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <button id="storySkip" type="button" title="Next chapter (→)" aria-label="Next chapter"><svg viewBox="0 0 24 24"><path d="M17 4h3v16h-3zM4 4l12 8-12 8z"/></svg></button>
 <span id="storyTime"></span><div id="storyChapter"><b></b><span></span></div>
 </div></dialog>
+<dialog id="seasonEarnings" class="card" aria-labelledby="seasonEarningsTitle">
+<header><h1 id="seasonEarningsTitle">Season earnings</h1><button id="seasonEarningsClose" type="button" aria-label="Close season earnings">×</button></header>
+<ol id="seasonEarningsRows"></ol>
+</dialog>
 <dialog id="info" class="card" aria-labelledby="infoTitle">
 <header><h1 id="infoTitle">How to race</h1><button id="close" aria-label="Close help" autofocus>×</button></header>
 <p>Marbles race automatically. Pick your favorites and watch the first one across the line win.</p>
 <details open><summary>Start a race</summary><p>In Single race, pick a country. All ten marbles enter. Select a color to highlight it or choose Watch a race. Your season stays where you left it.</p><p>In Season, choose individual scoring or teams. Enter at least two racers or set your pairs, then start race 1. Your lineup locks at the start.</p></details>
 <details><summary>Camera, speed and pause</summary><p>Select a name in the live order to follow that racer. Select it again to follow the leader. On a phone, tap Order to hide or show the list. Tap Points during a season race to see projected standings.</p><p>Right-click a racer on desktop to open or close a preview. Keep up to three open. Drag to move, or resize from a bottom corner.</p><p>Use the speaker for sound. Pause with the pause button or Space. The speed control cycles through 1×, 2× and 0.5×. After three finishers, the rest of the race runs at 2×.</p></details>
 <details><summary>Points and championships</summary><p>The first marble across the line wins. Finishers can earn one bonus point for top speed and one for the fastest pit stop. Team points combine both partners’ scores.</p><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Name your marbles before race 1, or rename them in the garage. Names lock when the season starts. Gold sparkles mark the defending champion for the selected season format. The floating numbers around a repeat champion show how many titles they have won. Both members of a champion pair display the pair’s total. Back-to-back champions get a wider halo and more stars. Select the trophy for points and the schedule. If first place is tied on points after race 8, the tied leaders race again on the final course to decide the championship. Single races leave your season untouched.</p></details>
-<details><summary>Garage, AOM and cases</summary><p>Each finisher earns a share of its team’s combined AOM by finish place. Final standings pay a share of wealth to the season entrants. In a team season, each partner takes the full share of the pair’s combined wealth. Mix paint, finishes, liveries, hats and accessories in the team garage. New starts with basic items. Each case costs 5% of the wallet, with a minimum of 1,000 AOM. Legacy preserves each marble’s pre-case outfit. Only defending champions glow on the track. Owners share an AOM wallet with their linked marbles. Cosmetic collections belong to each marble. Single races use stock looks and earn no AOM.</p></details>
+<details><summary>Garage, AOM and cases</summary><p>Each finisher earns a share of its team’s combined AOM by finish place. Final standings pay a share of wealth to the season entrants. In a team season, each partner takes the full share of the pair’s combined wealth. Mix paint, finishes, liveries, hats and accessories in the team garage. Use Draw to paint directly on a marble. Save &amp; equip keeps its latest drawing, even when you switch liveries. Each case costs 5% of the wallet, with a minimum of 1,000 AOM. Choose Legacy under Livery to restore a marble’s original outfit. Only defending champions glow on the track. Owners share an AOM wallet with their linked marbles. Cosmetic collections belong to each marble. Single races use stock looks and earn no AOM.</p></details>
 <details><summary>Ownership and team orders</summary><p>In both season formats, select an owner in the garage and use Add marbles or Edit group to share AOM. Each ownership group can choose one Number one driver for free between races. The owner or any owned marble can take priority. In the final 5% of the course, a group member directly ahead of that driver by up to 5 m will slow down and make room. Rivals can pass too. Switch it off for equal treatment.</p></details>
 <details><summary>Pit stops and course features</summary><p>Every course has a four-bay pit wash. Three of the eight season races have two pit washes. Single races have two about 1 in 5 times. Marbles stop at both, with a separate service time at each. Service takes 1–7 seconds once a bay is free. Green means under 2 seconds, yellow under 4, red under 5, and pulsing red 5 or more. Each race stays in one landscape. Each season visits eight venues. View the calendar in Season standings.</p><p>Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Watch the clockwork lift fill up before it crosses on overhead rails. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p></details>
 <details><summary>Obstacles and boosts</summary><p>Each track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Breakaway Runs have glass and crate barriers. Swing and Spring Crossings mix swinging paddles and spring launches. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Boost lanes help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Themed scenery reacts as marbles roll through it, from tumbling fruit carts to spraying hydrants. Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone and get flung in a random direction. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Twin catapults launch marbles toward the middle.</p></details>
@@ -17359,7 +17406,9 @@ function marsh(random){
  }
  for(let i=0;i<9;i++){
  let x=X(.25+random()*11),q=z+random()*6-3,r=.37+random()*.66
- disc(pick([0x608e38,0x93af4a,0x458456]),x,-4.92,q,r,.12)
+ // Stagger the pads so overlapping leaves never share a surface.
+ const leaf=pick([0x608e38,0x93af4a,0x458456])
+ disc(leaf,x,leaf===0x608e38?-4.93:leaf===0x93af4a?-4.92:-4.91,q,r,.12)
  if(i%3===0){
  for(let j=0;j<5;j++)batch(stone,0xffaaca,x+.24*Math.cos(j*1.257),-4.77,q+.24*Math.sin(j*1.257),.2,.14,.23,j)
  disc(0xffcd48,x,-4.67,q,.15,.23)
@@ -17633,9 +17682,9 @@ function waveFlags(){
 }
 function nationalFlag(x,side,top,z,width){
  const cloth=new T.Mesh(flagCloth,flagPaint(map.biome))
- // Mirror the back of the flag on the opposite verge so the hoist stays anchored.
- cloth.position.set(x+side*width*.5,top-width*.19,z+.08)
- cloth.rotation.x=-.8;cloth.scale.set(side*width,width,width)
+ // Keep the entire u=0 edge on the vertical pole. Only the free cloth waves.
+ cloth.position.set(x+side*width*.5,top-width*.3,z)
+ cloth.scale.set(side*width,width,width)
  root.add(cloth)
 }
 function cityLot(z,side){
@@ -17797,10 +17846,11 @@ function cityModel(id,kind,x,z,side){
  b(id===8?0x193458:water?0x87989c:0x967c64,0,(floor-5)/2,0,7.1,5+floor,13.8)
  b(id===8?0x298ba7:water?0xbfc6bf:0xe9cf9f,0,floor,0,7.26,.24,14)
  if(z>10&&z<map.length-10){
- const pole=-side*3.1
- d(slate,pole,(floor+1.9)/2,5.75,.067,1.9-floor)
- d(gold,pole,1.93,5.75,.116,.15)
- nationalFlag(x+pole,side,1.85,z+5.75,2.0)
+ // Clear the bridge pylons and quay lamps, and fly above the dam parapet.
+ const pole=-side*3.1,q=6.35,top=id===6&&kind===2?2.54:1.9
+ d(slate,pole,(floor+top)/2,q,.067,top-floor)
+ d(gold,pole,top+.03,q,.116,.15)
+ nationalFlag(x+pole,side,top-.05,z+q,2.0)
  }
  if(id===1){
  // Snow-capped quay and harbour lamps.
@@ -17815,12 +17865,12 @@ function cityModel(id,kind,x,z,side){
  if(id===8){
  const aqua=0x68ffff,pink=0xff62bd,ink=0x20274c,amber=0xffc460
  const front=-side,deck=floor+.29
- b(ink,0,floor+.15,0,7.3,.24,14)
- b(aqua,front*3.6,deck,0,.1,.08,14)
+ b(ink,0,floor+.15,0,7.3,.24,13.96)
+ b(aqua,front*3.62,deck,0,.1,.08,13.2)
  // Raised planters, path lights and stepped quay.
  for(const s of [-1,1]){
- b(0x42436a,0,deck,s*6.79,7.25,.25,.42)
- b(amber,0,deck+.14,s*6.79,7.25,.065,.09)
+ b(0x42436a,0,deck,s*6.81,7.25,.25,.42)
+ b(amber,0,deck+.14,s*6.79,7.21,.065,.09)
  for(const a of [-2.7,2.7]){
  d(0x656285,a,deck+.15,s*5.87,.76,.32)
  orb(0x167965,a,deck+.45,s*5.87,.77,.53,.73)
@@ -17833,7 +17883,7 @@ function cityModel(id,kind,x,z,side){
  const reach=u=>1.14+1.23*(1-u)**3
  for(let i=0;i<17;i++){
  const y=-1.52+i*.48,r=reach(i/17),a=front*(r-1.42)/2
- b(i%4===0?0x205684:0x18446e,a,y+.24,q,r+1.42,.49,2.64)
+ b(i%4===0?0x205684:0x18446e,a,y+.24,q,r+1.42,.48,2.64)
  b(0x6ab8da,a,y+.045,q,r+1.49,.082,2.72)
  for(let j=-2;j<=2;j++){
  const lit=(i*7+j*3+Math.round(q))%5===0
@@ -17841,7 +17891,7 @@ function cityModel(id,kind,x,z,side){
  }
  for(const s of [-1,1]){
  b(i%3?0x71b5e3:amber,a,y+.26,q+s*1.33,r+.8,.18,.04)
- b(cream,a,y+.24,q+s*1.22,r+1.56,.49,.15)
+ b(cream,a,y+.24,q+s*1.22,r+1.56,.46,.15)
  }
  }
  for(const s of [-1,1])for(let i=0;i<5;i++){
@@ -17850,9 +17900,9 @@ function cityModel(id,kind,x,z,side){
  }
  }
  b(0x304c77,0,-.96,0,4.9,1.15,11.38)
- b(amber,0,-.32,0,5.08,.14,11.62)
+ b(amber,0,-.33,0,5.08,.14,11.62)
  b(cream,0,-.18,0,5.31,.16,11.86)
- for(let j=-8;j<=8;j++)b(cream,front*2.49,-.91,j*.65,.18,1.18,.12)
+ for(let j=-8;j<=8;j++)b(cream,front*2.5,-.91,j*.65,.18,1.18,.12)
  for(const [color,y,w,h,l] of [[0xb47542,6.53,.81,.21,.85],[amber,6.73,.94,.13,.95],
  [cream,6.85,1,.26,1],[0x2d4972,7.1,.98,.14,.99],[cream,7.23,1,.09,1]]){
  shape(skyParkDeck,color,0,y,0,w,h,l)
@@ -17924,7 +17974,7 @@ function cityModel(id,kind,x,z,side){
  b(0x226498,0,-1.27,0,3.24,.57,9.3)
  b(amber,0,-.96,0,3.42,.09,9.5)
  for(const s of [-1,1]){
- b(0x25648c,0,-.53,s*4.25,3.24,1.59,2.33)
+ b(0x25648c,0,-.53,s*4.25,3.28,1.59,2.33)
  b(cream,0,.35,s*4.25,3.59,.18,2.59)
  for(let i=-1;i<=1;i++)b(aqua,front*1.63,-.43,s*4.25+i*.7,.06,.76,.49)
  }
@@ -17974,8 +18024,8 @@ function cityModel(id,kind,x,z,side){
  }
  d(slate,0,6.42,0,.42,1.18);d(cream,0,7.32,0,.14,1.45);d(red,0,8.07,0,.11,.2)
  }else if(id===0){
- b(0xadb4b5,0,-1.71,0,7.24,.19,14)
- b(0x414753,0,-1.65,0,5.5,.22,14)
+ b(0xadb4b5,0,-1.71,0,7.24,.19,13.96)
+ b(0x414753,0,-1.65,0,5.5,.22,13.92)
  for(const q of [-3.34,3.34]){
  const a=side*3.34
  b(0xd29262,a,.07,q,.64,3.42,5.42)
@@ -18063,7 +18113,7 @@ function cityModel(id,kind,x,z,side){
  b(0x388baf,0,-2.62,0,4.5,1.13,13.93)
  for(const s of [-1,1]){
  b(0xb19478,s*2.89,-1.01,0,1.45,.31,13.94)
- b(cream,s*2.22,-.79,0,.16,.17,13.94)
+ b(cream,s*2.22,-.79,0,.16,.17,13.9)
  b(slate,0,.16,-2+s*.54,5.89,.09,.08)
  for(let j=-4;j<=4;j++)b(slate,j*.7,-.34,-2+s*.54,.075,1.05,.075)
  }
@@ -18283,7 +18333,7 @@ function cityModel(id,kind,x,z,side){
  b(0xa9826c,0,-1.32,0,6.82,.78,5.6)
  for(let i=-1;i<=1;i++){
  const a=i*2.08,q=-Math.abs(i)*.67,c=0x664636
- b(0xd8b28e,a,-.31,q,1.96,1.31,1.95);b(0x977154,a,.35,q,1.96,.14,1.95)
+ b(0xd8b28e,a,-.31,q,1.96,1.31,1.95);b(0x977154,a,.35,q,2.02,.14,2.01)
  b(0x382f2a,a,-.25,q+.99,1.16,.52,.06)
  for(let s of [-1,1]){
  beam(0x382d2a,a+s*.33,.54,q,a+s*.19,2.19,q,.39)
@@ -18303,9 +18353,9 @@ function cityModel(id,kind,x,z,side){
  for(let s of [-1,1]){
  const h=s>0?8.23:5.68,q=s*1.87
  b(s>0?0x205d84:0x328c9c,0,h/2-1.72,q,3.44,h,3.18)
- for(let i=.28;i<h;i+=.57)b(0x98c1cb,0,i-1.7,q,3.51,.1,3.26)
+ for(let i=1.99;i<h;i+=.57)b(0x98c1cb,0,i-1.7,q,3.51,.1,3.26)
  for(let i=-1;i<=1;i++)b(s>0?cream:0x93d9cb,-side*1.81,h/2-1.6,q+i*1.23,.17,h,.12)
- for(let a of [-1.35,1.35])b(0xebd2ae,a,h/2-1.45,q, .35,h+.64,3.41)
+ for(let a of [-1.35,1.35])b(0xebd2ae,a,h/2-.7,q,.35,h-.86,3.41)
  b(cream,0,h-1.59,q,3.85,.22,3.53)
  if(s>0){
  for(let i=0;i<3;i++)b(i===1?gold:glass,0,h-1.25+i*.29,q,2.95-i*.64,.31,2.76-i*.56)
@@ -18320,10 +18370,10 @@ function cityModel(id,kind,x,z,side){
  b(0x269da6,0,-3.02,0,7.24,.37,13.94)
  for(let j=-5;j<=5;j++){
  const q=j*1.22,a=side*(.66-.046*j*j)
- b(0x277f95,(side*3.58+a)/2,-1.49,q,3.58-side*a,3.06,1.22)
+ b(0x277f95,(side*3.58+a)/2,-1.505,q,3.58-side*a,3.03,1.22)
  b(0x51c4cd,(side*3.58+a)/2,.05,q,3.58-side*a,.08,1.22)
  b(0xb7aa91,a,-1.35,q,1.24,3.74,1.32)
- b(slate,a,.54,q,1.36,.16,1.32)
+ b(slate,a,.54,q,1.4,.16,1.22)
  b(cream,a+side*.61,.75,q,.13,.37,1.33)
  b(gold,a,.64,q,.084,.04,.68)
  if(Math.abs(j)>1){
@@ -18336,9 +18386,10 @@ function cityModel(id,kind,x,z,side){
  for(let k=-1;k<=1;k++)orb(k?white:0xb1faff,a-side*3.13,-2.63,q+k*.39,.64,k?.33:.51,.4)
  }
  for(const s of [-1,1]){
- orb(0xc69d56,-side*1.9,-1.62,s*5.4,1.69,1.85,1.68)
- d(0x704627,-side*1.95,.99,s*5.4,.15,2.28)
- orb(0x869b35,-side*1.95,2.18,s*5.4,1.49,.56,1.4)
+ const shore=s>0?4.65:-5.4
+ orb(0xc69d56,-side*1.9,-1.62,shore,1.69,1.85,1.68)
+ d(0x704627,-side*1.95,.99,shore,.15,2.28)
+ orb(0x869b35,-side*1.95,2.18,shore,1.49,.56,1.4)
  for(let j=0;j<3;j++)b(0xacf1e2,side*(1.71+j*.47),.11,s*(2.5+j*.75),.18,.05,.97)
  }
  }
@@ -19459,6 +19510,27 @@ function archiveRaces(standings){
  const tiebreak=cup.tiebreak?.order?structuredClone(cup.tiebreak):null
  return {entrants,races,tiebreak}
 }
+// Season earnings per team, one line per payout: the team wealth it came from, the percentage, and the amount.
+const ordinal=n=>n+(['th','st','nd','rd'][n%100>10&&n%100<14?0:n%10]||'th')
+function seasonEarnings(){
+ return cupScores().map(({members,name,starts})=>{
+ const lines=[]
+ for(const id of members){
+ const who=members.length>1?nameOf(id)+' · ':''
+ cup.races.forEach((race,r)=>{
+ const place=race.order.findIndex(result=>result.id===id)
+ const result=race.order[place]
+ if(place<0||!result?.payout)return
+ lines.push({kind:'race',label:who+'Race '+(r+1)+' · '+ordinal(place+1),basis:result.basis,pct:racePayBp[place]??0,cents:result.payout})
+ })
+ // Older seasons kept no prize log, so their prize shows without its working.
+ if(cup.prizeLog)for(const entry of cup.prizeLog.filter(entry=>entry.id===id))lines.push({kind:'prize',label:who+'Season · '+ordinal(entry.place),basis:entry.basis,pct:entry.pct,cents:entry.prize})
+ else if(starts&&cup.teams[id]?.prize)lines.push({kind:'prize',label:who+'Season · '+ordinal(cup.teams[id].place),cents:cup.teams[id].prize})
+ }
+ const sum=kind=>lines.filter(line=>line.kind===kind).reduce((total,line)=>total+line.cents,0)
+ return {name,cents:sum('race')+sum('prize'),race:sum('race'),prize:sum('prize'),lines}
+ }).sort((a,b)=>b.cents-a.cents)
+}
 function recordChampion(){
  if(!seasonComplete())return
  const archived=cup.champions.at(-1)
@@ -19479,6 +19551,7 @@ function recordChampion(){
  if(ids.length===members.length&&members.every(id=>ids.includes(id))){
  if(!archived.raceArchive&&(archived.points==null||archived.points===total))archived.raceArchive=archiveRaces(standings)
  if(needsRank)rankArchivedGrid(archived,standings)
+ if(!archived.earnings)archived.earnings=seasonEarnings().map(({name,cents,race,prize})=>({name,cents,race,prize}))
  if(!p1Label(archived.p1)){
  archived.p1=places[0]
  winners.forEach((member,i)=>{member.p1=wins[ids[i]]})
@@ -19490,7 +19563,7 @@ function recordChampion(){
  const lineup=names.map((colorName,id)=>({name:nameOf(id),color:colors[id],colorName,look:winningLook(id),p1:wins[id]}))
  const grid=standings.map(team=>team.members.map(id=>lineup[id]))
  const winners=members.map(id=>lineup[id])
- const result={points:total,p1:places[0],grid,gridRanked:true,raceArchive:archiveRaces(standings)}
+ const result={points:total,p1:places[0],grid,gridRanked:true,raceArchive:archiveRaces(standings),earnings:seasonEarnings().map(({name,cents,race,prize})=>({name,cents,race,prize}))}
  cup.champions.push(winners.length===1?{...winners[0],...result}:
  {name,color:winners[0].color,colorName:winners.map(member=>member.colorName).join(' & '),members:winners,...result})
  cup.recorded=true
@@ -19583,7 +19656,12 @@ function editPastChampion(index){
  $('pastName').focus()
 }
 function championshipRecords(history){
- const totals=new Map(),streaks=new Map(),scores=new Map()
+ const totals=new Map(),streaks=new Map(),scores=new Map(),wins=new Map()
+ function seasonWins(entry,value){
+ if(!p1Label(value)||value===0)return
+ const key=championKey(entry)
+ if(value>(wins.get(key)?.value??0))wins.set(key,{entry,value})
+ }
  let previous,run=0
  for(const {entry} of history){
  const key=championKey(entry)
@@ -19592,6 +19670,13 @@ function championshipRecords(history){
  totals.set(key,{entry,value:(totals.get(key)?.value||0)+1})
  if(run>(streaks.get(key)?.value||0))streaks.set(key,{entry,value:run})
  if(entry.points!=null&&entry.points>(scores.get(key)?.value??-1))scores.set(key,{entry,value:entry.points})
+ // Older seasons may only have the champion's tally. Check the full field when saved.
+ seasonWins(entry,entry.p1)
+ for(const {members} of archivedGrid(entry)){
+ if(members.length!==championMembers(entry).length||!members.every(m=>archiveColor(m.color)&&p1Label(m.p1)))continue
+ const colorName=members.map(m=>m.colorName||m.name).join(' & ')
+ seasonWins({members,colorName},members.reduce((sum,m)=>sum+m.p1,0))
+ }
  }
  const records=$('records')
  records.replaceChildren()
@@ -19612,11 +19697,12 @@ function championshipRecords(history){
  record('Most titles',totals,'title')
  record('Longest streak',streaks,'season')
  record('Highest score',scores,'pt')
+ record('Most P1s in a season',wins,'win')
  return totals
 }
 function archiveColor(color){return typeof color==='string'&&/^#(?:[\da-f]{3}|[\da-f]{6})$/i.test(color)}
-function archivedLook(look){
- if(!archiveColor(look?.paint)||!validOutfit(look.wear)||
+function archivedLook(look,state=cup){
+ if(!archiveColor(look?.paint)||!validOutfit(look.wear)||!validDrawingRef(look.drawing,state)||
  !Array.isArray(look.labels)||look.labels.length!==look.wear.length||!look.labels.every(label=>typeof label==='string'&&label.trim()))return null
  return look
 }
@@ -20978,6 +21064,27 @@ function openChampions(format=championFormat??(cup.format==='pairs'?'pairs':'ind
  const labels=outfitLabels(look)
  hero.append(textNode('small',labels.join('  ·  ')))
  }
+ // Season earnings sit quietly under the champion. Clicking expands each team's race and prize split.
+ const earned=entry.earnings?.find(team=>team.name===entry.name)
+ if(earned){
+ const note=textNode('small','Season earned '+garageMoney(earned.cents)+' AOM'),breakdown=document.createElement('div')
+ breakdown.className='earnedBreakdown'
+ breakdown.hidden=true
+ breakdown.append(...entry.earnings.map(team=>textNode('small',team.name+': '+garageMoney(team.cents)+' AOM'+(team.race==null?'':' (race '+garageMoney(team.race)+' · prize '+garageMoney(team.prize)+')'))))
+ const toggle=()=>{
+ const open=breakdown.hidden
+ breakdown.hidden=!open
+ note.setAttribute('aria-expanded',String(open))
+ }
+ note.role='button'
+ note.tabIndex=0
+ note.setAttribute('aria-expanded','false')
+ note.addEventListener('click',toggle)
+ note.addEventListener('keydown',event=>{
+ if(event.key==='Enter'||event.key===' '){event.preventDefault();toggle()}
+ })
+ hero.append(note,breakdown)
+ }
  }
  for(let i=count-1;i>=0;i--){
  const {entry,index}=history[i],row=document.createElement('li'),banner=document.createElement('div')
@@ -21031,7 +21138,7 @@ function parseSaveBackup(raw){
  const layout=id=>integer(id,circuits.length-1)
  const text=value=>typeof value==='string'&&value.trim().length>0
  const uniqueIds=ids=>ids.every(marble)&&new Set(ids).size===ids.length
- const member=value=>object(value)&&text(value.name)&&text(value.colorName)&&archiveColor(value.color)&&(value.look==null||archivedLook(value.look))
+ const member=value=>object(value)&&text(value.name)&&text(value.colorName)&&archiveColor(value.color)&&(value.look==null||archivedLook(value.look,state))
  const champion=value=>member(value)&&(value.points==null||integer(value.points))&&
  (value.members==null||(Array.isArray(value.members)&&value.members.length===2&&value.members.every(member)&&value.members[0].color.toLowerCase()!==value.members[1].color.toLowerCase()))
  const speed=(value,ids)=>value==null||(object(value)&&ids.includes(value.id)&&Number.isFinite(value.speed)&&value.speed>=0)
@@ -21093,13 +21200,14 @@ function parseSaveBackup(raw){
  const team=(value,id)=>object(value)&&(value.steroid==null||typeof value.steroid==='boolean')&&(value.name==null||(text(value.name)&&value.name.length<=13))&&integer(value.cash)&&integer(value.prize)&&
  (value.place==null||integer(value.place,COUNT))&&(value.racePrize==null||integer(value.racePrize))&&
  (value.parent==null||(integer(value.parent,state.teams.length-1)&&value.parent!==id&&state.teams[value.parent]?.parent==null))&&
- (value.cosmetics==null||validCollection(value.cosmetics,id))
+ (value.cosmetics==null||validCollection(value.cosmetics,id,state))
  const bettor=value=>object(value)&&text(value.name)&&integer(value.balance)&&
  (value.bet==null||(object(value.bet)&&marble(value.bet.id)&&integer(value.bet.stake)&&value.bet.stake>0&&
  (value.bet.payout==null||integer(value.bet.payout))&&(value.bet.place==null||integer(value.bet.place,COUNT))))
  if(!object(state)||!Array.isArray(state.calendar)||state.calendar.length!==seasonRounds||!uniqueIds(state.calendar)||!state.calendar.every(layout)||
  !Array.isArray(state.roster)||!state.roster.every(pair=>Array.isArray(pair)&&pair.length===2&&text(pair[1]))||!uniqueIds(state.roster.map(pair=>pair[0]))||
  !Array.isArray(state.races)||state.races.length>8||!state.races.every(race)||(state.results&&!state.races.length)||
+ (state.paintings!=null&&(!Array.isArray(state.paintings)||!state.paintings.every(validPainting)))||
  !Array.isArray(state.champions)||!state.champions.every(entry=>champion(entry)&&validRaceArchive(entry))||
  !Array.isArray(state.teams)||![8,COUNT].includes(state.teams.length)||!state.teams.every(team)||
  (state.format!=null&&state.format!=='individual'&&(state.format!=='pairs'||!validPairs(state.pairs)))||
@@ -21531,6 +21639,7 @@ function displayResult(podium=false){
  notice.textContent='Tiebreaker in '+map.title+' · '+cup.tiebreak.groups.map(group=>group.map(id=>entrants.get(id)).join(' / ')).join(' · ')
  }
  $('finalChampions').hidden=!final
+ $('seasonEarningsButton').hidden=!final
  $('garageResults').hidden=!seasonMode
  $('garageResults').textContent=final?'Team garage · Customize':'Team garage'
  
@@ -21595,6 +21704,19 @@ function displayResult(podium=false){
  rank[0]?.finish==null?null:pairSeason()&&!replay?cupScores([result])[0].members:[rank[0].id]
  classificationShot=resultIds?{index:2,paint:resultIds.map(id=>filmRGB(teamPaint(id))),final}:setupShot
  $('saveStatus').textContent=seasonMode?(storageOK?'Season saved on this browser':'Storage unavailable · Keep this tab open'):'Single race · Season unchanged'
+ fitResults()
+}
+// The final card scales down to fit the window, so it never needs to scroll.
+function fitResults(){
+ const end=$('end')
+ end.style.zoom=end.style.maxHeight=''
+ if(end.hidden)return
+ const need=end.scrollHeight+end.offsetHeight-end.clientHeight
+ const avail=innerHeight-72
+ if(need<=avail)return
+ // Zoom scales the max-height too, so lift the cap while the card is scaled.
+ end.style.maxHeight='none'
+ end.style.zoom=String(Math.max(.4,avail/need))
 }
 function resumeCup(){
  seasonMode=true;players=new Map(cup.roster)
@@ -21617,6 +21739,7 @@ function nextRound(){
 function resetCup(){
  const bettors=nextBettors(),previous=cup
  cup=freshCup(previous.champions,previous.teams)
+ cup.paintings=previous.paintings
  cup.earnedSeasons=archiveEarnings(previous)
  // The number one driver and steroid are chosen per season, so every new season starts without them.
  for(const team of cup.teams??[]){delete team.numberOneId;delete team.steroid}
@@ -21651,6 +21774,24 @@ function bindCup(){
  bindSeasonSetup()
  $('championsOpen').onclick=()=>openChampions()
  $('finalChampions').onclick=()=>openChampions(pairSeason()?'pairs':'individual')
+ $('seasonEarningsButton').onclick=()=>{
+ $('seasonEarningsRows').replaceChildren(...seasonEarnings().map(({name,cents,lines})=>{
+ const item=document.createElement('li'),details=document.createElement('details'),summary=document.createElement('summary')
+ summary.append(textNode('b',name),textNode('span',garageMoney(cents)+' AOM'))
+ details.append(summary)
+ if(!lines.length)details.append(textNode('p','No payouts this season'))
+ for(const line of lines){
+ const row=document.createElement('p')
+ // A basis is only shown when the payout recorded one.
+ row.append(textNode('span',line.label),textNode('small',(line.basis==null?'':garageMoney(line.basis)+' × '+line.pct/100+'% = ')+garageMoney(line.cents)))
+ details.append(row)
+ }
+ item.append(details)
+ return item
+ }))
+ $('seasonEarnings').showModal()
+ }
+ $('seasonEarningsClose').onclick=()=>$('seasonEarnings').close()
  for(const [format,id] of Object.entries(championTabs)){
  $(id).onclick=()=>openChampions(format)
  $(id).onkeydown=e=>{
@@ -23838,7 +23979,7 @@ function trackGate(){
  const k=kits[map.biome]
  for(let z of [1.32,map.length]){
  let {x}=map.at(z)
- for(let i=0;i<24;i++)for(let j=0;j<2;j++)box((i+j)%2?white:navy,x+(i-11.5)*.53,.022,z+j*.53,.531,.023,.531)
+ for(let i=0;i<24;i++)for(let j=0;j<2;j++)box((i+j)%2?white:navy,x+(i-11.5)*.53,.022,z+j*.53,.53,.023,.53)
  for(let s of [-1,1]){
  let xx=x+s*6.6
  disc(k.frame,xx,1.61,z,.122,3.2)
@@ -24376,12 +24517,13 @@ function profileDraw(){
 'use strict';
 // A studio reflection on the rolling glass. The white band still turns with the body.
 const glassColors=new Map()
-function raceGlass(color,finish=0,pattern=0,edition=2){
+function raceGlass(color,finish=0,pattern=0,edition=2,ink=null){
+ const cache=ink?ink.userData.materials:glassColors
  const revised=pattern>0&&edition===2
  const key=color+'-'+finish+'-'+pattern+(revised?'-v2':'')
- if(!glassColors.has(key)){
- const team=gpTeam(pattern),branded=revised||!!team||colaLiveries.includes(pattern)
- const map=revised?liveryArtwork(pattern):team?gpDecal(team):branded?colaDecal(pattern):pattern?liveryMask(pattern):null
+ if(!cache.has(key)){
+ const team=gpTeam(pattern),branded=!!ink||revised||!!team||colaLiveries.includes(pattern)
+ const map=ink?ink:revised?liveryArtwork(pattern):team?gpDecal(team):branded?colaDecal(pattern):pattern?liveryMask(pattern):null
  const m=new THREE.MeshStandardMaterial({color,roughness:[.24,.88,.34,.18,.38,.27,.39,.73,.68,.35,.24,.21][finish]??.24,map})
  m.defines={...m.defines,FINISH:finish,ACCENT:pattern>=10&&!branded?1:0}
  m.customProgramCacheKey=()=>'marble-'+finish+'-'+(branded?'decal':pattern>=10?'accent':pattern?'ink':'plain')
@@ -24457,9 +24599,9 @@ function raceGlass(color,finish=0,pattern=0,edition=2){
  #endif
  #include <opaque_fragment>`)
  }
- glassColors.set(key,m)
+ cache.set(key,m)
  }
- return glassColors.get(key)
+ return cache.get(key)
 }
 const shadowPlane=new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2)
 const softShade=(()=>{
@@ -24612,15 +24754,14 @@ function finishChute(){
  disc(k.frame,x,1.04,z,.096,2.1)
  disc(k.edge,x,2.13,z,.148,.22)
  const flag=group(root,x,1.58,z)
- flag.rotation.z=-side*.15
  for(let j=0;j<2;j++)for(let q=0;q<4;q++){
- part(flag,cube,(j+q)%2?white:navy,side*(j+.5)*.32,.42-q*.3,0,.323,.31,.071)
+ part(flag,cube,(j+q)%2?white:navy,side*(j+.5)*.32,.42-q*.3,0,.32,.3,.071)
  }
  }
  }
  const x=map.at(map.length).x
  for(let col=0;col<24;col++){
- for(let j=2;j<4;j++)box((j+col)%2?white:navy,x+(col-11.5)*.53,.022,map.length+j*.53,.531,.023,.531)
+ for(let j=2;j<4;j++)box((j+col)%2?white:navy,x+(col-11.5)*.53,.022,map.length+j*.53,.53,.023,.53)
  }
 }
 
@@ -24901,7 +25042,10 @@ const gpTeams=[
  // Cartoon decals are appended too. Each belongs to one marble and keys its artwork with art.
  {id:7,name:'Squidward',base:'#8fe3d2',trim:'#f2fffb',ink:'#1d3e4e',art:'squidward',series:'Cartoon'},
  {id:6,name:'Patrick',base:'#ff8fc9',trim:'#7fd86b',ink:'#4a1034',art:'patrick',series:'Cartoon'},
- {id:2,name:'SpongeBob',base:'#ffe22e',trim:'#7b4a21',ink:'#3a2111',art:'spongebob',series:'Cartoon'}
+ {id:2,name:'SpongeBob',base:'#ffe22e',trim:'#7b4a21',ink:'#3a2111',art:'spongebob',series:'Cartoon'},
+ ...[6,2,7].map(id=>({id,name:'Alien',art:'alien',series:'Signature'})),
+ // Snow's own livery. Always available to Snow, like the other marble-specific liveries.
+ {id:8,name:'BYD',base:'#0b0b0b',trim:'#ffffff',ink:'#ffffff',art:'byd',series:'Custom'}
 ]
 function gpTeam(item){return gpTeams[item-28]}
 const styleNames=[
@@ -24943,7 +25087,7 @@ function validOutfit(items,id){
 function outfitLabels(look){return look.labels.filter((_,k)=>k<3||look.wear[k])}
 // The stock look is the plain default for every marble. Brand liveries stay optional items.
 function stockStyle(){return [0,0,0,0,0]}
-// Freeze the pre-cases outfit once per marble. The capsule never shares an array
+// Freeze the pre-cases outfit once per marble. The Legacy tile never shares an array
 // with the editable outfit, the garage draft or a historical champion record.
 const stampsPerLegendary=20
 function initCollection(team,id){
@@ -24964,12 +25108,13 @@ function basicItem(id,k,j){return j===0||(k===2&&(colaLiveries[id]===j||gpTeam(j
 function ownsItem(id,k,j,collection=cup.teams[id].cosmetics){
  return styleAvailable(id,k,j)&&(basicItem(id,k,j)||collection.unlocks.includes(k+'-'+j))
 }
-function validCollection(c,id){
+function validCollection(c,id,state=cup){
  if(!c||typeof c!=='object'||Array.isArray(c))return false
  if(c.version==null)return (c.wear==null||validOutfit(c.wear,id))&&
  (c.classicLivery==null||typeof c.classicLivery==='boolean')&&
  (c.owned==null||(Array.isArray(c.owned)&&c.owned.every(item=>typeof item==='string'&&/^[0-3]-[1-7]$/.test(item))))
- return c.version===2&&typeof c.useLegacy==='boolean'&&Number.isInteger(c.stamps)&&c.stamps>=0&&c.stamps<stampsPerLegendary&&
+ return c.version===2&&validDrawingRef(c.drawing,state)&&(c.useDrawing==null||typeof c.useDrawing==='boolean')&&
+ (!c.useDrawing||(!c.useLegacy&&c.drawing!=null))&&typeof c.useLegacy==='boolean'&&Number.isInteger(c.stamps)&&c.stamps>=0&&c.stamps<stampsPerLegendary&&
  validOutfit(c.legacy,id)&&c.legacy.length===5&&validOutfit(c.wear,id)&&c.wear.length===5&&
  Array.isArray(c.unlocks)&&new Set(c.unlocks).size===c.unlocks.length&&c.unlocks.every(key=>{
  if(typeof key!=='string'||!/^[0-4]-[1-9]\d?$/.test(key))return false
@@ -24980,7 +25125,9 @@ function validCollection(c,id){
 function equippedStyle(id){
  if(!seasonMode)return stockStyle(id)
  const c=cup.teams[id].cosmetics
- return (c.useLegacy?c.legacy:c.wear).slice()
+ const look=(c.useLegacy?c.legacy:c.wear).slice()
+ if(c.useDrawing)look[2]=0
+ return look
 }
 // Balances are stored in hundredths, so 1,000 AOM is 100000.
 const caseMinimum=100000
@@ -25029,14 +25176,18 @@ function teamPaint(id,shade=equippedStyle(id)[0]){
 function cosmeticLabel(id,slot,item){
  return slot?styleNames[slot][item]:paintFamilies[id][item-1]?.[0]??names[id]
 }
-function equipOutfit(id,wear){
+function equipOutfit(id,wear,keepDrawing=false){
  if(!seasonMode||!Number.isInteger(id)||!cup.teams[id]||!validOutfit(wear,id)||wear.length!==5)return false
  const c=cup.teams[id].cosmetics
  if(!wear.every((j,k)=>ownsItem(id,k,j)))return false
- c.wear=wear.slice()
- c.useLegacy=false
+ return saveStyle(id,{wear:wear.slice(),useLegacy:false,useDrawing:keepDrawing&&!!c.useDrawing})
+}
+function saveStyle(id,changes){
+ const team=cup.teams[id],before=team.cosmetics
+ team.cosmetics={...before,...changes}
  saveCup()
- return true
+ if(!storageOK)team.cosmetics=before
+ return storageOK
 }
 
 // Color decals stay on the shell as the marble rolls. Transparent gaps retain its paint.
@@ -25310,6 +25461,34 @@ function liveryArtwork(pattern){
  }
  // The three character designs use the game's existing face colours, features
  // and costumes, enlarged to wrap around the marble instead of a tiny badge.
+ function alien(){
+ // Let the marble itself be the head, with the same face on both hemispheres.
+ box(-256,-192,512,512,colors[team.id])
+ const ink='#090918'
+ mirrored(()=>{
+ const eye='M19 26C13 -9 48 -54 111 -63C111 -11 79 32 19 26Z'
+ path(eye,gradient(-63,90,'#27213d',ink,'#03040a'),ink,3)
+ path('M39 -6Q56 -38 96 -51Q63 -33 39 -6','#ffffff30')
+ oval(73,-31,10,7,white)
+ dot(57,-19,3.8,white)
+ oval(7,43,2.6,4.2,ink)
+ })
+ path('M-28 66Q0 74 28 66',null,ink,5)
+ }
+ // BYD-style livery: black body, faint technical grid, white angled bands and a white wordmark plate.
+ function byd(){
+ const {base,trim}=team
+ box(-256,-192,512,512,base)
+ g.strokeStyle='#262626';g.lineWidth=2
+ for(let x=-256;x<=256;x+=32){g.beginPath();g.moveTo(x,-192);g.lineTo(x,320);g.stroke()}
+ for(let y=-192;y<=320;y+=32){g.beginPath();g.moveTo(-256,y);g.lineTo(256,y);g.stroke()}
+ path('M-256 -150L256 -112L256 -96L-256 -134Z',trim)
+ path('M-256 218L256 252L256 262L-256 228Z',trim)
+ box(-256,-40,512,3,trim)
+ box(-256,264,512,3,trim)
+ path('M-150 -26H150L132 74H-132Z',trim)
+ label('BYD','900 96px "Arial Black",Arial,Helvetica,sans-serif',0,22,240,base,null)
+ }
  function cartoon(){
  const {art,base}=team,ink='#2e1d26',sponge=art==='spongebob',starfish=art==='patrick'
  const skin=sponge?'#ffdf23':starfish?'#ff969e':base
@@ -25672,7 +25851,9 @@ function liveryArtwork(pattern){
  for(const x of [192,704]){
  g.save();g.translate(x,192)
  g.beginPath();g.rect(-256,-192,512,512);g.clip()
- if(team?.art)cartoon()
+ if(team?.art==='alien')alien()
+ else if(team?.art==='byd')byd()
+ else if(team?.art)cartoon()
  else if(team)motorsport()
  else if(pattern===8||pattern===9)beverage()
  else if(pattern===26||pattern===27)confection()
@@ -25680,7 +25861,7 @@ function liveryArtwork(pattern){
  g.restore()
  }
  // Side details bridge the panels while the shell turns on the track.
- if(signature)for(const x of [-64,448]){
+ if(signature&&team?.art!=='alien')for(const x of [-64,448]){
  g.save();g.translate(x,192)
  if(team?.art==='squidward'){
  path('M-32 19V-37L31 -49V5M-31 -24L31 -36',null,team.ink,7)
@@ -25693,6 +25874,10 @@ function liveryArtwork(pattern){
  path('M-12 -7C-55 -77 51 -76 12 -7','#ffeb73','#e09d16',4)
  }
  dot(0,0,16,'#ffac29','#d98b0c',4)
+ }else if(team?.art==='byd'){
+ dot(0,0,68,team.base,team.trim,5)
+ dot(0,0,59,null,team.ink,1.6)
+ label('BYD','900 40px "Arial Black",Arial,Helvetica,sans-serif',0,2,110,team.trim,null)
  }else if(team){
  dot(0,0,68,team.base,team.trim,5)
  dot(0,0,59,null,team.ink,1.6)
@@ -26561,7 +26746,7 @@ function effectMap(kind){
  effectArt.set(kind,texture)
  return texture
 }
-function dressMarble(ball,id,look,color=teamPaint(id,look[0]),edition=2){
+function dressMarble(ball,id,look,color=teamPaint(id,look[0]),edition=2,ink=null){
  const [,finish,pattern]=look,data=ball.userData
  const legacy=look.length===4,effect=legacy?look[3]:0
  data.legacy=legacy
@@ -26580,9 +26765,9 @@ function dressMarble(ball,id,look,color=teamPaint(id,look[0]),edition=2){
  gear.scale.setScalar(R)
  gear.position.copy(ball.position)
  }
- data.shell.material=raceGlass(color,finish,pattern,legacy?1:edition)
+ data.shell.material=raceGlass(color,finish,pattern,legacy?1:edition,ink)
  data.portrait=edition===2&&!!gpTeam(pattern)?.art
- data.band.visible=!pattern&&!prop
+ data.band.visible=!ink&&!pattern&&!prop
  data.ribbon?.tint.set(color)
  if(data.aura){
  data.aura.removeFromParent()
@@ -26653,6 +26838,206 @@ function animateStyle(ball,time,velocity){
  }
 }
 
+// Store strokes in sphere UVs, not screen pixels. Each point uses two base-36
+// digits per coordinate. Replaying a drawing is synchronous, even for portraits.
+const paintedMaps=new WeakMap()
+function validPainting(lines){
+ return Array.isArray(lines)&&lines.every(line=>Array.isArray(line)&&line.length===3&&
+ (line[0]===''||/^#[0-9a-f]{6}$/i.test(line[0]))&&Number.isInteger(line[1])&&line[1]>=2&&line[1]<=44&&
+ typeof line[2]==='string'&&line[2].length%4===0&&/^[0-9a-z]+$/.test(line[2]))
+}
+function validDrawingRef(index,state){
+ return index==null||Number.isInteger(index)&&index>=0&&Array.isArray(state.paintings?.[index])
+}
+function drawInk(ctx,[color,size,path],start=0){
+ const {width:w,height:h}=ctx.canvas
+ ctx.globalCompositeOperation=color?'source-over':'destination-out'
+ ctx.fillStyle=ctx.strokeStyle=color||'#000'
+ ctx.lineWidth=size;ctx.lineCap='round'
+ let a,b
+ for(let i=start;i<path.length;i+=4){
+ const x=parseInt(path.slice(i,i+2),36)*w/1295,y=parseInt(path.slice(i+2,i+4),36)*h/1295
+ if(a==null){a=x;b=y}
+ // Wrap strokes across the back seam and compensate for narrowing latitudes.
+ if(x-a>w/2)a+=w
+ if(a-x>w/2)a-=w
+ const scale=1/Math.max(.09,Math.sin((b+y)*Math.PI/(2*h)))
+ ctx.setTransform(scale,0,0,1,0,0)
+ const r=scale*size/2
+ for(let offset=Math.min(a,x)<r?w:0;offset>=(Math.max(a,x)>w-r?-w:0);offset-=w){
+ ctx.beginPath()
+ if(a===x&&b===y){ctx.arc((x+offset)/scale,y,size/2,0,2*Math.PI);ctx.fill()}
+ else{ctx.moveTo((a+offset)/scale,b);ctx.lineTo((x+offset)/scale,y);ctx.stroke()}
+ }
+ a=x;b=y
+ }
+ ctx.resetTransform()
+}
+function replayInk(texture,lines){
+ const ctx=texture.image.getContext('2d')
+ ctx.clearRect(0,0,ctx.canvas.width,ctx.canvas.height)
+ for(const line of lines)drawInk(ctx,line)
+ texture.needsUpdate=true
+}
+function newInk(lines){
+ const sheet=document.createElement('canvas')
+ sheet.width=1024;sheet.height=512
+ const ink=new T.CanvasTexture(sheet)
+ ink.colorSpace=T.SRGBColorSpace;ink.wrapS=T.RepeatWrapping
+ ink.userData.materials=new Map()
+ replayInk(ink,lines)
+ return ink
+}
+function disposeInk(ink){
+ if(!ink)return
+ for(const m of ink.userData.materials.values())m.dispose()
+ ink.dispose()
+}
+function paintTexture(index){
+ const lines=cup.paintings?.[index]
+ if(!lines||!validDrawingRef(index,cup))return null
+ if(!paintedMaps.has(lines)){
+ if(!validPainting(lines))return null
+ paintedMaps.set(lines,newInk(lines))
+ }
+ return paintedMaps.get(lines)
+}
+function dressEquipped(ball,id){
+ const c=seasonMode&&cup.teams[id].cosmetics
+ dressMarble(ball,id,equippedStyle(id),undefined,2,c.useDrawing?paintTexture(c.drawing):null)
+}
+function commitPainting(id,lines){
+ const c=cup.teams[id].cosmetics,all=cup.paintings??[],old=c.drawing
+ const same=old!=null&&JSON.stringify(all[old])===JSON.stringify(lines)
+ // A whole season grid can refer to this design. Give edits a new slot once
+ // any archive uses it, so a later repaint never changes a past winner.
+ const frozen=old!=null&&!same&&(cup.teams.some((t,i)=>i!==id&&t.cosmetics.drawing===old)||
+ cup.champions.some(entry=>[entry,...championMembers(entry),...archivedGrid(entry).flatMap(row=>row.members)]
+ .some(m=>m.look?.drawing===old)))
+ const index=old==null||frozen?all.length:old
+ const next=all.slice()
+ if(!same)next[index]=lines
+ cup.paintings=next
+ if(!saveStyle(id,{drawing:index,useDrawing:true,useLegacy:false})){
+ cup.paintings=all
+ return false
+ }
+ if(!same&&all[index])disposeInk(paintedMaps.get(all[index]))
+ return true
+}
+function bindPainter(selected,refresh,cancel){
+ const dialog=$('paintRoom'),surface=$('paintSurface'),color=$('inkColor'),size=$('inkSize')
+ const tools=[$('inkBrush'),$('inkErase'),$('inkTurn')]
+ const palette=['#ffffff','#151723','#ff3827','#ff942f','#ffe052','#42de8a','#28dfec','#397cff','#a86aff','#ff63b9']
+ let id,ink,lines,undo,redo,tool,drag
+ function mode(index){
+ tool=index
+ tools.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)))
+ surface.classList.toggle('turn',index===2)
+ $('paintHint').textContent=['Drag to paint · Shift-drag to rotate','Drag to erase · Shift-drag to rotate','Drag to rotate · Select Brush to paint'][index]
+ }
+ function choose(){
+ mode(0)
+ Array.from($('swatches').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(color.value===palette[i])))
+ }
+ for(const value of palette){
+ const b=document.createElement('button')
+ b.style.backgroundColor=value;b.title=value;b.setAttribute('aria-label','Paint '+value)
+ b.onclick=()=>{color.value=value;choose()}
+ $('swatches').append(b)
+ }
+ color.oninput=choose
+ tools.forEach((b,i)=>b.onclick=()=>mode(i))
+ function frame(){
+ styleStudio.paintFrame(surface)
+ $('inkUndo').disabled=!undo.length
+ $('inkRedo').disabled=!redo.length
+ $('inkClear').disabled=!lines.length
+ }
+ function change(next,from=undo){
+ from.push(lines)
+ if(from.length>60)from.shift()
+ lines=next
+ replayInk(ink,lines)
+ frame()
+ }
+ $('inkUndo').onclick=()=>{if(undo.length)change(undo.pop(),redo)}
+ $('inkRedo').onclick=()=>{if(redo.length)change(redo.pop())}
+ $('inkClear').onclick=()=>{redo=[];change([])}
+ dialog.onkeydown=e=>{
+ if(!(e.ctrlKey||e.metaKey)||e.key.toLowerCase()!=='z')return
+ e.preventDefault()
+ if(!drag)$(e.shiftKey?'inkRedo':'inkUndo').click()
+ }
+ $('brushOpen').onclick=()=>{
+ id=selected()
+ const c=cup.teams[id].cosmetics
+ lines=cup.paintings?.[c.drawing]??[]
+ undo=[];redo=[];drag=null
+ ink=newInk(lines)
+ $('paintName').textContent=nameOf(id)
+ $('paintStatus').textContent='One saved drawing per marble'
+ choose()
+ const [shade,finish]=c.wear
+ dressMarble(styleStudio.ball,id,[shade,finish,0,0,0],undefined,2,ink)
+ styleStudio.ball.rotation.set(.09,.26,-.1)
+ dialog.showModal()
+ frame()
+ }
+ const encode=n=>Math.round(Math.max(0,Math.min(1,n))*1295).toString(36).padStart(2,'0')
+ function move(e){
+ if(!drag||drag.pointer!==e.pointerId)return
+ const rect=surface.getBoundingClientRect()
+ if(drag.rotate){
+ const speed=3/rect.height
+ styleStudio.ball.rotateOnWorldAxis(new T.Vector3(0,1,0),(e.clientX-drag.x)*speed)
+ styleStudio.ball.rotateOnWorldAxis(new T.Vector3(1,0,0),(e.clientY-drag.y)*speed)
+ drag.x=e.clientX;drag.y=e.clientY
+ }else{
+ const uv=styleStudio.pickPaint((e.clientX-rect.left)*2/rect.width-1,1-(e.clientY-rect.top)*2/rect.height)
+ if(!uv){drag.line=null;return}
+ if(!drag.line){
+ if(!drag.changed){
+ undo.push(lines);if(undo.length>60)undo.shift()
+ lines=lines.slice();redo=[];drag.changed=true
+ }
+ drag.line=[tool===1?'':color.value,+size.value,'']
+ lines.push(drag.line)
+ }
+ const point=encode(uv.x)+encode(1-uv.y),line=drag.line
+ if(line[2].endsWith(point))return
+ line[2]+=point
+ drawInk(ink.image.getContext('2d'),line,Math.max(0,line[2].length-8))
+ ink.needsUpdate=true
+ }
+ frame()
+ }
+ surface.onpointerdown=e=>{
+ if(drag||e.button!==0)return
+ surface.setPointerCapture(e.pointerId)
+ drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,rotate:tool===2||e.shiftKey}
+ move(e)
+ }
+ surface.onpointermove=move
+ surface.onpointerup=e=>{move(e);drag=null}
+ surface.onlostpointercapture=surface.onpointercancel=()=>{drag=null}
+ $('paintSave').onclick=()=>{
+ if(!commitPainting(id,lines)){
+ $('paintStatus').textContent='Could not save. Previous design kept.'
+ return
+ }
+ dialog.close('saved')
+ }
+ $('paintCancel').onclick=()=>dialog.close('cancel')
+ dialog.oncancel=()=>{dialog.returnValue='cancel'}
+ dialog.onclose=()=>{
+ drag=null
+ disposeInk(ink);ink=null
+ if(dialog.returnValue==='saved')refresh()
+ else cancel()
+ }
+}
+
 // One renderer for the live turntable, item thumbnails and champion portraits.
 let styleStudio
 function createStyleStudio(){
@@ -26692,9 +27077,11 @@ function createStyleStudio(){
  view.setScissorTest(true)
  try{
  items.forEach((item,i)=>{
- const look=defaultStyle.slice()
+ const look=item===-1?cup.teams[id].cosmetics.legacy:defaultStyle.slice()
+ if(item!==-1){
  look[slot]=item
  if(slot!==0)look[0]=paint
+ }
  dressMarble(ball,id,look)
  const x=(i%columns)*size,y=Math.floor(i/columns)*size
  view.setViewport(x,y,size,size);view.setScissor(x,y,size,size)
@@ -26714,7 +27101,22 @@ function createStyleStudio(){
  view.setScissorTest(false);view.setViewport(0,0,640,560)
  }
  }
- return {ball,draw,thumbnails}
+ // The editor shares the studio lights, sphere and renderer. Raycast against the
+ // same camera that produced the frame so paint stays under the pointer.
+ const eye=new T.OrthographicCamera(-.68,.68,.595,-.595,.1,10),ray=new T.Raycaster()
+ eye.position.z=3
+ function paintFrame(surface){
+ rig.rotation.y=0;edge.visible=true
+ view.render(set,eye)
+ const ctx=surface.getContext('2d')
+ ctx.clearRect(0,0,surface.width,surface.height)
+ ctx.drawImage(view.domElement,0,0)
+ }
+ function pickPaint(x,y){
+ ray.setFromCamera({x,y},eye)
+ return ray.intersectObject(ball.userData.shell,false)[0]?.uv
+ }
+ return {ball,draw,thumbnails,paintFrame,pickPaint}
 }
 let cosmeticsEditor
 function bindCosmetics(){
@@ -26722,17 +27124,23 @@ function bindCosmetics(){
  let id,slot=0,tier=-1,draft,animation,turn,drag
  const available=k=>styleNames[k].map((_,j)=>j).filter(j=>styleAvailable(id,k,j))
  function render(){styleStudio.draw(stillGlints.matches?0:performance.now()/1000,turn)}
+ function selectedItem(k){
+ const c=cup.teams[id].cosmetics
+ if(k===2)return c.useLegacy?-1:c.useDrawing?-2:draft[k]
+ return draft[k]
+ }
  function preview(){
- dressMarble(styleStudio.ball,id,draft)
+ const c=cup.teams[id].cosmetics
+ dressEquipped(styleStudio.ball,id)
  $('styleStage').style.setProperty('--paint',teamPaint(id,draft[0]))
  $('styleStage').classList.toggle('has-hat',!!draft[3])
- $('styleItem').textContent=cup.teams[id].cosmetics.useLegacy?'Legacy skin':cosmeticLabel(id,slot,draft[slot])
- $('styleItem').title=outfitLabels({wear:draft,labels:draft.map((j,k)=>cosmeticLabel(id,k,j))}).join(' · ')
+ $('styleItem').textContent=c.useLegacy?'Legacy':c.useDrawing?'Custom livery':cosmeticLabel(id,slot,draft[slot])
+ $('styleItem').title=outfitLabels(winningLook(id)).join(' · ')
  const saved=equippedStyle(id)
  $('styleStatus').textContent=storageOK?'':'Storage unavailable. Keep this tab open.'
- for(const button of catalog.children)button.setAttribute('aria-pressed',String(+button.dataset.item===draft[slot]))
+ for(const button of catalog.children)button.setAttribute('aria-pressed',String(+button.dataset.item===selectedItem(slot)))
  for(const [k,tab] of Array.from(tabs.children).entries()){
- tab.title=cosmeticLabel(id,k,draft[k])
+ tab.title=selectedItem(k)<0?$('styleItem').textContent:cosmeticLabel(id,k,draft[k])
  tab.classList.toggle('changed',draft[k]!==saved[k])
  }
  render()
@@ -26747,20 +27155,26 @@ function bindCosmetics(){
  slot=k
  Array.from(tabs.children).forEach((tab,i)=>tab.setAttribute('aria-pressed',String(i===k)))
  catalog.replaceChildren()
- const saved=equippedStyle(id),items=available(k).filter(j=>ownsItem(id,k,j)).sort((a,b)=>itemTiers[k][a]-itemTiers[k][b])
+ const saved=selectedItem(k),items=available(k).filter(j=>ownsItem(id,k,j)).sort((a,b)=>itemTiers[k][a]-itemTiers[k][b])
+ // The Legacy tile restores the entire frozen outfit without granting case items.
+ if(k===2)items.splice(1,0,-1)
  const tiles=styleStudio.thumbnails(id,k,items,draft[0])
  items.forEach((j,i)=>{
  const button=document.createElement('button'),words=document.createElement('div')
- button.dataset.item=j;button.dataset.tier=itemTiers[k][j]
- const owned=ownsItem(id,k,j)
- button.classList.toggle('locked',!owned)
- button.classList.toggle('worn',j===saved[k])
- const name=cosmeticLabel(id,k,j)
- button.title=name+(j===saved[k]?' · Equipped':owned?' · Unlocked':' · Locked · Preview only')
+ const legacy=j===-1,worn=j===saved
+ button.dataset.item=j;button.dataset.tier=legacy?0:itemTiers[k][j]
+ button.classList.toggle('worn',worn)
+ const name=legacy?'Legacy':cosmeticLabel(id,k,j)
+ button.title=name+(legacy?' · Restore original outfit':'')+(worn?' · Equipped':'')
  button.setAttribute('aria-label',button.title)
- words.append(textNode('b',name),textNode('small',k===2&&gpTeam(j)?(gpTeam(j).series??'F1')+' · Unlocked':styleTiers[itemTiers[k][j]]))
+ words.append(textNode('b',name),textNode('small',legacy?'Original outfit':k===2&&gpTeam(j)?(gpTeam(j).series??'F1')+' · Unlocked':styleTiers[itemTiers[k][j]]))
  button.append(tiles[i],words)
- button.onclick=()=>{draft[slot]=j;turn=undefined;preview();equipDraft()}
+ button.onclick=()=>{
+ if(worn)return
+ const next=cup.teams[id].cosmetics.wear.slice()
+ if(!legacy)next[k]=j
+ equipDraft(next,legacy,k!==2)
+ }
  catalog.append(button)
  })
  filter(retainTier?tier:-1)
@@ -26779,20 +27193,19 @@ function bindCosmetics(){
  button.onclick=()=>filter(i-1)
  filters.append(button)
  })
- $('styleReset').onclick=()=>{draft=stockStyle(id);turn=undefined;openSlot(slot);equipDraft()}
+ $('styleReset').onclick=()=>equipDraft(stockStyle(id))
  $('styleShuffle').onclick=()=>{
- draft=styleNames.map((_,k)=>{
+ const next=styleNames.map((_,k)=>{
  const items=available(k).filter(j=>ownsItem(id,k,j))
  return items[Math.floor(Math.random()*items.length)]
  })
- turn=undefined;openSlot(slot);equipDraft()
+ equipDraft(next)
  }
  // Every change equips straight away, so there is no separate confirm button.
  // The garage re-renders on equip, so keep the tier filter, scroll position and focus.
- function equipDraft(){
- const saved=equippedStyle(id)
- if(draft.every((v,k)=>v===saved[k]))return
- if(!equipOutfit(id,draft)){draft=saved.slice();openSlot(slot);return}
+ function equipDraft(next,legacy=false,keepDrawing=false){
+ const ok=legacy?saveStyle(id,{useLegacy:true,useDrawing:false}):equipOutfit(id,next,keepDrawing)
+ if(!ok){$('styleStatus').textContent='Could not save this outfit.';return}
  const keep=tier,scroll=catalog.scrollTop
  refreshSkin()
  if(keep>=0)filter(keep)
@@ -26801,7 +27214,7 @@ function bindCosmetics(){
  if(button&&!button.hidden)button.focus({preventScroll:true})
  raceAudio.ping(820,.16)
  }
- // The drawer can be opened from either skin. Prizes always belong to New.
+ // Case rewards belong to the editable outfit.
  const room=$('caseRoom'),buy=$('caseBuy'),skip=$('caseSkip'),equip=$('caseEquip')
  let quote=0,reward=null,revealTimer=0,toneTimer=0,caseDirty=false
  function caseTerms(){
@@ -26838,7 +27251,7 @@ function bindCosmetics(){
  const offer=caseTerms()
  room.style.setProperty('--c',teamPaint(id))
  room.querySelector('.caseSeal .orb').style.setProperty('--c',teamPaint(id))
- $('caseTeam').textContent=nameOf(id)+' · New collection'
+ $('caseTeam').textContent=nameOf(id)+' · Collection'
  $('casePrize').textContent=offer.remaining?'One roll per case':'Collection complete'
  $('caseDetail').textContent=offer.remaining?'Unlock a new item in the rolled tier or earn a stamp.':'Every item is yours.'
  room.showModal()
@@ -26863,8 +27276,8 @@ function bindCosmetics(){
  copyWinningLook($('casePortrait'))
  $('casePortrait').hidden=false
  $('casePrize').textContent=cosmeticLabel(id,k,j)
- $('caseDetail').textContent=(rolled!==tier?'Stamp reward · ':'')+styleTiers[tier]+' · '+styleCategories[k]+' · Added to New'
- equip.textContent=cup.teams[id].cosmetics.useLegacy?'Equip on New':'Equip item'
+ $('caseDetail').textContent=(rolled!==tier?'Stamp reward · ':'')+styleTiers[tier]+' · '+styleCategories[k]+' · Unlocked'
+ equip.textContent='Equip item'
  equip.hidden=false
  }else{
  $('caseStamp').hidden=false
@@ -26914,7 +27327,7 @@ function bindCosmetics(){
  const {slot:k,item:j}=reward.prize
  const next=cup.teams[id].cosmetics.wear.slice()
  next[k]=j
- if(!equipOutfit(id,next))return
+ if(!equipOutfit(id,next,k!==2))return
  slot=k
  room.close()
  }
@@ -26926,23 +27339,14 @@ function bindCosmetics(){
  }
  function refreshSkin(){
  if(balls[id]){
- dressMarble(balls[id],id,equippedStyle(id))
+ dressEquipped(balls[id],id)
  animateStyle(balls[id],glowTime)
  }
  updatePaintLabels(id)
  if(phase==='lobby')picker()
  showGarage(id)
  }
- function switchSkin(useLegacy){
- const c=cup.teams[id].cosmetics
- if(c.useLegacy===useLegacy)return
- c.useLegacy=useLegacy
- saveCup()
- refreshSkin()
- raceAudio.ping(useLegacy?523:784,.17)
- }
- $('skinNew').onclick=$('capsuleNew').onclick=()=>switchSkin(false)
- $('skinLegacy').onclick=()=>switchSkin(true)
+ bindPainter(()=>id,()=>{slot=2;refreshSkin()},preview)
  canvas.onpointerdown=e=>{
  canvas.setPointerCapture(e.pointerId)
  drag={start:e.clientX,angle:styleStudio.ball.parent.rotation.y}
@@ -26956,30 +27360,17 @@ function bindCosmetics(){
  canvas.onlostpointercapture=()=>{drag=null}
  function spin(){
  if(!$('garage').open){animation=0;return}
- if(!room.open&&!$('trophyRoom').open&&!stillGlints.matches&&turn==null)render()
+ if(!room.open&&!$('paintRoom').open&&!$('trophyRoom').open&&!stillGlints.matches&&turn==null)render()
  animation=requestAnimationFrame(spin)
  }
  cosmeticsEditor={edit(team){
  id=team;turn=undefined;draft=equippedStyle(id)
  styleStudio??=createStyleStudio()
  $('styleTeam').textContent=nameOf(id)
- const c=cup.teams[id].cosmetics,legacy=c.useLegacy
- $('styleBase').textContent=legacy?'Time capsule':names[id]+' collection'
- $('skinLegacy').setAttribute('aria-pressed',String(legacy))
- $('skinNew').setAttribute('aria-pressed',String(!legacy))
+ const c=cup.teams[id].cosmetics
+ $('styleBase').textContent=names[id]+' collection'
  $('collectionCount').textContent=c.unlocks.length+' / '+caseOffer(id).total+' collected'
- $('styleShop').hidden=$('styleShuffle').hidden=$('styleReset').hidden=legacy
- $('styleStage').classList.toggle('legacy',legacy)
- $('capsule').hidden=!legacy
- if(legacy){
- $('capsuleList').replaceChildren(...draft.map((j,k)=>{
- const row=document.createElement('div')
- row.dataset.tier=itemTiers[k][j]
- row.append(textNode('b',styleCategories[k]),textNode('strong',cosmeticLabel(id,k,j)),textNode('small',styleTiers[itemTiers[k][j]]))
- return row
- }))
- preview()
- }else openSlot(slot)
+ openSlot(slot)
  if(!animation)animation=requestAnimationFrame(spin)
  }}
 }
@@ -26992,11 +27383,14 @@ function updatePaintLabels(id){
 function winningLook(id){
  const wear=equippedStyle(id).slice()
  // Old winners have no edition field and keep the original decals.
- return {wear,liveryVersion:2,paint:teamPaint(id,wear[0]),labels:wear.map((item,k)=>cosmeticLabel(id,k,item))}
+ const c=cup.teams[id].cosmetics,labels=wear.map((item,k)=>cosmeticLabel(id,k,item))
+ const look={wear,liveryVersion:2,paint:teamPaint(id,wear[0]),labels}
+ if(seasonMode&&c.useDrawing){look.drawing=c.drawing;labels[2]='Custom livery'}
+ return look
 }
 function renderWinningLook(look){
  styleStudio??=createStyleStudio()
- dressMarble(styleStudio.ball,null,look.wear,look.paint,look.liveryVersion??1)
+ dressMarble(styleStudio.ball,null,look.wear,look.paint,look.liveryVersion??1,paintTexture(look.drawing))
  styleStudio.draw(0)
 }
 function copyWinningLook(canvas){
@@ -27006,7 +27400,7 @@ function copyWinningLook(canvas){
  ctx.drawImage($('styleCanvas'),40,0,560,560,0,0,canvas.width,canvas.height)
 }
 function bannerPortrait(look,cache){
- const key=(look.liveryVersion??1)+'|'+look.paint+'|'+look.wear.join('-')
+ const key=(look.liveryVersion??1)+'|'+look.paint+'|'+look.wear.join('-')+'|'+(look.drawing??'')
  if(!cache.has(key)){
  renderWinningLook(look)
  const portrait=document.createElement('canvas')
@@ -27347,7 +27741,7 @@ function makeTrophy({entry,index,seed,members,motif,shape},env){
  ball.userData.band=part(ball,stripe,white,0,0,0)
  ball.userData.band.rotation.x=.72
  const look=archivedLook(member.look)
- dressMarble(ball,null,look?.wear??stockStyle(),look?.paint??member.color,look?.liveryVersion??1)
+ dressMarble(ball,null,look?.wear??stockStyle(),look?.paint??member.color,look?.liveryVersion??1,paintTexture(look?.drawing))
  ball.rotation.set(.09,.26,-.1)
  if(ball.userData.aura)for(const sprite of ball.userData.aura.children)own(sprite.material)
  busts.push(ball)
@@ -27705,6 +28099,8 @@ function settleRace(){
  const team=cup.teams[result.id]
  if(result.dns){team.racePrize=0;return}
  result.payout=wholeAom(shares[place]*(racePayBp[place]??0)/10000)
+ // The team wealth the payout was taken from, kept so the earnings screen can show the working.
+ result.basis=shares[place]
  team.racePrize=result.payout
  wallet(result.id).cash+=result.payout
  cup.earned[ownerId(result.id)].race+=result.payout
@@ -27714,6 +28110,7 @@ function settleRace(){
  if(!paySeason)return
  // Snapshot every team's wealth before any season prize lands.
  const standings=cupScores().map(({members,starts},place)=>({members,starts,place,wealth:starts?teamWealth(members):0}))
+ cup.prizeLog=[]
  standings.forEach(({members,starts,place,wealth})=>{
  if(!starts)return
  const prize=wholeAom(wealth*(seasonPayBp[place]??0)/10000)
@@ -27721,6 +28118,7 @@ function settleRace(){
  const team=cup.teams[id]
  team.place=place+1
  team.prize=prize
+ cup.prizeLog.push({id,place:place+1,basis:wealth,pct:seasonPayBp[place]??0,prize})
  wallet(id).cash+=prize
  cup.earned[ownerId(id)].prize+=prize
  }
@@ -28880,7 +29278,7 @@ function build(){
  ball.userData.shade=new T.Mesh(shadowPlane,softShade);root.add(ball.userData.shade)
  let ring=part(ball,stripe,white,0,0,0);ring.rotation.x=.72
  ball.userData.band=ring
- dressMarble(ball,a.id,equippedStyle(a.id))
+ dressEquipped(ball,a.id)
  updatePaintLabels(a.id)
  }
  finishBatches();syncRoadChallenges(true);sync();updateSpeedBoosters(0)
@@ -29795,7 +30193,12 @@ function resultMotion(target,keys,duration,delay=0,easing=resultEase,finish){
  }
  return motion
 }
+// After a regular season race, the race results stay up for 3 seconds, then season points take over.
+const resultsHoldMs=3000
+let resultsSwitch=0
 function cancelResultSwitch(){
+ clearTimeout(resultsSwitch)
+ $('raceTab').classList.remove('counting')
  for(const motion of resultsMotion)motion.cancel()
  resultsMotion.clear()
  $('end').querySelectorAll('.previousResults,.tabLine,.oldScore').forEach(el=>el.remove())
@@ -29930,7 +30333,15 @@ function results(){
  cancelResultSwitch()
  displayResult(final)
  celebrateWinner(final)
-
+ if(seasonMode&&!showTable){
+ // The race tab's underline fills over the hold, then season points take over.
+ if(!stillGlints.matches){
+ const tab=$('raceTab')
+ tab.style.setProperty('--countdown',resultsHoldMs+'ms')
+ tab.classList.add('counting')
+ }
+ resultsSwitch=setTimeout(()=>switchResults(true),resultsHoldMs)
+ }
 }
 function flash(s,t){$('flash').textContent=s;$('flash').hidden=false;flashTime=t}
 function burst(){
@@ -30086,6 +30497,7 @@ function advance(dt){
 }
 function resize(){if(!renderer||!innerWidth||!innerHeight)return;renderer.setPixelRatio(Math.min(1.7,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);layoutPreviews()}
 window.onresize=resize
+window.addEventListener('resize',()=>fitResults())
 let towerView=0,raceOffset=-97
 function updateViewSpeed(target){
  const readout=$('viewSpeed')
@@ -30276,7 +30688,7 @@ function closeOnBackdrop(dialog,closeButton){
  startedOutside=false
  })
 }
-for(const [dialog,close] of [['news','newsClose'],['saveBackup','backupClose'],['casino','casinoClose'],['garage','garageClose'],['caseRoom','caseClose'],['wealthMap','wealthClose'],['trophyRoom','roomClose'],['prizePanel','prizeClose'],['filmLibrary','leaveFilms'],['champions','championsClose']])closeOnBackdrop($(dialog),$(close))
+for(const [dialog,close] of [['news','newsClose'],['saveBackup','backupClose'],['casino','casinoClose'],['garage','garageClose'],['caseRoom','caseClose'],['wealthMap','wealthClose'],['trophyRoom','roomClose'],['prizePanel','prizeClose'],['filmLibrary','leaveFilms'],['champions','championsClose'],['seasonEarnings','seasonEarningsClose']])closeOnBackdrop($(dialog),$(close))
 let last=performance.now()
 // The modal sets borrow the track canvas. All resources belong to the current set.
 function buildRoomSet(id,aspect){
