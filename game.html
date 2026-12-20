@@ -21134,6 +21134,8 @@ function parseSaveBackup(raw){
  const state=backup.cup
  const object=value=>value!==null&&typeof value==='object'&&!Array.isArray(value)
  const integer=(value,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(value)&&value>=0&&value<=max
+ // Wallet amounts (in hundredths of AOM) compound season over season and can pass 2^53 in long saves. Keep them whole, not capped.
+ const wholeMoney=value=>Number.isInteger(value)&&value>=0
  const marble=id=>integer(id,COUNT-1)
  const layout=id=>integer(id,circuits.length-1)
  const text=value=>typeof value==='string'&&value.trim().length>0
@@ -21144,7 +21146,7 @@ function parseSaveBackup(raw){
  const speed=(value,ids)=>value==null||(object(value)&&ids.includes(value.id)&&Number.isFinite(value.speed)&&value.speed>=0)
  const pitRecord=(value,ids)=>value==null||(object(value)&&ids.includes(value.id)&&Number.isFinite(value.duration)&&value.duration>=0)
  const finishResult=result=>object(result)&&
- (result.finish==null||(Number.isFinite(result.finish)&&result.finish>=0))&&(result.payout==null||integer(result.payout))&&
+ (result.finish==null||(Number.isFinite(result.finish)&&result.finish>=0))&&(result.payout==null||wholeMoney(result.payout))&&
  (result.reason==null||(result.destroyed&&integer(result.reason,breakdowns.length-1)&&integer(result.retiredAt,10000)))&&
  (result.destroyed==null||result.destroyed===false||(result.destroyed===true&&result.finish==null))&&
  (result.dns==null||result.dns===false||(result.dns===true&&result.finish==null&&!result.destroyed&&!result.payout))
@@ -21197,8 +21199,8 @@ function parseSaveBackup(raw){
  return Array.isArray(value.order)&&value.order.every(finishResult)&&uniqueIds(value.order.map(result=>result.id))&&
  matchingOrder(value.order,competitors,seasonRounds+1)&&speed(value.topSpeed,value.order.filter(result=>!result.dns).map(result=>result.id))&&pitRecord(value.fastestPit,value.order.filter(result=>!result.dns).map(result=>result.id))
  }
- const team=(value,id)=>object(value)&&(value.steroid==null||typeof value.steroid==='boolean')&&(value.name==null||(text(value.name)&&value.name.length<=13))&&integer(value.cash)&&integer(value.prize)&&
- (value.place==null||integer(value.place,COUNT))&&(value.racePrize==null||integer(value.racePrize))&&
+ const team=(value,id)=>object(value)&&(value.steroid==null||typeof value.steroid==='boolean')&&(value.name==null||(text(value.name)&&value.name.length<=13))&&wholeMoney(value.cash)&&wholeMoney(value.prize)&&
+ (value.place==null||integer(value.place,COUNT))&&(value.racePrize==null||wholeMoney(value.racePrize))&&
  (value.parent==null||(integer(value.parent,state.teams.length-1)&&value.parent!==id&&state.teams[value.parent]?.parent==null))&&
  (value.cosmetics==null||validCollection(value.cosmetics,id,state))
  const bettor=value=>object(value)&&text(value.name)&&integer(value.balance)&&
