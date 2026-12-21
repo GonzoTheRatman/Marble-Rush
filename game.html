@@ -585,6 +585,74 @@ dialog p{text-align:left}
 #story .filmRibbon{text-align:center}
 #story .filmRibbon>div{display:flex}
 #story .filmBoard .filmChart text{stroke:none}
+#historyFilm canvas,#story.heritage #storyLens{filter:sepia(.58) saturate(.79) contrast(1.04)}
+#historyFilm .posterMeta:before{--mr-red:#eac383}
+#historyFilm strong,#story.heritage .filmTitle{
+ font-family:Georgia,"Times New Roman",serif;font-weight:400;text-transform:none;letter-spacing:-.055em;transform:none;font-style:italic;line-height:1.04}
+#historyFilm strong{font-size:12cqw;color:#fff4dc}
+#story.heritage{--red:#f0c482;color:#fff5da;background:#110d09}
+#story.heritage .filmTitle{font-size:min(7vw,12vh)}
+#story.heritage .filmTitle.opening{font-size:min(11vw,19vh)}
+#story.heritage .filmNumber{font:400 min(11vw,19vh)/1 Georgia,serif;transform:none}
+.filmColours{display:flex;height:1.55vh;gap:.12vw;margin:3vh 0 0 .2vw;width:85%;transform:skew(-20deg);overflow:hidden}
+.filmColours i{flex:1;box-shadow:inset 0 0 0 1px #fff3}
+#story.heritage .filmTag:before{height:1px;background:var(--red)}
+#story.heritage .filmTag,#story.heritage .filmStat{color:#f4d5a5}
+#story.heritage .filmLine{font:400 clamp(16px,min(1.8vw,3.35vh),35px)/1.4 Georgia,serif;color:#f5eadd;letter-spacing:0}
+#story.heritage #storyShade{box-shadow:inset 0 0 14vw 2vw #180d07b0}
+#story.heritage[data-shot=board] #storyShade{background:linear-gradient(112deg,#100e0bfa,#20170fcd 66%,#100902dc)}
+#story.heritage #storyScene:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 86% 28%,#e0ab5517,transparent 58%);pointer-events:none}
+#story .archivePrint{margin:0;right:7vw;width:min(42vw,70vh);padding:1.05%;background:linear-gradient(145deg,#fff8e6,#d5c9b0);
+ box-shadow:0 2vh 6vh #0009,inset 0 0 1px 1px #fff9;color:#372416;container-type:inline-size}
+.printView{isolation:isolate;position:relative;overflow:hidden;aspect-ratio:1.37;background:linear-gradient(#98634a,#f8cf82 66%,#48372f 67%,#231913)}
+.printSky{position:absolute;inset:0 0 28%;overflow:hidden}
+#story .printSky svg{width:100%;height:100%;display:block}
+.printView:before{content:'';position:absolute;z-index:1;left:-12%;right:-12%;top:71%;bottom:-10%;
+ background:repeating-conic-gradient(#2c2927 0 25%,#eee2cb 0 50%) 0 18% / 10cqw 10cqw;
+ transform:perspective(28cqw) rotateX(56deg) rotateZ(-6deg);mask-image:linear-gradient(transparent,#000 36% 75%,transparent)}
+.printView:after{content:'';position:absolute;inset:0;z-index:3;box-shadow:inset 0 0 10cqw 1cqw #351607a6;
+ background:repeating-linear-gradient(0deg,#48260612 0 1px,transparent 1px 3px),linear-gradient(125deg,#ffd18129,transparent 60%,#ffb05433)}
+.printView{filter:sepia(.41) saturate(.8)}
+.printRacers{position:absolute;inset:0 0 14%;display:flex;align-items:end;justify-content:center;z-index:2}
+.printRacers .orb{width:33cqw;height:33cqw;filter:drop-shadow(0 2cqw 1.3cqw #190d0cb3)}
+.printRacers .orb:only-child{width:39cqw;height:39cqw}
+.printRacers .orb+.orb{margin:0 0 -3cqw -3cqw}
+#story .archivePrint figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:3.2cqw;font:italic 5cqw Georgia,serif}
+#story .archivePrint figcaption b{font:600 3cqw var(--mono);letter-spacing:.07em;text-transform:uppercase}
+#story :is(.printRacers,.finishTrack) .orb:has(canvas){position:relative;background:none;box-shadow:none}
+#story :is(.printRacers,.finishTrack) .orb canvas{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:188%;height:auto}
+#story :is(.printRacers,.finishTrack) .orb.modern canvas{width:148%}
+#story .finishCamera{container-type:inline-size;padding-right:2vw}
+.finishLabel{font:600 clamp(11px,2.7cqw,20px) var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--red);margin-bottom:2vh}
+.finishLane{display:grid;grid-template-columns:2em minmax(0,1fr) auto;gap:.45em;align-items:center;font:bold min(4.5cqw,4vh) Arial,sans-serif;margin-top:2.6vh}
+.finishLane small,.finishLane b{font:600 .77em var(--mono)}
+.finishLane small{color:var(--red)}
+.finishLane span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.finishTrack{grid-column:1/-1;position:relative;height:min(10cqw,8vh);background:linear-gradient(90deg,transparent,#ffffff16);border-block:1px solid #fff3}
+.finishTrack:before{content:'';position:absolute;inset:0 auto 0 82%;width:min(5cqw,4vh);background:repeating-conic-gradient(#fff 0 25%,#151515 0 50%) 0 0 / 100% 50%}
+.finishTrack .orb{position:relative;left:82%;top:50%;transform:translate(-50%,-50%);width:min(7cqw,6vh);height:min(7cqw,6vh);vertical-align:top}
+@media(max-aspect-ratio:1/1){
+ #story[data-shot=board] #storyScene{flex-direction:column-reverse;justify-content:center;gap:4vh}
+ #story[data-shot=board] .filmBoard{position:relative;right:auto;width:80vw}
+ #story[data-shot=board] .archivePrint{width:min(68vw,47vh)}
+ #story[data-shot=board] .filmCopy,#story .filmCopy{width:83vw}
+ #story[data-shot=board] .filmTitle{font-size:min(10vw,6.6vh);margin:1vh 0}
+ #story[data-shot=board] .filmNumber{font-size:11vw;margin:1vh 0}
+ #story[data-shot=board] .filmLine{margin-top:1.5vh}
+ #story .filmBoard .filmRank{padding:.8vh .3em}
+ #story .finishLane{margin-top:1vh}
+ #story .filmForm>div{font-size:3vw}
+ #story .filmRibbon b{font-size:2.7vw}
+ #story .filmRibbon small{font-size:2vw}
+ #story .filmRibbon .raceLocation{flex-direction:column}
+ #story .filmRibbon,#story .captioned .filmRibbon{height:32vh}
+ #story .filmRibbon .orb{width:9vw;height:9vw}
+ #story .filmRibbon>div{flex-direction:column}
+ #storyChapter{font-size:10px;letter-spacing:.03em}
+ #storyChapter b{display:none}
+ #story .filmTitle.opening{width:80vw}
+ #story:not([data-shot=board]) #storyShade{background:linear-gradient(90deg,#030509db,#03050966)}
+}
 #championTabs{display:flex;gap:6px;padding:0 30px 16px}
 #championTabs button{flex:1;max-width:180px}
 #championTabs button[aria-selected=true]{background:#ffdf91;color:#53370c;border-color:#ffdf91}
@@ -15415,7 +15483,7 @@ return { AABB, ArrayCollisionMatrix, BODY_SLEEP_STATES, BODY_TYPES, Body, Box, B
 })();
 </script><script>
 'use strict';
-const C=CANNON,PI=Math.PI,R=.54,STEP=1/120,COUNT=10,openingStraight=72
+const C=CANNON,PI=Math.PI,R=.54,STEP=1/120,COUNT=10,openingStraight=72,railHalfWidth=.22
 function gridSpacing(count){return Math.min(1.48,10.8/Math.max(1,count-1))}
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 // The season visits each layout once. The seed varies geometry within the layout.
@@ -15633,8 +15701,21 @@ function course(seed,layout=seed%circuits.length,startStraight=openingStraight,d
  }
  }
  if(t.kind==='blast')for(let j=0;j<5;j++){
- const z=t.z+9+j*6,{x,w}=at(z)
- for(let i=-1;i<=1;i++)obstacles.push({kind:'pin',x:x+(i*.53+(j%2?-.065:.065))*w,z,r:.92,blast:true})
+ const z=t.z+9+j*6,{x,w}=at(z),r=.92
+ for(let i=-1;i<=1;i++){
+ let dx=(i*.53+(j%2?-.065:.065))*w
+ if(i){
+ // Leave a marble diameter plus room to roll past either angled 3 m rail segment.
+ const clearance=r+railHalfWidth+2*R+.35
+ for(const dz of [-3,3]){
+ const next=at(z+dz)
+ const narrowing=Math.max(0,w-next.w+i*(x-next.x))
+ const limit=w-clearance*Math.hypot(1,narrowing/3)
+ dx=i*Math.min(i*dx,limit)
+ }
+ }
+ obstacles.push({kind:'pin',x:x+dx,z,r,blast:true})
+ }
  }
  if(t.kind==='fork')for(let z=t.z+6;z<t.end-6;z+=3)for(let s of roadSides){
  let x=at(z).x+s*gap(z),dx=at(z+3).x+s*gap(z+3)-x
@@ -17175,7 +17256,7 @@ function simulation(map,order,random=Math.random,steering=smartMarbleSettings){
  panel.quaternion.setFromEuler(-slope,0,0)
  z=end
  }
- for(let w of map.walls)body(block(.44,32,w.len),rail,w.x,1,w.z,w.angle)
+ for(let w of map.walls)body(block(2*railHalfWidth,32,w.len),rail,w.x,1,w.z,w.angle)
  body(block(14,3,.5),rail,0,1,-5)
  // Faceted pipes with a 2.8 m inside radius. Each panel is a rigid collision surface.
  for(let l of map.lifts)for(let side of [-1,1])for(let i=0;i<20;i++){
@@ -20551,7 +20632,7 @@ function championshipFilm(entries=cup.champions,scope='history'){
  // Resolve names for this film only. Colours still identify careers across seasons.
  function racer(id,saved){
  const custom=name=>name&&name!==names[id]&&name.trim()
- return custom(saved)||custom(roster.get(id))||'Racer '+pad(id+1)
+ return custom(saved)||custom(roster.get(id))||saved||names[id]||'Racer '+pad(id+1)
  }
  function entrant(name,ids,saved){
  if(ids.length===1)return short(racer(ids[0],name))
@@ -20592,6 +20673,12 @@ function championshipFilm(entries=cup.champions,scope='history'){
  else if(!deficit)line='Level on points going into the last race, '+a.name+' pulled '+amount(gap,'point')+' clear of '+b.name+'.'
  return {chapter:'The decider',tag:when(c),title:!gap?(playoff?'Tiebreak':'Level on points'):deficit>0?'Last race comeback':gap<=3?'By '+amount(gap,'point'):'The final gap',line,curve,c,gap,deficit}
  }
+ // Only the times at the line are recorded. Stretch that interval for the finish camera.
+ function timing(order,field){
+ return order.filter(a=>a.finish!=null).slice(0,3).map(a=>({
+ member:field.get(a.id),time:a.finish,gap:a.finish-order[0].finish
+ }))
+ }
  // All points come from the frozen result, including that season's bonuses.
  // Count individual finishes even in pairs. A playoff never adds a ninth start.
  function raceStories(history,racer,entrant,offer){
@@ -20626,13 +20713,13 @@ function championshipFilm(entries=cup.champions,scope='history'){
  if(speed?.speed>(fastest?.speed||0))fastest={tag,season:c.n,speed:speed.speed,c:who(speed.id),won:a.finish!=null&&a.id===speed.id}
  if(a.finish!=null&&b.finish!=null&&b.finish>a.finish){
  const gap=b.finish-a.finish
- if(!closest||gap<closest.gap)closest={gap,tag,season:c.n,c:pair(a,b)}
+ if(!closest||gap<closest.gap)closest={gap,tag,season:c.n,c:pair(a,b),timing:timing(order,field)}
  if(index!=null&&third?.finish!=null&&third.finish-a.finish>0&&third.finish-a.finish<1){
  const [number,unit]=margin(third.finish-a.finish)
- offer({chapter:'Three wide',tag,c:pair(a,third),number,unit,stat:'First to third',
+ offer({chapter:'Three wide',tag,c:pair(a,third),timing:timing(order,field),number,unit,stat:'First to third',
  line:who(a.id).name+', '+who(b.id).name+' and '+who(third.id).name+' crossed the line inside a single second.'},'finish',9,c.n)
  }
- if(index!=null&&gap>=2)offer({chapter:'Clear air',tag,c:who(a.id),number:gap.toFixed(2),unit:'s',stat:'Winning margin',
+ if(index!=null&&gap>=2)offer({chapter:'Clear air',tag,c:who(a.id),timing:timing(order,field),number:gap.toFixed(2),unit:'s',stat:'Winning margin',
  line:who(a.id).name+' was already home. It took another '+gap.toFixed(2)+' seconds for '+who(b.id).name+' to take second.'},'finish',Math.min(9,4+gap/2),c.n)
  }
  if(index==null)return
@@ -20761,8 +20848,8 @@ function championshipFilm(entries=cup.champions,scope='history'){
  }
  if(closest){
  const {gap,tag,c}=closest,[number,unit]=margin(gap)
- offer({chapter:'Photo finish',tag,c,finish:true,number,unit,stat:'Smallest winning margin',
- line:c.members[0].name+' beat '+c.members[1].name+' in the closest recorded finish.'},'finish',gap<=.1?10:7,closest.season)
+ offer({chapter:'Photo finish',tag,c,finish:true,timing:closest.timing,number,unit,stat:'Smallest winning margin',
+ line:c.members[0].name+' took the flag. Just behind came '+c.members[1].name+'. Of all the finishes on file, this was the closest.'},'finish',gap<=.1?10:7,closest.season)
  }
  if(longest?.count>=2){
  const {count,c,tag,start,end}=longest
@@ -20832,7 +20919,7 @@ function championshipFilm(entries=cup.champions,scope='history'){
  const rows=entrants.map(row=>({name:entrant(row.name,row.members,row.names),members:row.members.map(id=>field.get(id))}))
  const rounds=races.map((race,i)=>{
  const {order,topSpeed}=race,[a,b]=order,venue=raceVenueOf(race),won=a.finish!=null
- return {n:i+1,venue,order,topSpeed,winner:won?driver(a.id):null,time:a.finish,
+ return {n:i+1,venue,order,topSpeed,fastestPit:race.fastestPit,winner:won?driver(a.id):null,time:a.finish,
  gap:won&&b.finish!=null?b.finish-a.finish:null,
  tag:c.season+'   /   R'+pad(i+1)+(venue?'   /   '+venue.city:'')}
  })
@@ -20842,21 +20929,34 @@ function championshipFilm(entries=cup.champions,scope='history'){
  // Pick a different kind of moment in each half when the results allow it.
  const used=new Set()
  const peak=Math.max(0,...rounds.map(r=>r.topSpeed?.speed||0))
+ const quickest=Math.min(...rounds.map(r=>r.fastestPit?.duration??Infinity))
+ const closest=rounds.filter(r=>r.gap>0).sort((a,b)=>a.gap-b.gap)[0]
  function half(start){
  const block=rounds.slice(start,start+4),moments=[]
  for(const r of block){
  const {order,topSpeed,tag,gap,winner}=r,[a,b]=order
  const finished=order.filter(x=>x.finish!=null).length,started=order.filter(x=>!x.dns).length
  const candidate=(weight,chapter,scene)=>moments.push({weight:weight-(used.has(chapter)?12:0),scene:{chapter,tag,c:winner,...scene}})
+ const pit=r.fastestPit
+ if(pit&&pit.duration===quickest){
+ const result=order.find(x=>x.id===pit.id)
+ const double=topSpeed?.id===pit.id
+ candidate(double?11:7,double?'Speed and service':'In the pits',{c:driver(pit.id),number:pit.duration.toFixed(2),unit:'s',stat:'Quickest pit stop of the season',
+ line:who(pit.id)+(double?' set the highest speed of the race and made the season’s quickest stop.':' set the season’s quickest pit time.')+
+ (result.finish!=null&&a.id===pit.id?' The same racer took the chequered flag.':result.finish!=null?' The race ended in P'+(order.indexOf(result)+1)+'.':' The finish line proved out of reach.')})
+ }
  if(topSpeed&&peak>0&&topSpeed.speed===peak){
  candidate(8,'Flat out',{c:driver(topSpeed.id),number:(peak*3.6).toFixed(1),unit:'km/h',stat:'Season speed record',
  line:who(topSpeed.id)+' set the fastest speed of the season'+(winner&&topSpeed.id===a.id?' and took the win.':'.')})
  }
  if(!winner)continue
- if(gap>0&&gap<1){
- candidate(gap<=.1?11:7,'Photo finish',{c:{members:[field.get(a.id),field.get(b.id)]},finish:true,
- number:gap<.001?'<1':Math.round(gap*1000),unit:'ms',stat:'Winning margin',
- line:winner.name+' edged out '+who(b.id)+' by less than a second.'})
+ if(r===closest){
+ const third=order[2],crowded=third?.finish!=null&&third.finish-a.finish<1
+ const delta=crowded?third.finish-a.finish:gap
+ candidate(15,crowded?'Three across':'At the line',{c:{members:[field.get(a.id),field.get(b.id)]},finish:true,timing:timing(order,field),dur:10,
+ number:delta<1?(delta<.001?'<1':Math.round(delta*1000)):delta.toFixed(3),unit:delta<1?'ms':'s',stat:crowded?'First to third':'Closest win of the season',
+ line:crowded?winner.name+', '+who(b.id)+' and '+who(third.id)+' crossed within a second. The gap for the win was '+(gap<.001?'less than 1 ms':Math.round(gap*1000)+' ms')+'.':
+ winner.name+' held off '+who(b.id)+' in the tightest finish of the eight rounds.'})
  }
  if(started>=3&&finished<=started/2){
  candidate(9,'Survival',{number:finished,unit:'/ '+started,stat:'Starters who finished',
@@ -20869,13 +20969,17 @@ function championshipFilm(entries=cup.champions,scope='history'){
  }
  const prev=rounds[r.n-2]?.order.find(x=>x.id===a.id)
  if(prev&&!prev.dns&&prev.finish==null)candidate(9,'Back from a DNF',{title:'DNF → P1',line:winner.name+' failed to finish round '+(r.n-1)+'. One race later, they beat the field.'})
- if(gap>=1)candidate(4+Math.min(3,gap/2),'Clear air',{number:gap.toFixed(2),unit:'s',stat:'Winning margin',line:winner.name+' crossed the line '+gap.toFixed(2)+' seconds before '+who(b.id)+'.'})
+ if(gap>=1&&r!==closest)candidate(4+Math.min(3,gap/2),'Clear air',{timing:timing(order,field),number:gap.toFixed(2),unit:'s',stat:'Winning margin',line:winner.name+' crossed the line '+gap.toFixed(2)+' seconds before '+who(b.id)+'.'})
  }
  // The overview accounts for every round, including skipped and all-DNF races.
  add({chapter:start?'The run-in':'Opening rounds',tag:c.season+'   /   Race winners   /   Rounds '+pad(start+1)+' – '+pad(start+4),
  rounds:block,dur:8})
- const pick=moments.sort((a,b)=>b.weight-a.weight)[0]?.scene
+ const ranked=moments.sort((a,b)=>b.weight-a.weight)
+ const pick=ranked[0]?.scene
  if(pick){used.add(pick.chapter);add(pick)}
+ // Let a second race shine when the timing graphic would otherwise bury it.
+ const extra=pick?.finish&&ranked.find(m=>m.weight>=7&&m.scene.tag!==pick.tag)?.scene
+ if(extra){used.add(extra.chapter);add(extra)}
  }
  half(0)
  const halfway=entrants.map((row,i)=>({c:rows[i],count:points(row.members,races.slice(0,4))})).sort((a,b)=>b.count-a.count)
@@ -20887,7 +20991,37 @@ function championshipFilm(entries=cup.champions,scope='history'){
  add({chapter:'Halfway standings',tag:c.season+'   /   Points after round 04',title:gap?'Halfway':'All square',c:leader.c,line,ranking:halfway.slice(0,5),dur:10})
  }
  half(4)
- add({...showdown(c,entrant),dur:10})
+ // Reuse the same evidence as the sport-wide records, restricted to this season.
+ const features=[]
+ raceStories([c],racer,entrant,(scene,group,weight)=>{
+ if(['form','career','fight'].includes(group)&&!scene.curve&&!used.has(scene.chapter)){
+ features.push({scene,weight})
+ }
+ })
+ const decider=showdown(c,entrant)
+ const bonus=row=>races.reduce((total,r)=>total+r.order.reduce((s,a,i)=>
+ s+(row.members.includes(a.id)?Math.max(0,a.points-(a.finish==null?0:awards[i])):0),0),0)
+ const earned=bonus(champ),edge=earned-bonus(entrants[1])
+ if(edge>0&&edge>=decider.gap){
+ const swing=edge-decider.gap
+ features.push({weight:12,scene:{chapter:'Every point mattered',tag:when(c),c,number:earned,unit:'pts',stat:'Speed and pit bonuses',
+ line:(swing?decider.curve[1].name+' scored '+amount(swing,'point')+' more on finishes alone.':'Finishing positions alone left the top two level.')+
+ ' '+c.name+' picked up '+amount(edge,'extra bonus point')+' over that rival.'}})
+ }
+ const feature=features.sort((a,b)=>b.weight-a.weight)[0]
+ if(feature)add(feature.scene)
+ add({...decider,dur:10})
+ const playoff=archive.tiebreak
+ if(playoff&&decider.gap===0&&playoff.groups.some(g=>g.includes(champ.members[0]))){
+ const finishers=timing(playoff.order,field),winner=finishers[0]
+ if(finishers.length>1){
+ const city=raceVenueOf(playoff)?.city
+ const line=team?winner.member.name+' took the flag. The team title went to '+c.name+' on the combined playoff result.':
+ winner.member.name+' took the chequered flag with the title on the line. The eight-round points totals stayed level.'
+ add({chapter:'One more race',tag:c.season+'   /   Tiebreak'+(city?'   /   '+city:''),title:'One more race',
+ c,finish:true,timing:finishers,line,dur:10})
+ }
+ }
  if(team){
  const [a,b]=champ.members
  finale.line=who(a)+' contributed '+amount(points([a],races),'point')+' and '+who(b)+' added '+points([b],races)+' to seal the team title.'
@@ -20914,14 +21048,10 @@ function championshipFilm(entries=cup.champions,scope='history'){
  const random=rng(seed),previous=history.at(-2)?.e.filmTopics
  const recent=new Set(Array.isArray(previous)?previous:[])
  const themes=[
- ['Chasing','Glory',['crown','career','fight']],
- ['Fine','Lines',['finish','fight','pairs']],
- ['Flat','Out',['pace','place','form']],
- ['Against','The Odds',['grit','fight','form']],
- ['Long','Game',['career','crown','table']],
- ['Final','Lap',['fight','finish','place']]
+ ['crown','career','fight'],['finish','fight','pairs'],['pace','place','form'],
+ ['grit','fight','form'],['career','crown','table'],['fight','finish','place']
  ]
- const [title,subtitle,focus]=themes[(n-1)%themes.length]
+ const focus=themes[(n-1)%themes.length]
  const scales={crown:'era',roll:'era',table:'career',career:'career',place:'career',
  fight:'campaign',form:'round',pairs:'round',grit:'race',finish:'finish',pace:'finish'}
  function offer(scene,group='crown',weight=6,season=scene.c?.n){
@@ -20933,22 +21063,16 @@ function championshipFilm(entries=cup.champions,scope='history'){
  const words=(scene.line||'').trim().split(/\s+/).length
  scene.dur??=words>26?12:words>18||scene.curve||scene.form?10:8
  scene.index=scenes.length
+ scene.history=!seasonOnly
  scene.shot=scene.opening?random()*.48:1+Math.floor(random()*96)
  scene.transpose=[0,-2,3,-3,2,5][(n-1)%themes.length]
- scene.aerial=!!scene.finish||(!scene.final&&!scene.opening&&!scene.form&&!scenes.at(-1)?.aerial&&random()<.47)
+ scene.aerial=!scene.postcard&&(!!scene.finish||(!scene.final&&!scene.opening&&!scene.form&&!scenes.at(-1)?.aerial&&random()<.47))
  scene.paint=scene.c?scene.c.members.map(m=>rgb(paint(m))):[rgb('#ff2514')]
  scenes.push(scene)
  }
  if(seasonOnly){seasonReview(last,racer,entrant,add);return scenes}
  const logged=history.filter(c=>c.e.raceArchive)
  const sparse=history.filter(c=>!c.e.raceArchive)
-
- if(first.league.races.length>1){
- const score=first.points==null?'':' with '+amount(first.points,'point')
- offer({chapter:'The first champion',tag:when(first),title:first.name,c:first,
- line:'The first '+first.format.toLowerCase()+' title went to '+first.name+score+'.',
- meta:first.wins==null?[]:[amount(first.wins,'race win')]},'crown',5)
- }
 
  // Compare like formats. A renamed marble keeps its career, a new pairing starts another.
  for(const league of series.values()){
@@ -21117,9 +21241,28 @@ function championshipFilm(entries=cup.champions,scope='history'){
  line,c,ranking:ranking.slice(0,5).map(r=>({c:r.at(-1),count:r.length})),dur:total===1?6:10,total,top}
  }).sort((a,b)=>b.top-a.top||b.total-a.total)
  raceStories(history,racer,entrant,offer)
- add({chapter:'Opening titles',tag:'Chasing Glory   /   Film '+pad(n),title,subtitle,c:boards[0].c,opening:true,dur:6,
+ add({chapter:'Opening titles',tag:'Marble Rush   /   History of the sport',title:'Our',subtitle:'Story',c:first,opening:true,dur:7,
  meta:[n===1?first.season:'Seasons 01 – '+pad(n),amount(different,'champion')]})
- for(const board of boards)add(board)
+
+ // The first page always belongs to the founders, including handwritten records.
+ function print(c,chapter,line){
+ const archive=c.e.raceArchive
+ const lastRace=archive?.tiebreak||archive?.races.at(-1),venue=lastRace&&raceVenueOf(lastRace)
+ add({chapter,tag:when(c),title:c.name,c,line,dur:12,
+ postcard:{venue,label:venue?venue.city+'  /  '+(archive.tiebreak?'Tiebreak':'Final round'):'Champions’ roll'}})
+ }
+ const openingRace=first.e.raceArchive?.races[0],openingWinner=openingRace?.order[0]
+ let opening='There was a time when the whole history of Marble Rush fit on a single line. This was the first name we wrote.'
+ if(openingWinner?.finish!=null){
+ const m=archiveMarbles(first.e).get(openingWinner.id),winner=short(racer(openingWinner.id,m.name))
+ const city=raceVenueOf(openingRace)?.city
+ const start=city?'It began in '+city+'. ':'On opening day, '
+ opening=start+(first.members.length===1&&first.e.raceArchive.entrants[0].members.includes(openingWinner.id)?
+ first.name+' won the very first race. When the season ended, that same name went on the trophy.':
+ winner+' took the first chequered flag. By season’s end, '+first.name+' lifted the trophy. There was still room on it for all the years to come.')
+ }
+ print(first,'Where it began',opening)
+ for(const board of boards)if(board.total>1)add(board)
 
  // Story slots belong to different eras. A year with eight complete logs
  // contributes many candidates, but does not get eight votes for screen time.
@@ -21133,6 +21276,7 @@ function championshipFilm(entries=cup.champions,scope='history'){
  let best,high=-Infinity
  for(const s of events){
  if(s.scale!==scale||topics.has(s.topic)||!accept(s))continue
+ if(n>1&&s.season===n&&last.e.raceArchive&&['campaign','round','race','finish'].includes(s.scale))continue
  if(s.form&&chosen.some(x=>x.form)||s.curve&&chosen.some(x=>x.curve))continue
  if(s.ranking&&previous.ranking&&chosen.length)continue
  if(scale==='finish'&&chosen.some(x=>x.scale==='race'&&x.tag===s.tag))continue
@@ -21171,27 +21315,55 @@ function championshipFilm(entries=cup.champions,scope='history'){
  const raceTable=()=>logged.length>=2&&take('career',s=>s.ranking)
  const records=sparse.length>logged.length?historyTable()||raceTable():raceTable()||historyTable()
  if(n>=3||!records)take('career',s=>!s.ranking&&(s.season||logged.length>=2))
- // Leave room for a finish or a speed record even if only one log survived.
- const soleLog=n>=4&&logged.length===1?logged[0].n:0
- const detail=s=>s.season!==soleLog
- take('campaign',detail)
- take('round',detail)
- const incident=take('race',s=>detail(s)&&fresh(s))
+ take('campaign')
+ take('round')
+ const incident=take('race',fresh)
  if(!take('finish')&&!incident)take('race')||take('campaign')
+ // Give every new edition a scene drawn from the season just completed.
+ if(n>1&&last.e.raceArchive){
+ const latest=events.filter(s=>s.season===n&&!s.ranking&&!s.roll&&!topics.has(s.topic)&&
+ ['campaign','round','race','finish'].includes(s.scale))
+ const pick=latest.sort((a,b)=>b.score-a.score)[0]||showdown(last,entrant)
+ add({...pick,chapter:'The newest chapter',tag:last.season+'   /   '+pick.chapter+((/R0[1-8]|Tiebreak/.test(pick.tag))?'   /   '+pick.tag.split('/').slice(1).join('/').trim():'')})
+ }
 
  const meta=[]
  if(last.points!=null)meta.push(last.points+' pts')
  if(last.wins!=null)meta.push(amount(last.wins,'race win'))
- const next=seasonLabel(n+1),kind=last.format.toLowerCase(),name=last.name
- const endings=n===1?['The first name in the record book. Who will take the crown in '+next+'?']:
- last.streak>1?[name+' made it '+last.streak+' straight '+kind+' titles. Who can break the run in '+next+'?',
- 'The crown stays with '+name+'. The streak now stands at '+last.streak+' consecutive '+kind+' championships.']:
- last.count>1?['Title number '+last.count+' for '+name+'. The defence begins in '+next+'.',
- name+' last held this title in '+last.prior.season+'. Now the crown is back.']:
- ['A first '+kind+' crown for '+name+'. Next comes the defence in '+next+'.',
- 'A new name on the '+kind+' trophy. In '+next+', '+name+' will start as defending champion.']
- add({chapter:'Reigning champion',tag:last.season+'   /   '+(last.e.members?'Team champions':'Reigning champion'),
- title:name,meta,line:endings[Math.floor(random()*endings.length)],final:true,c:last,dur:10})
+ const kind=last.format.toLowerCase(),name=last.name
+ if(n>1){
+ // Follow the same entrant through old classifications, even after a rename.
+ const old=last.league.races.slice(0,-1).flatMap(year=>{
+ const result=year.e.raceArchive?.entrants.findIndex(row=>
+ row.members.map(id=>colors[id]).sort().join('+')===last.key)
+ const place=result!=null?(result<0?null:result+1):savedField(year,racer).find(row=>row.key===last.key)?.place
+ return place?[{year,place}]:[]
+ })
+ const near=old.filter(r=>r.place===2),debut=old[0]
+ let line
+ if(last.streak>1){
+ const start=last.league.races[last.round-last.streak]
+ line='Keep the photograph from '+start.season+' beside this one. '+name+' has held the '+kind+' crown for '+amount(last.streak,'straight season')+' in this division.'
+ }else if(last.prior){
+ line='The last time was '+last.prior.season+'. After '+amount(last.gap,kind+' season')+' away from the top, '+name+' brought the trophy home again.'
+ }else if(near.length){
+ line='Remember '+near[0].year.season+'? '+name+' came second'+(near.length>1?' then, and '+amount(near.length-1,'more time')+' after that':' that year')+'. This time the top step belongs to '+name+'.'
+ }else if(debut){
+ line='Look back at the results from '+debut.year.season+'. There’s '+name+', down in '+ordinal(debut.place)+' place. Now look at the name on the trophy.'
+ }else if(last.members.length===1){
+ const pair=history.slice(0,-1).reverse().find(c=>c.e.members&&c.members.some(m=>m.color.toLowerCase()===last.key))
+ if(pair)line='In '+pair.season+', '+name+' shared the team title with '+pair.members.find(m=>m.color.toLowerCase()!==last.key).name+'. This time the engraving has room for just one name.'
+ }
+ if(!line)line=last.round===1?'A new tradition began in '+last.season+'. Every list of '+kind+' champions will start with '+name+'.':
+ 'There was a first time for '+first.name+' in '+first.season+'. In '+last.season+' it was '+name+'’s turn to see a dream come true.'
+ print(last,'A place in history',line)
+ }
+ const again=n>1&&first.key===last.key&&first.name===last.name
+ const line=n===1?'One season, one name on the trophy. Wherever this sport takes us, we’ll always have this first year.':
+ again?'It’s the name we began with. After '+amount(n,'season')+', here it is again. What a privilege to have seen it from the start.':
+ 'From '+first.name+' to '+name+', every champion has left us a season to remember. Here’s to everyone who lined up alongside them.'
+ add({chapter:'The roll of honour',tag:last.season+'   /   '+(last.e.members?'Team champions':'Reigning champion'),
+ title:name,meta,line,honours:history,final:true,c:last,dur:12})
  return scenes
  }
  return editFilm()
@@ -21276,11 +21448,43 @@ function bindStory(){
  if(scene.line)group.append(reveal(el('p','filmLine',scene.line),.95))
  stage.append(group)
  }
+ function postcard(scene){
+ const {venue,label}=scene.postcard
+ const frame=el('figure','filmBoard archivePrint'),photo=el('div','printView')
+ const skyline=el('div','printSky'),subjects=el('div','printRacers')
+ if(venue){
+ // Only built-in venue artwork goes into the print. Keep SVG IDs local to the film.
+ skyline.innerHTML=venue===ridgeVenue?ridgeArt:panorama(districts.indexOf(venue)).replaceAll('sky'+districts.indexOf(venue),'printSky')
+ }
+ subjects.append(...scene.c.members.map(m=>championOrb(m,film.portraits)))
+ const caption=el('figcaption','')
+ caption.append(el('span','',label),el('b','',scene.c.season))
+ photo.append(skyline,subjects)
+ frame.append(photo,caption)
+ return reveal(frame,0,[{transform:'rotate(3deg) scale(.93)'},{transform:'rotate(-1.5deg) scale(1.02)'}],scene.dur)
+ }
+ function finishCamera(scene){
+ const panel=el('div','filmBoard finishCamera'),rows=scene.timing
+ const span=Math.max(.001,rows.at(-1).gap)
+ panel.append(el('div','finishLabel','At the stripe   /   Time gaps'))
+ rows.forEach(({member,time,gap},i)=>{
+ const lane=el('div','finishLane'),track=el('div','finishTrack'),runner=championOrb(member,film.portraits)
+ const name=el('span','',member.name)
+ const clock=i?gap>0&&gap<.001?'+<0.001 s':'+'+gap.toFixed(3)+' s':time.toFixed(3)+' s'
+ const crossing=1.6+2.6*gap/span
+ lane.append(el('small','','P'+(i+1)),name,reveal(el('b','',clock),crossing))
+ track.append(reveal(runner,crossing-1.4,[{left:'1%'},{left:'82%'}],1.4))
+ lane.append(track)
+ panel.append(lane)
+ })
+ return panel
+ }
  function enter(scene){
  film.motion.forEach(a=>a.cancel());film.motion=[]
  film.scene=scene
  stage.replaceChildren()
- const board=scene.rounds||scene.roll||scene.ranking||scene.curve
+ const board=scene.rounds||scene.roll||scene.ranking||scene.curve||scene.postcard||scene.timing
+ dialog.classList.toggle('heritage',scene.history)
  dialog.dataset.shot=board?'board':scene.aerial?'aerial':'track'
  $('storyChapter').firstElementChild.textContent=pad(scene.index+1)+' / '+pad(film.scenes.length)
  $('storyChapter').lastElementChild.textContent=scene.chapter
@@ -21291,6 +21495,8 @@ function bindStory(){
  stage.append(fallback)
  }
  if(scene.rounds||scene.roll){rollCall(scene);return}
+ if(scene.postcard)stage.append(postcard(scene))
+ if(scene.timing)stage.append(finishCamera(scene))
  if(scene.curve)stage.append(chart(scene))
  if(scene.ranking)stage.append(table(scene))
  const copy=el('section','filmCopy')
@@ -21339,6 +21545,18 @@ function bindStory(){
  copy.append(reveal(meta,.62))
  }
  if(scene.line)copy.append(reveal(el('p','filmLine',scene.line),.85))
+ if(scene.honours?.length>1){
+ // One stripe per championship, in the colours worn when the title was won.
+ const colours=el('div','filmColours')
+ colours.setAttribute('aria-label','Championship colours in season order')
+ for(const year of scene.honours){
+ const stripe=el('i','')
+ stripe.style.background=ink(year)
+ stripe.setAttribute('aria-label',year.season+' · '+year.name)
+ colours.append(stripe)
+ }
+ copy.append(reveal(colours,1.8,[{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],3))
+ }
  }
  const clock=t=>pad(Math.floor(t/60))+':'+pad(Math.floor(t%60))
  function button(id,name,d){
@@ -21360,8 +21578,12 @@ function bindStory(){
  if(change||force)enter(scene)
  for(const motion of f.motion)motion.currentTime=local*1000
  const still=stillGlints.matches
+ if(scene.history){
+ const fade=Math.min(scene.index?local/.65:1,scene.final?1:(scene.dur-local)/.6)
+ stage.style.opacity=still?1:clamp01(fade)
+ }else stage.style.opacity=1
  const cut=scene.final||local<scene.dur-.22?(scene.index?local:1):local-scene.dur
- $('storyCut').style.transform='translateX('+(still||cut>.25?-130:(cut/.22*104-21))+'%) skewX(-22deg)'
+ $('storyCut').style.transform='translateX('+(still||scene.history||cut>.25?-130:(cut/.22*104-21))+'%) skewX(-22deg)'
  if(lens&&(force||change||(!still&&t-f.draw>=1/48))){
  lens(scene,still?0:t,still?.5:local/scene.dur)
  f.draw=t
@@ -21450,8 +21672,8 @@ function bindStory(){
  selector.replaceChildren()
  for(let i=n;i>=1;i--)selector.add(new Option(seasonLabel(i),String(i)))
  selectReview(n)
- poster(historyButton,n===1?'All time':'Seasons 01 – '+pad(n),history,
- {index:3,aerial:true,paint:[history[0].paint[0],filmRGB('#ff3827')]})
+ poster(historyButton,'Through '+seasonLabel(n),history,
+ {index:3,aerial:true,paint:[history[0].paint[0],history.at(-1).paint[0]]})
  library.showModal()
  }
  $('leaveFilms').onclick=()=>library.close()
@@ -22555,6 +22777,25 @@ const raceAudio=(()=>{
  const step=next++,at=step/4,t=Math.max(ctx.currentTime,origin+at)
  const pos=at-scene.start
  if(pos>=scene.dur){next--;break}
+ if(scene.history){
+ // Let the opening phrase return over a sustained chord at the end.
+ if(scene.final&&pos>=8)continue
+ const bar=scene.final?(pos<4?3:0):Math.floor(at/4)%4
+ const harmony=[[38,45,54,57,62,66],[33,40,52,57,61,64],[35,42,50,54,59,62],[31,38,50,55,59,62]][bar]
+ const notes=harmony.map(n=>n+scene.transpose)
+ if(step%16===0||!pos||scene.final&&pos===4){
+ for(const [i,n] of notes.entries())voice(bus,t,5.6,i<2?.093:.041,hz(n),hz(n+.025),'triangle',i%2?.32:-.32,.68)
+ }
+ const beat=scene.final?pos*4:step%16
+ const phrase=scene.final?[3,,,4,,,,,5,,,,4,,,,4]:[2,,,3,,4,,,,5,,,4,,3]
+ const index=phrase[beat]
+ if(index!=null){
+ const pitch=hz(notes[index]+12)
+ voice(bus,t,3.8,.14,pitch,undefined,'sine',-.15,.025)
+ voice(bus,t,1.3,.032,pitch*2.002,undefined,'sine',.16,.012)
+ }
+ continue
+ }
  const notes=scene.final?[38,45,50,53,57,64]:[[38,45,50,53,57,62],[34,41,46,50,53,60],[41,48,53,57,60,65],[36,43,48,52,55,62]][Math.floor(at/4)%4]
  const chord=scene.transpose?notes.map(n=>n+scene.transpose):notes
  if(scene.final&&pos>=6)continue
