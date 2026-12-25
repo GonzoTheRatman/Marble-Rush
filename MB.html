@@ -156,25 +156,66 @@ dialog p{text-align:left}
 @media(max-width:760px){#mixPanel{top:54px;right:10px}}
 .championLink{width:100%;margin:12px auto 0;border-radius:13px;background:#fff0c7;color:#714812;font-size:14px;font-weight:850;min-height:37px}
 .championLink::before{content:"";width:20px;height:17px;background:#e79b14;clip-path:polygon(0 10%,27% 44%,50% 0,73% 44%,100% 10%,86% 78%,14% 78%,14% 86%,86% 86%,86% 100%,14% 100%,14% 78%);display:inline-block}
-#champions{width:min(430px,94vw)}
-#championStorage{display:block;color:#526879;font-size:12px;margin-top:12px}
+#champions{width:min(590px,95vw);background:#0c182d;color:#fff9e6;border:1px solid #e6bf74;scrollbar-color:#b39866 #101f36;color-scheme:dark}
+#championStorage{display:block;color:#adbed6;font-size:12px;margin-top:12px}
 #championForm{text-align:left}
-#championForm h2{font-size:21px;text-align:center}
-#championForm label,#championForm legend{display:block;font-size:13px;font-weight:800}
-#championForm input:not([type=radio]),#championForm select{display:block;width:100%;margin-top:5px;border:1px solid #cbd9e2;border-radius:11px;padding:10px;background:white;color:inherit;font:inherit;font-size:16px}
-#championForm fieldset{margin:15px 0;padding:0;border:0}
-.pastPalette{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
-.pastPalette label{cursor:pointer;position:relative;text-align:center;padding:7px 0;background:#eff4f7;border:2px solid transparent;border-radius:13px;font-size:12px}
-.pastPalette label:has(:checked){background:#def6ef;border-color:#067d70}
-.pastPalette label:has(:focus-visible){outline:2px solid #142d46}
-.pastPalette input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
-.pastPalette .orb{display:block;width:29px;height:29px;margin:0 auto 5px}
-#pastError{color:#aa3624;margin:0 0 10px}
-#pastDetails{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
-#pastActions{display:flex;justify-content:space-between;margin-top:12px}
-#pastActions button{padding:8px;color:#186878;border-radius:10px;font-size:13px}
-#pastActions #pastRemove{color:#aa3624}
-#championForm p{font-size:13px}
+#championForm header,#pastActions,.pastTools,.pastRowHead{display:flex;align-items:center;gap:8px}
+#championForm header{justify-content:space-between;margin-bottom:16px}
+#championForm h2{font-size:clamp(20px,4vw,25px);letter-spacing:-.7px;font-weight:950}
+#pastFormat,#pastStandings small{color:#ffda80;font-size:11px;letter-spacing:1px;text-transform:uppercase;font-weight:850}
+#championForm label,#championForm legend{display:block;font-size:13px;font-weight:800;padding:0;min-width:0}
+#championForm input:not([type=radio]),#championForm select{display:block;width:100%;min-width:0;height:40px;margin-top:5px;border:1px solid #465671;border-radius:10px;padding:0 10px;background:#172842;color:#fff;font:inherit;font-size:16px}
+#championForm input::placeholder{color:#a7b6ce;font-weight:500;font-size:14px}
+#championForm select{cursor:pointer}
+#championForm :focus-visible,.pastPalette label:has(:focus-visible),.pastModes label:has(:focus-visible){outline:2px solid #89e2fa;outline-offset:2px}
+#championForm fieldset{margin:12px 0;padding:0;border:0;min-width:0}
+#pastDetails,#pastWinner,.pastRowFields{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+#pastWinner{grid-template-columns:2fr 1fr 1fr}
+#pastDetails fieldset{margin:0}
+.pastModes,.pastPalette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:5px}
+.pastModes{grid-template-columns:1fr 1fr;height:40px}
+#championForm :is(.pastPalette,.pastModes) label{display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;position:relative;background:#1a2a44;border:1px solid transparent;border-radius:10px}
+#championForm .pastPalette label{padding:9px 0;font-size:12px;overflow-wrap:anywhere}
+#championForm :is(.pastPalette,.pastModes) label:has(:checked){background:#ffda80;border-color:#ffe8b1;color:#33270c}
+#championForm .pastModes label:has(#pastExtreme:checked){background:#ff8359;border-color:#ffa07d;color:#301204}
+.pastPalette input,.pastModes input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+.pastPalette .orb{width:20px;height:20px}
+#championForm p{font-size:13px;color:#b9c9de;margin:6px 0 12px;overflow-wrap:anywhere}
+#pastStandings{border-top:1px solid #ffffff26;margin-top:18px;padding-top:14px}
+#pastStandings h3{margin:0;font-size:17px}
+#pastStandings small{margin-left:5px;font-size:10px}
+#pastRows{padding:0;list-style:none;margin:0}
+#pastRows li{padding:8px 10px 11px;background:#ffffff08;border-radius:12px;margin-bottom:8px}
+.pastRowHead b{margin-right:auto;font-size:14px;color:#ffda80}
+.pastRowFields{grid-template-columns:minmax(115px,auto) 1fr 78px;align-items:center;gap:6px}
+.pastPicks{display:flex;gap:6px}
+#championForm .pastPicks label{display:flex;align-items:center;position:relative;flex:1}
+.pastPicks .orb{position:absolute;left:8px;top:15px;width:18px;height:18px;pointer-events:none}
+#championForm .pastPicks select{padding:0 2px 0 30px;font-size:14px}
+#championForm button{padding:10px 12px;color:#ffdf96;border-radius:10px;font-size:13px;font-weight:800;background:#ffffff0b;border:1px solid #ffffff30}
+#championForm button:hover{background:#ffffff1a}
+#championForm button:disabled{opacity:.3;cursor:default;transform:none}
+#championForm .pastRowHead button{padding:0;width:34px;height:32px;font-size:18px}
+#championForm :is(.remove,#pastRemove),#championForm #pastError{color:#ffaf98}
+#championForm #pastError{margin:12px 0 0;font-weight:750}
+#pastActions{margin-top:18px;flex-wrap:wrap}
+#championForm #pastSave{background:linear-gradient(#ffe69f,#ffce61);color:#322302;margin-left:auto;padding:12px 18px;font-size:15px}
+#championForm #pastRemove{border-color:transparent;background:none}
+#seasonGrid .pastTotal{margin-left:7px;color:#ffdd91;font-size:13px}
+#seasonGrid .pastTeam{margin:3px 0}
+@media(max-width:570px){
+ #champions:has(#championForm:not([hidden])){padding:16px 12px}
+ #championForm .pastPalette label{flex-direction:column;gap:4px;padding:6px 0;font-size:11px}
+ #pastDetails{grid-template-columns:1fr 1.5fr;gap:6px}
+ #pastWinner{grid-template-columns:1fr 1fr;gap:7px}
+ #pastWinner label:first-child,.pastPicks{grid-column:1/-1}
+ .pastRowFields{grid-template-columns:1fr 78px;gap:0 6px}
+ #championForm button,#championForm #pastSave{font-size:12px;padding:10px 8px}
+ #pastActions,.pastTools{gap:5px}
+ #championForm #pastRemove{order:3;flex-basis:100%}
+ #championForm #pastSave{flex:1}
+ #championForm .pastModes label{font-size:12px}
+}
 #saveBackup{width:min(440px,94vw);text-align:left}
 #saveBackup header{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #backupClose{flex:none;width:36px;height:36px;border-radius:12px;background:#e8eff3;font-size:23px}
@@ -697,6 +738,12 @@ dialog p{text-align:left}
 #seasonGrid b{font-size:13px;line-height:1.2}
 #seasonGrid small{font-size:11px;color:#b9c9de;margin-top:2px}
 @media(max-width:720px){#seasonGrid{margin:12px 18px 0}#seasonGrid ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){
+ #seasonGrid{margin-inline:9px}
+ #seasonGrid li div{gap:6px;min-height:32px}
+ #seasonGrid .orb{width:23px;height:23px;margin-inline:2px}
+ #seasonGrid b{font-size:12px}
+}
 #archiveBar{padding-top:22px}
 #archiveBar h2{font-size:22px}
 #championCaption,#championHistory:not([hidden])~#championStorage{color:#adbed6;font-size:13px}
@@ -2330,18 +2377,42 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <ol id="championList" aria-label="Season winners"></ol>
 </div>
 </div>
-<form id="championForm" hidden>
-<h2 id="pastTitle">Add past champion</h2>
-<p>Season 1 is the oldest. Past winners appear before automatically recorded champions.</p>
-<label>Champion name<input id="pastName" required maxlength="40" autocomplete="off"></label>
+<form id="championForm" hidden autocomplete="off">
+<header><h2 id="pastTitle">Add past champion</h2><span id="pastFormat"></span></header>
+<div id="pastDetails">
+<label>Season<select id="pastSeason" aria-describedby="pastPreview"></select></label>
+<fieldset><legend>Season mode</legend><div class="pastModes">
+<label><input name="pastMode" type="radio" value="standard" checked>Standard</label>
+<label><input name="pastMode" type="radio" value="extreme" id="pastExtreme">X-treme</label>
+</div></fieldset>
+</div>
+<p id="pastPreview" aria-live="polite"></p>
+<div id="pastWinner">
+<label><span id="pastNameLabel">Champion name</span><input id="pastName" required maxlength="40" placeholder="Name"></label>
+<label>Points<input id="pastPoints" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" placeholder="Optional"></label>
+<label>Race wins<input id="pastWins" type="number" inputmode="numeric" min="0" max="8" step="1" placeholder="0–8"></label>
+</div>
 <fieldset><legend id="pastColorLabel">Champion color</legend><div class="pastPalette" id="pastColors"></div></fieldset>
 <fieldset id="pastPartner" hidden disabled><legend>Second marble color</legend><div class="pastPalette" id="pastPartnerColors"></div></fieldset>
+<section id="pastStandings" aria-labelledby="pastStandingsTitle">
+<h3 id="pastStandingsTitle">Final standings <small>Optional</small></h3>
+<p>The champion takes first place. Add finishers in order and leave unknown scores blank.</p>
+<ol id="pastRows" start="2"></ol>
+<div class="pastTools"><button type="button" id="pastNext">＋ Add position</button><button type="button" id="pastFill">Fill remaining places</button></div>
+</section>
 <p id="pastError" role="alert" hidden></p>
-<div id="pastDetails"><label>Season<select id="pastSeason"></select></label>
-<label>Points (optional)<input id="pastPoints" type="number" min="0" step="1" placeholder="Unknown"></label></div>
-<button class="go" type="submit">Save champion</button>
-<div id="pastActions"><button type="button" id="pastCancel">Cancel</button><button type="button" id="pastRemove">Remove entry</button></div>
+<div id="pastActions"><button type="button" id="pastCancel">Cancel</button><button type="button" id="pastRemove">Remove entry</button><button type="submit" id="pastSave">Save champion</button></div>
 </form>
+<template id="pastRowTemplate">
+<li>
+<div class="pastRowHead"><b></b><button type="button" class="up">↑</button><button type="button" class="down">↓</button><button type="button" class="remove">×</button></div>
+<div class="pastRowFields">
+<div class="pastPicks"></div>
+<input class="pastRacer" type="text" maxlength="40">
+<input class="pastScore" type="number" inputmode="numeric" min="0" max="9007199254740991" step="1" placeholder="Pts">
+</div>
+</li>
+</template>
 <small id="championStorage"></small>
 </dialog>
 <dialog id="seasonSetup" aria-labelledby="seasonSetupTitle">
@@ -19600,7 +19671,12 @@ function cleanEarned(value){
 function cleanClosing(value){
  return Array.isArray(value)&&value.length===COUNT&&value.every(Number.isInteger)?[...value]:null
 }
-function seasonNumberOf(state){return state.champions.length+(state.recorded?0:1)}
+// A manually appended season may follow the race results still on screen.
+function seasonNumberOf(state){
+ if(!state.recorded)return state.champions.length+1
+ const index=state.champions.findLastIndex(entry=>!entry.manual)
+ return index<0?state.champions.length:index+1
+}
 // Keeps a finished season's earnings. A season with no races leaves no record.
 function archiveEarnings(state){
  const number=seasonNumberOf(state)
@@ -19612,14 +19688,14 @@ function archiveEarnings(state){
 // Every season from 1. A season with no saved record is estimated from the average of the finished seasons that have one.
 // With no saved records there is nothing to average, so no estimated rows are shown.
 function wealthHistory(root){
- const current=seasonNumberOf(cup),finished=Math.max(current-1,0)
+ const current=seasonNumberOf(cup),finished=cup.champions.length
  const archive=new Map((cup.earnedSeasons??[]).map(record=>[record.season,record]))
  const recorded=Array.from({length:finished},(_,i)=>archive.get(i+1)).filter(Boolean)
  const total={race:0,prize:0}
  for(const record of recorded)for(const key of earnedKeys)total[key]+=record.earned[root][key]
  const average=recorded.length?Object.fromEntries(earnedKeys.map(key=>[key,wholeAom(total[key]/recorded.length)])):null
  const rows=[]
- for(let s=1;s<=current;s++){
+ for(let s=1;s<=Math.max(current,finished);s++){
  const record=archive.get(s)
  if(s===current)rows.push({season:s,values:cup.earned[root],closing:null,source:'In progress'})
  else if(record)rows.push({season:s,values:record.earned[root],closing:record.closing?.[root]??null,source:record.complete?'Recorded':'Partial'})
@@ -20050,7 +20126,7 @@ function championArchive(format){
 function defendingTitle(format=cup.format){
  if(!seasonMode||!format)return null
  // Keep the same defenders through the results of the season they just raced.
- const end=cup.champions.length-(cup.recorded?1:0)
+ const end=seasonNumberOf(cup)-1
  const history=championArchive(format).filter(({index})=>index<end)
  const champion=history.at(-1)?.entry
  if(!champion)return null
@@ -20111,7 +20187,7 @@ function seasonEarnings(){
 }
 function recordChampion(){
  if(!seasonComplete())return
- const archived=cup.champions.at(-1)
+ const archived=cup.champions[seasonNumberOf(cup)-1]
  const needsRank=Array.isArray(archived?.grid)&&archived.gridRanked!==true
  if(cup.recorded&&(!archived||archived.manual||(archived.raceArchive&&!needsRank&&p1Label(archived.p1))))return
  const standings=cupScores()
@@ -20148,58 +20224,165 @@ function recordChampion(){
  prepareChampionshipFilm()
  return true
 }
+// Season numbers are positions across both formats. Keep separately indexed
+// wallet records attached to their seasons through inserts, moves and removals.
+function placePastChampion(index,pos,record){
+ if(index!=null){
+ cup.champions.splice(index,1)
+ for(const row of cup.earnedSeasons)if(row.season>index+1)row.season--
+ }
+ if(record){
+ cup.champions.splice(pos,0,record)
+ for(const row of cup.earnedSeasons)if(row.season>=pos+1)row.season++
+ }
+}
 function editPastChampion(index){
  const form=$('championForm'),entry=cup.champions[index]
  if(entry&&!entry.manual)return
  const isPair=entry?!!entry.members:championFormat==='pairs'
+ const size=isPair?2:1,grid=archivedGrid(entry),rows=$('pastRows')
  $('champions').setAttribute('aria-labelledby','pastTitle')
  $('championHistory').hidden=true
  form.hidden=false
  form.reset()
+ rows.replaceChildren()
  $('pastName').setCustomValidity('')
- $('pastTitle').textContent=(entry?'Edit past ':'Add past ')+(isPair?'team champion':'individual champion')
+ $('pastTitle').textContent=entry?'Edit past champion':'Add past champion'
+ $('pastFormat').textContent=isPair?'Team':'Individual'
+ $('pastNameLabel').textContent=isPair?'Winning team name':'Champion name'
  $('pastName').value=entry?.name??''
  $('pastPoints').value=entry?.points??''
+ $('pastWins').value=p1Label(entry?.p1)?entry.p1:''
+ $('pastExtreme').checked=entry?.extreme===true
  $('pastRemove').hidden=!entry
  $('pastColorLabel').textContent=isPair?'First marble color':'Champion color'
  $('pastPartner').hidden=$('pastPartner').disabled=!isPair
  $('pastError').hidden=true
- const slots=cup.champions.filter(c=>c.manual).length+(entry?0:1)
- $('pastSeason').replaceChildren()
- for(let n=1;n<=slots;n++)$('pastSeason').add(new Option('#'+n,n))
- $('pastSeason').value=entry?index+1:slots
- function paletteFor(container,group,member){
+ form.oninput=()=>$('pastError').hidden=true
+ const season=$('pastSeason'),others=cup.champions.filter((_,i)=>i!==index)
+ season.replaceChildren()
+ for(let n=1;n<=others.length+1;n++)season.add(new Option(seasonLabel(n),n))
+ season.value=entry?index+1:others.length+1
+ season.onchange=()=>{
+ const pos=Number(season.value)-1
+ let note=others.length?'Adds the latest season. Earlier seasons keep their numbers.':'This will be the first season in the Hall of Champions.'
+ if(entry&&pos===index)note='Keeps this season in its current position.'
+ else if(entry&&pos>index)note='Moves '+entry.name+' to '+seasonLabel(pos+1)+'. '+(pos===index+1?others[index].name+' moves to '+seasonLabel(index+1)+'.':'Seasons '+(index+2)+'–'+(pos+1)+' move down one number.')
+ else if(others[pos]){
+ const last=entry?index:others.length
+ note=others[pos].name+' moves to '+seasonLabel(pos+2)+'.'+(last>pos+1?' Seasons '+(pos+1)+'–'+last+' become '+(pos+2)+'–'+(last+1)+'.':'')
+ }
+ $('pastPreview').textContent=note
+ }
+ season.onchange()
  const palette=names.map((colorName,id)=>({colorName,color:colors[id]}))
- const matches=c=>c.color===member?.color&&c.colorName===member?.colorName
- if(member&&!palette.some(matches))palette.push({colorName:member.colorName,color:member.color})
+ const saved=championMembers(entry),savedMembers=grid.flatMap(row=>row.members)
+ const colorIndex=m=>palette.findIndex(c=>c.color===m?.color?.toLowerCase())
+ for(const member of [...saved,...savedMembers]){
+ if(archiveColor(member.color)&&colorIndex(member)<0)palette.push({colorName:member.colorName||member.name,color:member.color.toLowerCase()})
+ }
+ function paletteFor(container,group,member){
  $(container).replaceChildren()
  palette.forEach((c,i)=>{
  const label=document.createElement('label'),radio=document.createElement('input'),ball=document.createElement('span')
- radio.type='radio';radio.name=group;radio.value=i;radio.required=true;radio.checked=matches(c)
- radio.onchange=()=>$('pastError').hidden=true
+ radio.type='radio';radio.name=group;radio.value=i;radio.required=true;radio.checked=i===colorIndex(member)
  ball.className='orb';ball.style.setProperty('--c',c.color)
  label.append(radio,ball,c.colorName)
  $(container).append(label)
  })
- return palette
  }
- const saved=championMembers(entry)
- const first=paletteFor('pastColors','pastColor',saved[0])
- const second=isPair?paletteFor('pastPartnerColors','pastPartnerColor',saved[1]):[]
- if(!isPair)$('pastPartnerColors').replaceChildren()
+ paletteFor('pastColors','pastColor',saved[0])
+ if(isPair)paletteFor('pastPartnerColors','pastPartnerColor',saved[1])
+ else $('pastPartnerColors').replaceChildren()
+ const winnerIds=()=>Array.from(form.querySelectorAll('.pastPalette input:checked'),el=>Number(el.value))
+ const rowIds=li=>Array.from(li.querySelectorAll('select'),el=>Number(el.value))
+ const unused=()=>{
+ const used=new Set([...winnerIds(),...Array.from(rows.children).flatMap(rowIds)])
+ return names.map((_,id)=>id).filter(id=>!used.has(id))
+ }
+ const defaultName=id=>id<COUNT?nameOf(id):palette[id].colorName
+ function refresh(){
+ const full=rows.children.length+1>=COUNT/size
+ $('pastNext').hidden=$('pastFill').hidden=full
+ $('pastNext').textContent='＋ Add '+ordinal(rows.children.length+2)+' place'
+ for(const [i,li] of Array.from(rows.children).entries()){
+ const place='P'+(i+2)
+ li.querySelector('b').textContent=place
+ li.querySelector('.up').disabled=i===0
+ li.querySelector('.down').disabled=i===rows.children.length-1
+ const label=(el,text)=>el.setAttribute('aria-label',place+' '+text)
+ label(li.querySelector('.up'),'move up')
+ label(li.querySelector('.down'),'move down')
+ label(li.querySelector('.remove'),'remove')
+ label(li.querySelector('.pastRacer'),isPair?'team name':'marble name')
+ label(li.querySelector('.pastScore'),'points')
+ li.querySelectorAll('select').forEach((select,j)=>label(select,'marble color'+(isPair?' '+(j+1):'')))
+ }
+ $('pastError').hidden=true
+ }
+ function addRow(ids,initial){
+ const li=$('pastRowTemplate').content.firstElementChild.cloneNode(true)
+ const racer=li.querySelector('.pastRacer')
+ racer.value=initial?.name??(initial&&!isPair?initial.members[0].name:'')
+ li.querySelector('.pastScore').value=initial?.points??''
+ function update(){
+ li.querySelectorAll('select').forEach(el=>el.parentElement.style.setProperty('--c',palette[el.value].color))
+ racer.placeholder=rowIds(li).map(defaultName).join(' & ')
+ }
+ for(const id of ids){
+ const label=document.createElement('label'),ball=document.createElement('span'),select=document.createElement('select')
+ ball.className='orb'
+ palette.forEach((c,i)=>select.add(new Option(c.colorName,i)))
+ select.value=id
+ select.onchange=update
+ label.append(ball,select)
+ li.querySelector('.pastPicks').append(label)
+ }
+ update()
+ li.querySelector('.up').onclick=()=>{rows.insertBefore(li,li.previousElementSibling);refresh();li.scrollIntoView({block:'nearest'})}
+ li.querySelector('.down').onclick=()=>{rows.insertBefore(li.nextElementSibling,li);refresh();li.scrollIntoView({block:'nearest'})}
+ li.querySelector('.remove').onclick=()=>{li.remove();refresh()}
+ rows.append(li)
+ return li
+ }
+ for(const row of grid){
+ if(row.members.length!==size||row.members.some(m=>colorIndex(m)<0)||championKey(row)===championKey(entry))continue
+ if(rows.children.length+1<COUNT/size)addRow(row.members.map(colorIndex),row)
+ }
+ refresh()
+ function error(message){
+ $('pastError').textContent=message
+ $('pastError').hidden=false
+ $('pastError').scrollIntoView({block:'nearest'})
+ }
+ function extend(fill){
+ if(winnerIds().length!==size)return error(isPair?'Choose both winning colors first.':'Choose the champion color first.')
+ if(new Set(winnerIds()).size!==size)return error('Choose two different winning colors.')
+ const available=unused()
+ let first
+ while(available.length>=size&&rows.children.length+1<COUNT/size){
+ const li=addRow(available.splice(0,size))
+ first??=li
+ if(!fill)break
+ }
+ refresh()
+ first?.querySelector('select').focus()
+ }
+ $('pastNext').onclick=()=>extend(false)
+ $('pastFill').onclick=()=>extend(true)
  function commit(record){
- if(entry)cup.champions.splice(index,1)
- const pos=Number($('pastSeason').value)-1
- if(record)cup.champions.splice(pos,0,record)
+ const pos=Number(season.value)-1
+ placePastChampion(index,pos,record)
  // Single-race players can differ from the saved season roster.
  persistCup()
- if(seasonMode&&phase==="lobby")picker()
- openChampions()
- const banners=championArchive(championFormat)
- const row=$('championList').children[banners.length-1-banners.findIndex(({index})=>index===pos)]
- const target=record?row.querySelector('button'):$('pastAdd')
- target.focus()
- target.scrollIntoView({block:'nearest'})
+ if(seasonMode&&phase==='lobby')picker()
+ if(seasonMode&&phase==='end'&&cup.recorded&&broadcastDesktop.matches&&!$('podium').hidden){
+ $('endHead').textContent=$('endHead').textContent.replace(/^Season \d+/,seasonLabel(seasonNumberOf(cup)))
+ }
+ openChampions(championFormat,record)
+ if(record?.grid?.length)$('seasonGrid').open=true
+ const target=record?$('championList').querySelector('[aria-pressed="true"]'):$('pastAdd')
+ target.focus({preventScroll:true})
  }
  form.onsubmit=e=>{
  e.preventDefault()
@@ -20209,29 +20392,60 @@ function editPastChampion(index){
  $('pastName').reportValidity()
  return
  }
- const color=first[form.elements.pastColor.value]
- const record={manual:true,name,...color,points:$('pastPoints').value===''?null:$('pastPoints').valueAsNumber}
- if(p1Label(entry?.p1))record.p1=entry.p1
- if(Array.isArray(entry?.grid)){
- record.grid=entry.grid
- if(entry.gridRanked===true)record.gridRanked=true
+ const number=input=>input.value===''?null:input.valueAsNumber
+ const ids=winnerIds(),used=new Set(ids)
+ if(used.size!==size)return error('Choose two different winning colors.')
+ const member=id=>{
+ const previous=[...(isPair?saved:[]),...savedMembers].find(m=>colorIndex(m)===id)
+ return {name:defaultName(id),...previous,...palette[id]}
  }
+ const winners=ids.map(member)
+ const record={...entry,manual:true,name,...palette[ids[0]],points:number($('pastPoints')),extreme:$('pastExtreme').checked}
+ if($('pastWins').value!=='')record.p1=number($('pastWins'))
+ else delete record.p1
  if(isPair){
- const partner=second[form.elements.pastPartnerColor.value]
- if(color.color.toLowerCase()===partner.color.toLowerCase()){
- $('pastError').textContent='Choose two different marble colors.'
- $('pastError').hidden=false
- return
+ record.members=winners
+ record.colorName=winners.map(m=>m.colorName).join(' & ')
+ }else{
+ winners[0].name=name
+ if(record.p1!=null)winners[0].p1=record.p1
+ else delete winners[0].p1
  }
- record.members=[color,partner].map(member=>({name:member.colorName,...member}))
- record.colorName=color.colorName+' & '+partner.colorName
+ const groups=[winners],totals=[{name,points:record.points}]
+ let last=record.points
+ for(const li of rows.children){
+ const ids=rowIds(li),position=groups.length+1
+ for(const id of ids){
+ if(used.has(id))return error('P'+position+' repeats '+palette[id].colorName+'. Use each marble only once.')
+ used.add(id)
+ }
+ const points=number(li.querySelector('.pastScore'))
+ if(points!=null){
+ if(last!=null&&points>last)return error('P'+position+' has more points than a higher finisher. Check the score or move the row up.')
+ last=points
+ }
+ const input=li.querySelector('.pastRacer'),name=input.value.trim()||input.placeholder
+ const members=ids.map(member)
+ if(!isPair)members[0].name=name
+ groups.push(members)
+ totals.push({name,points})
+ }
+ if(groups.length>1){
+ record.grid=groups
+ record.gridRanked=true
+ record.gridTotals=totals
+ }else{
+ delete record.grid
+ delete record.gridRanked
+ delete record.gridTotals
  }
  commit(record)
  }
  $('pastRemove').onclick=()=>{
- if(entry&&confirm('Remove '+entry.name+' from Champions?'))commit(null)
+ if(entry&&confirm('Remove '+entry.name+' and this season’s standings? Later seasons will move down one number.'))commit(null)
  }
- $('pastName').focus()
+ $('pastName').focus({preventScroll:true})
+ $('champions').scrollTop=0
 }
 function championshipRecords(history){
  const totals=new Map(),streaks=new Map(),scores=new Map(),wins=new Map()
@@ -20322,7 +20536,10 @@ function archivedGrid(entry){
  return entry.grid.slice(0,COUNT).flatMap((group,i)=>{
  if(!Array.isArray(group))return []
  const members=group.slice(0,2).filter(member=>typeof member?.name==='string'&&member.name.trim())
- return members.length?[{members,place:entry.gridRanked===true?i+1:null}]:[]
+ const total=entry.gridTotals?.[i]
+ const name=typeof total?.name==='string'?total.name:null
+ const points=Number.isSafeInteger(total?.points)?total.points:null
+ return members.length?[{members,place:entry.gridRanked===true?i+1:null,name,points}]:[]
  })
 }
 function archiveMarbles(entry){
@@ -20365,13 +20582,24 @@ function renderRaceArchive(entry){
 function renderSeasonGrid(grid,portraits){
  const list=$('seasonGridList')
  list.replaceChildren()
- for(const {members,place} of grid){
+ for(const {members,place,name:teamName,points} of grid){
  const row=document.createElement('li')
  if(place){
  const badge=textNode('span','P'+place)
  badge.className='gridPlace'+(place===1?' first':'')
  badge.setAttribute('aria-label','Position '+place)
  row.append(badge)
+ }
+ if(points!=null){
+ const score=textNode('span',points+' pts')
+ score.className='pastTotal'
+ row.append(score)
+ }
+ if(members.length>1&&teamName){
+ const team=textNode('b',teamName)
+ team.className='pastTeam'
+ team.dir='auto'
+ row.append(team)
  }
  for(const member of members){
  const card=document.createElement('div'),detail=document.createElement('span'),name=textNode('b',member.name)
@@ -20380,7 +20608,7 @@ function renderSeasonGrid(grid,portraits){
  detail.append(name)
  if(look||archiveColor(member.color))card.append(championOrb(member,portraits))
  const description=look?outfitLabels(look).join(' · '):member.colorName
- if(typeof description==='string'&&description)detail.append(textNode('small',description))
+ if(typeof description==='string'&&description&&description!==member.name)detail.append(textNode('small',description))
  card.append(detail)
  row.append(card)
  }
@@ -20866,11 +21094,11 @@ function championshipFilm(entries=cup.champions,scope='history'){
  // Old saves may hold the lineup and race-win counts without a result sheet.
  // A grid only carries finishing positions when it was explicitly ranked.
  function savedField(c,racer){
- return archivedGrid(c.e).flatMap(({members,place})=>{
+ return archivedGrid(c.e).flatMap(({members,place,name:savedName})=>{
  if(members.length!==c.members.length||members.some(m=>!archiveColor(m.color)))return []
  const key=championKey({members})
- const name=key===c.key?c.name:short(members.map(m=>racer(colors.indexOf(m.color.toLowerCase()),m.name)).join(' & '))
- const wins=members.every(m=>p1Label(m.p1))?members.reduce((total,m)=>total+m.p1,0):null
+ const name=key===c.key?c.name:short(savedName||members.map(m=>racer(colors.indexOf(m.color.toLowerCase()),m.name)).join(' & '))
+ const wins=key===c.key&&c.wins!=null?c.wins:members.every(m=>p1Label(m.p1))?members.reduce((total,m)=>total+m.p1,0):null
  return [{key,name,members,place,wins}]
  })
  }
@@ -21727,7 +21955,7 @@ function extremeMedal(){
  badge.append($('extremeToggle').firstElementChild.cloneNode(true))
  return badge
 }
-function openChampions(format=championFormat??(cup.format==='pairs'?'pairs':'individual')){
+function openChampions(format=championFormat??(cup.format==='pairs'?'pairs':'individual'),selected){
  championFormat=format
  const dialog=$('champions'),list=$('championList'),history=championArchive(format),count=history.length
  for(const [key,id] of Object.entries(championTabs)){
@@ -21841,7 +22069,7 @@ function openChampions(format=championFormat??(cup.format==='pairs'?'pairs':'ind
  }
  list.append(row)
  }
- spotlight(count-1)
+ spotlight(selected?history.findIndex(({entry})=>entry===selected):count-1)
  if(!dialog.open)dialog.showModal()
  dialog.scrollTop=0
 }
@@ -21870,6 +22098,16 @@ function parseSaveBackup(raw){
  const text=value=>typeof value==='string'&&value.trim().length>0
  const uniqueIds=ids=>ids.every(marble)&&new Set(ids).size===ids.length
  const member=value=>object(value)&&text(value.name)&&text(value.colorName)&&archiveColor(value.color)&&(value.look==null||archivedLook(value.look,state))
+ function validPastStandings(entry){
+ // Older saves can have a grid without per-position scores.
+ if(entry.gridTotals==null)return true
+ const size=entry.members?2:1,grid=entry.grid,totals=entry.gridTotals
+ if(!Array.isArray(grid)||!grid.length||grid.length>COUNT/size||!Array.isArray(totals)||totals.length!==grid.length||
+ !grid.every(group=>Array.isArray(group)&&group.length===size&&group.every(member))||
+ !totals.every(row=>object(row)&&text(row.name)&&(row.points==null||integer(row.points))))return false
+ const colors=grid.flat().map(m=>m.color.toLowerCase())
+ return new Set(colors).size===colors.length&&championKey({members:grid[0]})===championKey(entry)
+ }
  const champion=value=>member(value)&&(value.points==null||integer(value.points))&&
  (value.members==null||(Array.isArray(value.members)&&value.members.length===2&&value.members.every(member)&&value.members[0].color.toLowerCase()!==value.members[1].color.toLowerCase()))
  const speed=(value,ids)=>value==null||(object(value)&&ids.includes(value.id)&&Number.isFinite(value.speed)&&value.speed>=0)
@@ -21939,7 +22177,7 @@ function parseSaveBackup(raw){
  !Array.isArray(state.roster)||!state.roster.every(pair=>Array.isArray(pair)&&pair.length===2&&text(pair[1]))||!uniqueIds(state.roster.map(pair=>pair[0]))||
  !Array.isArray(state.races)||state.races.length>8||!state.races.every(race)||(state.results&&!state.races.length)||
  (state.paintings!=null&&(!Array.isArray(state.paintings)||!state.paintings.every(validPainting)))||
- !Array.isArray(state.champions)||!state.champions.every(entry=>champion(entry)&&validRaceArchive(entry))||
+ !Array.isArray(state.champions)||!state.champions.every(entry=>champion(entry)&&validPastStandings(entry)&&validRaceArchive(entry))||
  !Array.isArray(state.teams)||![8,COUNT].includes(state.teams.length)||!state.teams.every(team)||
  (state.format!=null&&state.format!=='individual'&&(state.format!=='pairs'||!validPairs(state.pairs)))||
  (state.seasonPaid!=null&&typeof state.seasonPaid!=='boolean')||
@@ -22393,7 +22631,7 @@ function displayResult(podium=false){
  $('subtitle').textContent='Final podium'
  if(broadcastDesktop.matches){
  const {name,total,places}=leaders[0]
- $('endHead').textContent=seasonLabel(cup.champions.length)+'   /   '+(pairSeason()?'Team champions':'Champion')+(replay?' · Tiebreak':'')
+ $('endHead').textContent=seasonLabel(seasonNumberOf(cup))+'   /   '+(pairSeason()?'Team champions':'Champion')+(replay?' · Tiebreak':'')
  $('winner').textContent=name
  $('subtitle').textContent=total+' pts   |   '+places[0]+' race '+(places[0]===1?'win':'wins')
  }
