@@ -25531,6 +25531,12 @@ function raceGlass(color,finish=0,pattern=0,edition=2,ink=null){
  if(!cache.has(key)){
  const team=gpTeam(pattern),branded=!!ink||revised||!!team||colaLiveries.includes(pattern)
  const map=ink?ink:revised?liveryArtwork(pattern):team?gpDecal(team):branded?colaDecal(pattern):pattern?liveryMask(pattern):null
+ // The matte wrap supplies its own finish without the glass shader's reflections.
+ if(!ink&&team?.art==='matte'){
+ const matte=new THREE.MeshStandardMaterial({map:liveryArtwork(pattern),roughness:1,metalness:0,envMapIntensity:.12})
+ cache.set(key,matte)
+ return matte
+ }
  const m=new THREE.MeshStandardMaterial({color,roughness:[.24,.88,.34,.18,.38,.27,.39,.73,.68,.35,.24,.21][finish]??.24,map})
  m.defines={...m.defines,FINISH:finish,ACCENT:pattern>=10&&!branded?1:0}
  m.customProgramCacheKey=()=>'marble-'+finish+'-'+(branded?'decal':pattern>=10?'accent':pattern?'ink':'plain')
@@ -26053,7 +26059,13 @@ const gpTeams=[
  {id:2,name:'SpongeBob',base:'#ffe22e',trim:'#7b4a21',ink:'#3a2111',art:'spongebob',series:'Cartoon'},
  ...[6,2,7].map(id=>({id,name:'Alien',art:'alien',series:'Signature'})),
  // Snow's own livery. Always available to Snow, like the other marble-specific liveries.
- {id:8,name:'BYD',base:'#0b0b0b',trim:'#ffffff',ink:'#ffffff',art:'byd',series:'Custom'}
+ {id:8,name:'BYD',base:'#0b0b0b',trim:'#ffffff',ink:'#ffffff',art:'byd',series:'Custom'},
+ {id:5,name:'Amazon',base:'#ff9900',trim:'#182637',ink:'#ffffff',art:'amazon',series:'Custom'},
+ {id:8,name:'BYD Polar',base:'#ffffff',trim:'#cf1536',ink:'#162233',art:'polar',series:'Custom'},
+ {id:7,name:'FrostBT Alien',base:'#071428',trim:'#51ffef',ink:'#ffffff',art:'frostGP',series:'Custom'},
+ {id:9,name:'Matte Black',base:'#161619',ink:'#f7f6f2',art:'matte',series:'Custom'},
+ {id:0,name:'Matte Red',base:'#cf1926',ink:'#fff9f4',art:'matte',series:'Custom'},
+ {id:5,name:'Amazon Goddess',base:'#ff8120',trim:'#ffdb65',ink:'#321522',art:'amazonQueen',series:'Custom'}
 ]
 function gpTeam(item){return gpTeams[item-28]}
 const styleNames=[
@@ -26497,6 +26509,109 @@ function liveryArtwork(pattern){
  path('M-150 -26H150L132 74H-132Z',trim)
  label('BYD','900 96px "Arial Black",Arial,Helvetica,sans-serif',0,22,240,base,null)
  }
+ function smile(scale=1,color='#ff9900'){
+ g.save();g.scale(scale,scale)
+ path('M-97 19Q-20 67 72 24Q80 20 77 28Q0 91 -97 24Z',color)
+ path('M53 19Q73 8 91 15Q94 29 77 45L81 23Q80 18 53 19',color)
+ g.restore()
+ }
+ function amazonQueen(){
+ const {base,trim,ink}=team
+ const bronze=gradient(-90,166,'#873025','#f59a51','#bb4828')
+ const metal=gradient(-112,105,'#fff5b4','#ffc334','#be5011','#ffed88')
+ box(-256,-192,512,512,gradient(-150,310,'#db340b',base,'#ffb326','#d5390c'))
+ // Sunburst behind the crown.
+ for(let i=0;i<32;i++){
+ g.save();g.rotate(i*PI/16)
+ path('M-9 -125L0 -221L9 -125Z','#ffcb46')
+ g.restore()
+ }
+ dot(0,0,142,'#f9590b',trim,6)
+ dot(0,0,130,null,ink,3)
+ mirrored(()=>{
+ path('M0 -105Q115 -119 138 4Q142 64 193 87L130 83L161 140L46 113L0 82Z',ink)
+ path('M101 -8Q119 76 150 102L118 86L133 112Q96 84 101 -8','#7c2822')
+ path('M0 151L0 90L148 115L211 93L176 155L0 211Z',metal,ink,5)
+ path('M0 136L144 131L175 119L131 158L0 175Z','#b33215')
+ })
+ path('M-95 -53Q-98 59 -56 80L-12 107Q0 113 12 107L56 80Q98 59 95 -53Z',bronze,ink,6)
+ mirrored(()=>{
+ path('M88 -20L80 35L42 61L67 56L47 85L85 59Z','#963123')
+ path('M12 2L22 -8L80 -23L62 -10L23 5Z',ink)
+ path('M16 14Q46 0 78 -1L63 15Q42 29 16 14Z',ink)
+ path('M23 14L64 5Q52 23 23 14Z','#fff8b6')
+ dot(44,12,5,'#ffab00')
+ path('M38 31L82 18L60 32L79 29L46 46Z','#aa1812')
+ path('M20 33L57 23L31 35Z',trim)
+ path('M96 16L109 45L95 77L84 45Z',metal,ink,4)
+ dot(96,44,6,'#007669')
+ path('M64 -51L153 -107L136 -62L103 -43L137 -53L110 -19L75 -9Z',metal,ink,5)
+ path('M91 -53L138 -90L124 -65Z',trim)
+ })
+ path('M-13 47L0 50L14 47L0 55Z','#722021')
+ path('M-25 70L-7 64L0 66L7 64L25 70L8 78H-8Z','#781528')
+ path('M-16 70H16L0 72Z',ink)
+ path('M-99 -31L-113 -91L-43 -65L0 -131L43 -65L113 -91L99 -31L41 -41L0 -6L-41 -41Z',metal,ink,6)
+ path('M-92 -60L-35 -49L0 -98L35 -49L92 -60L38 -37L0 -14L-38 -37Z','#9a350f')
+ path('M0 -94L26 -54L0 -19L-26 -54Z','#006756',trim,5)
+ path('M0 -85L0 -53L-19 -54Z','#6affde')
+ path('M0 -28L0 -53L19 -54Z','#00c69b')
+ star(-8,-63,8,white)
+ }
+ function amazonWrap(){
+ const {base,trim}=team
+ box(-256,-192,512,512,gradient(-160,360,'#ff7600','#ffbe22',base,'#f66000'))
+ mirrored(()=>{
+ path('M0 -80L256 -137V127L0 82Z',gradient(-110,220,'#ff7600',base,'#ff8100'))
+ path('M0 -91L256 -158V-146Z M0 91L256 143V136Z',white)
+ for(let i=0;i<4;i++){
+ g.save();g.translate(141+i*20,0)
+ path('M0 -39L22 0L0 39H-10L10 0L-10 -39Z',i===0?white:trim)
+ g.restore()
+ }
+ })
+ label('amazon','900 68px Arial,sans-serif',0,-10,241,trim)
+ smile(1,trim)
+ }
+ function polarWrap(){
+ const {base,trim,ink}=team
+ box(-256,-192,512,512,gradient(-175,380,'#e1ebfa',base,base,'#edf4ff'))
+ mirrored(()=>{
+ path('M0 -76L256 -159V-94L136 -60Z M0 106L256 67V140Z','#d4e1f1')
+ path('M25 -80L256 -136V-116Z M20 81L256 102V127Z',ink)
+ path('M34 -65L256 -109V-100Z M42 73L256 80V94Z',trim)
+ path('M144 -20L256 -70V-55L170 -21Z M155 23L256 50V64Z','#aebfd2')
+ })
+ // Split strokes echo the continuous light bar on the nose.
+ g.save();g.translate(0,-5)
+ path('M-123 -30H-70Q-43 -30 -43 -13Q-43 -3 -54 0Q-42 4 -42 14Q-42 31 -68 31H-123V-4H-71Q-62 -4 -62 -10Q-62 -16 -71 -16H-123Z',trim)
+ path('M-104 9V17H-70Q-61 17 -61 13Q-61 9 -70 9Z',base)
+ path('M-38 -30H-19V-14Q-19 -7 -8 -7H18V-30H37V10Q37 31 12 31H-35V17H9Q18 17 18 8H-10Q-38 8 -38 -13Z',trim)
+ path('M46 -30H89C139 -30 139 31 89 31H46V-5H65V16H87C113 16 113 -15 87 -15H46Z',trim)
+ g.restore()
+ label('BUILD YOUR DREAMS','bold 15px Arial',0,45,169,ink)
+ }
+ function frostWrap(){
+ const {base,trim}=team
+ box(-256,-192,512,512,gradient(-130,300,'#83ceff','#b3e9ff','#80caff'))
+ mirrored(()=>{
+ path('M0 -80L256 -157V-104L103 -57L0 -66Z M0 100L256 15V86Z','#388acf')
+ path('M0 -90L256 -132V-125Z M35 86L256 41V53Z',trim)
+ path('M0 105L256 77V89Z',white)
+ for(let i=0;i<8;i++)for(let j=0;j<2;j++)if((i+j)%2===0)box(125+i*16,-56+j*16,16,16,base)
+ })
+ // Ice visor, helmet rim and mirrored alien eyes.
+ path('M-125 -43Q0 -105 125 -43L104 12L49 51H-49L-104 12Z',gradient(-67,120,'#fff',trim,'#00a8cb'),base,9)
+ mirrored(()=>{
+ path('M15 25Q20 -18 98 -34Q87 21 15 25Z',base,'#024467',4)
+ path('M34 1Q53 -21 85 -25L59 -13Z','#4284bc')
+ oval(71,-14,8,4,white)
+ path('M111 12L172 -8L134 13L86 37Z',trim)
+ })
+ path('M-12 36Q0 40 12 36',null,base,3)
+ label('FrostBT','italic 1000 43px Arial,sans-serif',0,76,184,white,base,6)
+ path('M-95 99H94L75 106H-102Z',trim)
+ }
  function cartoon(){
  const {art,base}=team,ink='#2e1d26',sponge=art==='spongebob',starfish=art==='patrick'
  const skin=sponge?'#ffdf23':starfish?'#ff969e':base
@@ -26860,6 +26975,14 @@ function liveryArtwork(pattern){
  g.save();g.translate(x,192)
  g.beginPath();g.rect(-256,-192,512,512);g.clip()
  if(team?.art==='alien')alien()
+ else if(team?.art==='matte'){
+ box(-256,-192,512,512,team.base)
+ label('matte™','600 46px "Helvetica Neue",Arial,sans-serif',0,0,158,team.ink)
+ }
+ else if(team?.art==='amazonQueen')amazonQueen()
+ else if(team?.art==='amazon')amazonWrap()
+ else if(team?.art==='polar')polarWrap()
+ else if(team?.art==='frostGP')frostWrap()
  else if(team?.art==='byd')byd()
  else if(team?.art)cartoon()
  else if(team)motorsport()
@@ -26869,7 +26992,7 @@ function liveryArtwork(pattern){
  g.restore()
  }
  // Side details bridge the panels while the shell turns on the track.
- if(signature&&team?.art!=='alien')for(const x of [-64,448]){
+ if(signature&&team?.art!=='alien'&&team?.art!=='matte')for(const x of [-64,448]){
  g.save();g.translate(x,192)
  if(team?.art==='squidward'){
  path('M-32 19V-37L31 -49V5M-31 -24L31 -36',null,team.ink,7)
@@ -26882,6 +27005,20 @@ function liveryArtwork(pattern){
  path('M-12 -7C-55 -77 51 -76 12 -7','#ffeb73','#e09d16',4)
  }
  dot(0,0,16,'#ffac29','#d98b0c',4)
+ }else if(team?.art==='amazonQueen'){
+ dot(0,0,51,team.ink,team.trim,5)
+ dot(0,0,40,'#006756',team.trim,2)
+ star(0,0,34,team.trim)
+ dot(0,0,6,white)
+ }else if(team?.art==='amazon'){
+ dot(0,0,45,team.trim,team.base,4)
+ label('a','900 68px Arial',0,-10,58,white)
+ smile(.35)
+ }else if(team?.art==='polar'){
+ path('M-47 -17L0 -5L47 -17L16 0L0 21L-16 0Z',team.trim)
+ }else if(team?.art==='frostGP'){
+ dot(0,0,47,team.base,team.trim,3)
+ g.scale(.49,.49);paintTeamMark(g,{...team,art:null})
  }else if(team?.art==='byd'){
  dot(0,0,68,team.base,team.trim,5)
  dot(0,0,59,null,team.ink,1.6)
