@@ -16365,7 +16365,8 @@ const trackPropSizes={fruitCart:[1.65,1.3,1.22],hayBale:[1.52,1.04,1.02],fence:[
  firepit:[1.5,.75,1.5],hydrant:[.76,1.18,.76],mudBlock:[1.77,.7,1.22]}
 const districtBreakables=[
  ['cone','mailbox'],['snowman','gift'],['pumpkin','churn'],['sandcastle','float'],
- ['cactus','barrel'],['lantern','blossom'],['mushroom','reeds'],['pastry','suitcase'],['lantern','cone']
+ ['cactus','barrel'],['lantern','blossom'],['mushroom','reeds'],['pastry','suitcase'],['lantern','cone'],
+ ['sandcastle','suitcase']
 ]
 const smashPalette={
  cone:[1,1.4,0xff6823,0x323845],mailbox:[1,1.75,0x2773bc,0xfff8ea],
@@ -16387,7 +16388,8 @@ const trackPropsByBiome=[
  ['fence','fruitCart'], // Tokyo gardens
  ['mudBlock','fence'], // Gaborone boardwalks
  ['fruitCart','hydrant','fence'], // Budapest streets and markets
- ['hydrant','fence','fruitCart'] // Marina Bay
+ ['hydrant','fence','fruitCart'], // Marina Bay
+ ['fruitCart','fence'] // Abu Dhabi Corniche
 ]
 function placeTrackProps(map){
  const random=rng(map.seed^0x37ad19b),themes=trackPropsByBiome[map.biome],sites=[]
@@ -18234,7 +18236,8 @@ const districts=[
  raceVenue('Japan','Tokyo','🇯🇵',0x75b883,0xef538b,0x6bbbc7),
  raceVenue('Botswana','Gaborone','🇧🇼',0x44877b,0xdbfa72,0x296964),
  raceVenue('Hungary','Budapest','🇭🇺',0x9acae6,0xffbd56,0x4197b4),
- raceVenue('Singapore','Singapore','🇸🇬',0x192956,0x27efed,0x113456)
+ raceVenue('Singapore','Singapore','🇸🇬',0x192956,0x27efed,0x113456),
+ raceVenue('United Arab Emirates','Abu Dhabi','🇦🇪',0x207e89,0xffbf50,0x36b7bd)
 ]
 let rotors=[],movers=[],winds=[],camY=0
 function singleRaceHost(random,previous){
@@ -18289,6 +18292,9 @@ function flagPaint(id){
  case 4:rect('#d91023',0,0,160,288);rect('#d91023',320,0,160,288);break
  case 5:ctx.beginPath();ctx.arc(240,144,86,0,2*Math.PI);ctx.fillStyle='#bc002d';ctx.fill();break
  case 6:rect('#75aadb',0,0,480,108);rect('#111',0,120,480,48);rect('#75aadb',0,180,480,108);break
+ case 9:
+ rect('#00732f',120,0,360,96);rect('#101010',120,192,360,96);rect('#ff0000',0,0,120,288)
+ break
  case 8:
  rect(red,0,0,480,144)
  for(const [x,r,col] of [[85,54,snow],[108,51,red]]){
@@ -18343,7 +18349,8 @@ function buildCitySites(id){
  ['Tokyo Tower','Sensō-ji pagoda','Lantern street'],
  ['Three Dikgosi Monument','iTowers','Gaborone Dam'],
  ['Chain Bridge','Danube promenade','Thermal baths'],
- ['Marina Bay Sands','Supertree Grove','Singapore Flyer']
+ ['Marina Bay Sands','Supertree Grove','Singapore Flyer'],
+ ['Sheikh Zayed Grand Mosque','Etihad Towers','Louvre Abu Dhabi']
  ][id]
  function add(z,side,kind){
  const spot={z,side,name:sites[kind]}
@@ -18500,6 +18507,62 @@ function cityModel(id,kind,x,z,side){
  d(0xffcb61,-side*2.88,1.08,s*5.31,.26,.56)
  cap(navy,-side*2.88,1.52,s*5.31,.4,.34)
  }
+ }
+ if(id===9){
+ const pearl=0xfffbef,lagoon=0x1aaaba
+ b(pearl,0,-1.62,0,7.22,.25,13.94)
+ if(kind===0){
+ // White courtyard, gilded domes and four tiered minarets.
+ function dome(a,q,h,r){
+ orb(pearl,a,h,q,r,r*.94,r)
+ d(gold,a,h+r,q,r*.055,r*.52)
+ orb(gold,a,h+r*1.28,q,r*.09)
+ }
+ b(pearl,0,-.16,0,5.1,2.7,9.5)
+ b(cream,0,1.2,0,5.35,.2,9.75)
+ for(let i=-4;i<=4;i++){
+ const a=-side*2.56
+ b(teal,a,-.7,i,.06,1.6,.65)
+ orb(teal,a,.1,i,.06,.5,.325)
+ if(Math.abs(i)>1)dome(0,i*1.03,1.33,.53)
+ }
+ for(const a of [-2.9,2.9])for(const q of [-5.65,5.65]){
+ d(pearl,a,1.1,q,.32,5.25)
+ for(const h of [2.4,3.8,5]){
+ d(gold,a,h,q,.48,.13)
+ d(pearl,a,h+.59,q,h===5?.15:.235,1.08)
+ }
+ cap(gold,a,6.42,q,.24,.8)
+ }
+ for(const a of [-1.76,1.76])for(const q of [-3,0,3])dome(a,q,1.32,.8)
+ d(pearl,0,1.65,0,1.56,.86)
+ d(gold,0,2.08,0,1.6,.12)
+ dome(0,0,2.16,1.56)
+ }else if(kind===1){
+ // Five glass towers with offset crowns and silver ribs.
+ for(const [a,q,h] of [[1,-4.8,7.2],[-1.2,-2.5,9.4],[1.2,0,11],[-1.3,2.5,8],[1,4.9,6.2]]){
+ const u=a*side
+ d(0x176687,u,(h-1.5)/2,q,1.14,h+1.5)
+ for(let y=-.6;y<h;y+=.83)d(lagoon,u,y,q,1.16,.11)
+ for(const j of [-1,1])d(cream,u,h/2-.55,q+j*1.1,.105,h+1.9)
+ d(pearl,u,h,q,1.18,.18)
+ d(glass,u+side*.27,h+.36,q,.83,.62)
+ }
+ }else{
+ // Museum galleries under a perforated silver canopy.
+ b(lagoon,0,-1.46,0,7.25,.12,14)
+ for(let i=-2;i<=2;i++)b(pearl,Math.sin(i),-.65,i*2.1,4.6,1.65,1.96)
+ for(let i=0;i<32;i++){
+ const a=i*PI/16,c=Math.cos(a),s=Math.sin(a)
+ for(const j of [-1,1]){
+ const v=a+j*PI/5
+ beam(i%2?pearl:0xb2c9ca,3.5*c,.54,4.85*s,2.35*Math.cos(v),1.52,3.28*Math.sin(v),.14)
+ }
+ beam(pearl,3.5*c,.54,4.85*s,3.5*Math.cos(a+PI/16),.54,4.85*Math.sin(a+PI/16),.24)
+ }
+ orb(pearl,0,1.48,0,2.54,.48,3.53)
+ }
+ return
  }
  if(id===8){
  const aqua=0x68ffff,pink=0xff62bd,ink=0x20274c,amber=0xffc460
@@ -19213,6 +19276,33 @@ function landscape(random){
  for(let z=start+3;z<end;z+=6){
  let {x,w}=map.at(z)
  for(let s of [-1,1]){
+ if(t===9){
+ const edge=bank(z,s,4),far=n=>edge+s*n
+ // Corniche promenade, date palms, beach and offshore islands.
+ if(!cityLot(z,s)){
+ box(0xe5ac65,far(5),-3.68,z,10,2.66,6.04)
+ box(0xffdf9f,far(3),-2.21,z,6,.31,6.05)
+ box(0xfff6df,far(5.85),-1.88,z,.29,.47,6.04)
+ const u=far(3.6),h=1+random()*1.55
+ disc(0x976138,u,(h-2.1)/2,z,.2,h+2.1)
+ for(let i=0;i<8;i++){
+ const a=i*PI/4+z
+ batch(stone,i%2?0x398557:0x77ae46,u+Math.sin(a),h,z+Math.cos(a),.44,.2,1.43,a,i%2?.28:-.24)
+ }
+ }
+ for(let i=0;i<4;i++)box(0x93e2da,far(11+random()*9),-4.97,z+random()*5,1.3,.04,.16)
+ if(s===1){
+ rock(0xeec087,far(29),-5,z,10,3.5,8)
+ rock(0xffd699,far(34),-4,z,11,5,8)
+ }else{
+ const h=5+random()*12,u=far(25)
+ box(0xd7b98a,u,-4,z,10,2,6.1)
+ box(pick([0x367992,0x4ca3aa,0xd1a87e]),u,h/2-3,z,5,h,4.8)
+ for(let y=-2;y<h-3;y+=1.3)box(0xa6dad6,u,y,z,5.06,.17,4.88)
+ box(white,u,h-3,z,5.2,.3,5)
+ }
+ continue
+ }
  if(t===8){
  singaporeBay(z,s,random)
  continue
@@ -22920,6 +23010,7 @@ const raceAudio=(()=>{
  [138,3,'triangle',[4,7,12,11,9,7,2,4]],
  [134,1,'sine',[0,7,12,14,9,4,11,7]]
  ]
+ styles[9]=styles[3] // Abu Dhabi uses the existing coastal race music.
  const chords=[[0,4,7,11],[-3,0,4,7],[-5,-1,2,5],[-7,-3,0,4]]
  function musicStep(t,i,step,style,rush){
  let [,key,wave,melody]=style,bar=Math.floor(i/16)%16,s=i%16
@@ -24211,7 +24302,8 @@ const roadStyles=[
  {base:'#888c7b',rail:0x77353e,trim:0xd63538,cap:0x433d52},
  {base:'#4b3b32',rail:0x583f30,trim:0x527654,cap:0xb6cb6c},
  {base:'#82746e',rail:0x344c50,trim:0x33746f,cap:0xd9ae5a},
- {base:'#303853',rail:0x31376a,trim:0x29ddf4,cap:0xff538a}
+ {base:'#303853',rail:0x31376a,trim:0x29ddf4,cap:0xff538a},
+ {base:'#445562',rail:0x174e59,trim:0x18b6b5,cap:0xffcb65}
 ]
 let roadFinish
 function roadMaterial(id){
@@ -24246,7 +24338,22 @@ function roadMaterial(id){
  oval(pick(colors),x,y,s,s*range(.34,.85),rand()*Math.PI)
  }}
  rect(roadStyles[id].base,0,0,W,H)
- if(id===8){
+ if(id===9){
+ flecks(15000,['#ecfaff15','#10273328'],1.8)
+ for(const x of [57,W-57]){
+ rect('#13aaa9',x-57,0,114,H)
+ for(let y=0;y<H;y+=128){
+ const stripe=x<W/2?x+25:x-47
+ rect('#fff4df',stripe,y,22,64)
+ rect('#c84638',stripe,y+64,22,64)
+ const u=x<W/2?x-12:x+12
+ for(const [r,color] of [[27,'#f8cb74'],[19,'#156274']]){
+ rect(color,u-r/1.414,y+64-r/1.414,r*1.414,r*1.414)
+ polygon(color,[u-r,y+64,u,y+64-r,u+r,y+64,u,y+64+r])
+ }
+ }
+ }
+ }else if(id===8){
  flecks(18000,['#ffffff12','#050a2426'],2)
  for(const side of [-1,1]){
  const x=W/2+side*320
@@ -24428,7 +24535,8 @@ const kits=[
  {frame:0x502e3c,paint:0xd12633,edge:0xf3b84e,alt:0xf47ba7,spark:0xffb3cd},
  {frame:0x283e34,paint:0x578553,edge:0xf4ee98,alt:0xce695c,spark:0xe6ff72},
  {frame:0x203a43,paint:0x277973,edge:0xffda84,alt:0x99394a,spark:0xffe6ac},
- {frame:0x1d2449,paint:0x1397cb,edge:0x84fffa,alt:0xff3879,spark:0xffdc77}
+ {frame:0x1d2449,paint:0x1397cb,edge:0x84fffa,alt:0xff3879,spark:0xffdc77},
+ {frame:0x143b4a,paint:0x008e95,edge:0xfff3d9,alt:0xe35237,spark:0xffca52}
 ]
 // Fixture colors pair with the road surface in each district.
 const obstacleFinishes=[
@@ -24440,7 +24548,8 @@ const obstacleFinishes=[
  {body:0x984448,deck:0x65535a,trim:0xeac4bb,metal:0x54454c,live:0xffd2ce,idle:0x90676d,glass:0xd6acaf,water:0x718c75},
  {body:0x66543a,deck:0x543d2f,trim:0xc0ad72,metal:0x5b6b48,live:0xe1dc91,idle:0x727047,glass:0xa3aa74,water:0x647447},
  {body:0x786656,deck:0x645952,trim:0xcbb377,metal:0x4d786e,live:0xfde5aa,idle:0x8a855d,glass:0xb5bca3,water:0x5a817d},
- {body:0x42487e,deck:0x232944,trim:0x49ede8,metal:0x665994,live:0xffbc57,idle:0x825494,glass:0x89e2fa,water:0x256fa8}
+ {body:0x42487e,deck:0x232944,trim:0x49ede8,metal:0x665994,live:0xffbc57,idle:0x825494,glass:0x89e2fa,water:0x256fa8},
+ {body:0x20777b,deck:0x234758,trim:0xffc15b,metal:0xa98c65,live:0x7affed,idle:0x82775f,glass:0xbcece8,water:0x24adbc}
 ]
 const glassFinishes=new Map()
 function obstacleGlass(id,tube=false){
@@ -25144,7 +25253,8 @@ const boosterFinishes=[
  {base:0x735356,case:0x9b3c42,drum:0xb48055,band:0xe1b68c,light:0xffceac,wood:true}, // Sakura lacquer and bamboo
  {base:0x594532,case:0x617446,drum:0x67533a,band:0xa09861,light:0xd9ed8d,wood:true}, // Marsh wood and aged brass
  {base:0x746357,case:0x32695f,drum:0x605247,band:0xb99354,light:0xffe6a1}, // Budapest stone and tram hardware
- {base:0x282647,case:0x2d4376,drum:0x492f76,band:0x36eee9,light:0xff77c4}
+ {base:0x282647,case:0x2d4376,drum:0x492f76,band:0x36eee9,light:0xff77c4},
+ {base:0x214653,case:0x008383,drum:0x356071,band:0xffc159,light:0xfff6b6}
 ]
 const speedBoosters=[],boosterLamps=new Map()
 function buildSpeedBooster(start,end,laneAt){
@@ -25792,7 +25902,8 @@ function panorama(id){
  ['#999ad8','#ffdcc9','#a083af','#583557','#edabc8'],
  ['#296075','#a8cca2','#3b7774','#153f45','#408e80'],
  ['#709dd9','#ffdfbb','#988bb1','#30516a','#5da8c5'],
- ['#101843','#e7749b','#62477c','#222451','#156880']
+ ['#101843','#e7749b','#62477c','#222451','#156880'],
+ ['#65c9e6','#ffdeb1','#e6af86','#195670','#16aeb3']
  ][id]
  const rect=(x,y,w,h,c)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'"/>'
  const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
@@ -25801,7 +25912,22 @@ function panorama(id){
  const at=(x,y,s,body)=>'<g transform="translate('+x+' '+y+') scale('+s+')">'+body+'</g>'
  let svg='<svg aria-hidden="true" viewBox="0 0 220 92" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sky'+id+'" x2="0" y2="1"><stop stop-color="'+sky+'"/><stop offset="1" stop-color="'+haze+'"/></linearGradient></defs>'
  svg+=rect(0,0,220,92,'url(#sky'+id+')')+circle(151,29,17,'#fff2bb')+poly('0 60 39 34 68 56 105 27 147 61 199 35 220 56 220 80 0 80',far)+rect(0,66,220,26,water)
- if(id===8){
+ if(id===9){
+ for(const [x,h] of [[9,37],[24,49],[39,59],[54,44],[69,32]]){
+ svg+=poly([x,68,x+3,68-h,x+13,72-h,x+14,68].join(' '),land)
+ for(let y=75-h;y<66;y+=5)svg+=rect(x+4,y,8,1.5,'#71ced5')
+ }
+ const ivory='#fff9e6',gold='#eaa130'
+ for(const x of [94,116,186,208])svg+=rect(x-2,23,4,45,ivory)+rect(x-4,31,8,2,gold)+tri(x,23,3,11,gold)
+ for(const x of [111,130,172,191,151]){
+ const r=x===151?17:9
+ svg+=circle(x,51,r,ivory)+rect(x-1,45-r,2,7,gold)+circle(x,44-r,2,gold)
+ }
+ svg+=rect(92,51,118,17,ivory)
+ for(let x=101;x<207;x+=10)svg+=circle(x,60,3,land)+rect(x-3,60,6,8,land)
+ svg+=rect(0,68,220,3,'#ffcb78')
+ for(let i=0;i<23;i++)svg+=rect(i*10,73+(i*7)%17,7,1,'#a1f0de')
+ }else if(id===8){
  for(let x=0;x<220;x+=12){
  const top=39+(x%18)
  svg+=rect(x,top,10,69-top,land)+rect(x,top,10,1.5,'#ffb579')
@@ -30974,8 +31100,8 @@ function ridgeSync(){
 function build(){
  scene.fog.near=map.extreme?43:31
  scene.fog.far=map.extreme?105:76
- scene.background.set(map.extreme?[0x8ddcef,0xffd49d,0xf59a86,0xa0aff0][map.layout%4]:map.biome===8?0x101338:0x9adde9)
- scene.fog.color.set(map.extreme?[0xbdebf5,0xffe6bc,0xffc7aa,0xcacffb][map.layout%4]:map.biome===8?0x343568:0xbdebf5)
+ scene.background.set(map.extreme?[0x8ddcef,0xffd49d,0xf59a86,0xa0aff0][map.layout%4]:map.biome===8?0x101338:map.biome===9?0x75d3ec:0x9adde9)
+ scene.fog.color.set(map.extreme?[0xbdebf5,0xffe6bc,0xffc7aa,0xcacffb][map.layout%4]:map.biome===8?0x343568:map.biome===9?0xffdeba:0xbdebf5)
  if(root){root.traverse(o=>{if(o.isSprite&&(o.parent?.userData.kind||o.material.map===pitGlowMap))o.material.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry?.userData.road)o.geometry.dispose()});scene.remove(root)}
  rotors=[];movers=[];winds=[];roadFlows.length=0;speedBoosters.length=0;camY=0;root=group(scene);spinners=[];balls=[];fx=[]
  let random=rng(map.seed+7)
@@ -31266,7 +31392,7 @@ function lobby(){
 }
 // Inter-round atlas. Project the same great circle for the globe rotation,
 // the route and its moving tip, including journeys across the date line.
-const tourCities=[[-74,40.71],[24.94,60.17],[-75.7,45.42],[151.2,-33.87],[-77.04,-12.05],[139.7,35.68],[25.92,-24.63],[19.04,47.5],[103.85,1.29]]
+const tourCities=[[-74,40.71],[24.94,60.17],[-75.7,45.42],[151.2,-33.87],[-77.04,-12.05],[139.7,35.68],[25.92,-24.63],[19.04,47.5],[103.85,1.29],[54.38,24.45]]
 function tourVector(lon,lat){
  const a=lon*Math.PI/180,b=lat*Math.PI/180
  return new THREE.Vector3(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b))
@@ -31420,7 +31546,7 @@ function drawRaceFilm(dt,now){
  }else{
  const u=f.reduced?.5:t/.6,focus=bank(6,1,7.5)+(map.biome===7?3.47:4.25)
  // Keep the taller spires in frame and show the full width of the river frontage.
- const [height,radius]=[[2.3,14],[1.6,14],[3.1,16.9],[.55,20],[0,13],[3.1,16],[.75,13],[.8,17],[2.35,21]][map.biome]
+ const [height,radius]=[[2.3,14],[1.6,14],[3.1,16.9],[.55,20],[0,13],[3.1,16],[.75,13],[.8,17],[2.35,21],[2.25,20]][map.biome]
  const angle=(map.biome===7?1.38:map.biome===8?1.29:1.04)-.57*u
  camera.position.set(focus-radius*Math.sin(angle),height+7.8-4.1*u,6+radius*Math.cos(angle))
  camera.lookAt(focus,height,6)
