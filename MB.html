@@ -143,8 +143,8 @@ dialog p{text-align:left}
 #cupInfo{width:min(440px,94vw)}
 #cupInfo p{font-size:13px}
 #cupInfo h2{margin:12px 0}
-.history{display:flex;justify-content:space-between;font-size:13px;padding:5px;border-bottom:1px solid #e1eaee}
-.history span{color:#607789}
+.history{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:13px;padding:5px;border-bottom:1px solid #e1eaee}
+.history span{text-align:right;color:#607789}
 #resetCup{margin:14px auto 0;color:#a34121;background:none}
 #results .row b,#cupList .row b{text-align:left}
 @media(max-width:760px){.seg{margin-bottom:7px}.seg button{padding:5px;font-size:12px}#tally{display:grid;grid-template-columns:1fr 1fr;gap:4px}#tally .points-gap{font-size:10px}#tally em{font-size:11px}}
@@ -167,18 +167,15 @@ dialog p{text-align:left}
 #championForm input:not([type=radio]),#championForm select{display:block;width:100%;min-width:0;height:40px;margin-top:5px;border:1px solid #465671;border-radius:10px;padding:0 10px;background:#172842;color:#fff;font:inherit;font-size:16px}
 #championForm input::placeholder{color:#a7b6ce;font-weight:500;font-size:14px}
 #championForm select{cursor:pointer}
-#championForm :focus-visible,.pastPalette label:has(:focus-visible),.pastModes label:has(:focus-visible){outline:2px solid #89e2fa;outline-offset:2px}
+#championForm :focus-visible,.pastPalette label:has(:focus-visible){outline:2px solid #89e2fa;outline-offset:2px}
 #championForm fieldset{margin:12px 0;padding:0;border:0;min-width:0}
-#pastDetails,#pastWinner,.pastRowFields{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
+#pastWinner,.pastRowFields{display:grid;grid-template-columns:1fr 1.15fr;gap:10px}
 #pastWinner{grid-template-columns:2fr 1fr 1fr}
-#pastDetails fieldset{margin:0}
-.pastModes,.pastPalette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:5px}
-.pastModes{grid-template-columns:1fr 1fr;height:40px}
-#championForm :is(.pastPalette,.pastModes) label{display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;position:relative;background:#1a2a44;border:1px solid transparent;border-radius:10px}
+.pastPalette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:5px}
+#championForm .pastPalette label{display:flex;justify-content:center;align-items:center;gap:6px;cursor:pointer;position:relative;background:#1a2a44;border:1px solid transparent;border-radius:10px}
 #championForm .pastPalette label{padding:9px 0;font-size:12px;overflow-wrap:anywhere}
-#championForm :is(.pastPalette,.pastModes) label:has(:checked){background:#ffda80;border-color:#ffe8b1;color:#33270c}
-#championForm .pastModes label:has(#pastExtreme:checked){background:#ff8359;border-color:#ffa07d;color:#301204}
-.pastPalette input,.pastModes input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
+#championForm .pastPalette label:has(:checked){background:#ffda80;border-color:#ffe8b1;color:#33270c}
+.pastPalette input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;margin:0}
 .pastPalette .orb{width:20px;height:20px}
 #championForm p{font-size:13px;color:#b9c9de;margin:6px 0 12px;overflow-wrap:anywhere}
 #pastStandings{border-top:1px solid #ffffff26;margin-top:18px;padding-top:14px}
@@ -206,7 +203,6 @@ dialog p{text-align:left}
 @media(max-width:570px){
  #champions:has(#championForm:not([hidden])){padding:16px 12px}
  #championForm .pastPalette label{flex-direction:column;gap:4px;padding:6px 0;font-size:11px}
- #pastDetails{grid-template-columns:1fr 1.5fr;gap:6px}
  #pastWinner{grid-template-columns:1fr 1fr;gap:7px}
  #pastWinner label:first-child,.pastPicks{grid-column:1/-1}
  .pastRowFields{grid-template-columns:1fr 78px;gap:0 6px}
@@ -214,7 +210,6 @@ dialog p{text-align:left}
  #pastActions,.pastTools{gap:5px}
  #championForm #pastRemove{order:3;flex-basis:100%}
  #championForm #pastSave{flex:1}
- #championForm .pastModes label{font-size:12px}
 }
 #saveBackup{width:min(440px,94vw);text-align:left}
 #saveBackup header{display:flex;justify-content:space-between;align-items:center;gap:12px}
@@ -1216,18 +1211,7 @@ dialog p{text-align:left}
  #poolActions #ownershipStatus:empty{display:none}
 }
 
-#seasonSetup #extremeToggle{width:100%;margin:16px 0 0;display:flex;gap:14px;align-items:center;text-align:left;border:1px solid #ffffff47;background:linear-gradient(108deg,#22272cfa,#161b20ef);border-radius:4px;padding:13px 15px;color:#fff;transform:none}
-#extremeToggle svg,.extremeMedal svg{stroke:none;width:38px;height:34px;color:#ff6538;flex:none}
-#extremeToggle span{flex:1}
-#extremeToggle b{font:900 italic clamp(16px,1.35vw,22px)/1.1 var(--mr-copy);letter-spacing:-.4px;text-transform:uppercase}
-#extremeToggle small{display:block;color:#ced0d5;font:500 clamp(12px,.94vw,16px)/1.35 var(--mr-copy);margin-top:4px}
-#extremeToggle i{width:43px;height:24px;padding:3px;background:#575e67;border-radius:20px;flex:none}
-#extremeToggle i:after{content:"";display:block;width:18px;height:18px;border-radius:50%;background:white;transition:transform .18s}
-#seasonSetup #extremeToggle[aria-checked=true]{border-color:#ff8c43;background:linear-gradient(110deg,#612715,#341811ed)}
-#extremeToggle[aria-checked=true] i{background:#ff632d}
-#extremeToggle[aria-checked=true] i:after{transform:translateX(19px)}
-#seasonSetup #extremeToggle:hover{border-color:white}
-#seasonSetup #extremeToggle+#setupModes{margin-top:10px}
+.extremeMedal svg{stroke:none;color:#ff6538;flex:none}
 .extremeMedal{display:inline-flex!important;background:#192432;border:1px solid #ffbc54;border-radius:5px;vertical-align:middle;padding:2px 3px;margin-left:5px}
 #championList .extremeMedal svg,#honour .extremeMedal svg{width:15px;height:14px;stroke:none;filter:none}
 /* Desktop race broadcast. The film and the game share a wordmark, lens and type. */
@@ -1510,7 +1494,6 @@ dialog p{text-align:left}
  #setupSheet:has(#formatPairs[aria-pressed=true]){
   #setupEyebrow{margin-bottom:5px}
   #seasonSetupTitle{font-size:min(4.5vw,6.6vh)}
-  #extremeToggle{margin-top:9px;padding-block:8px}
   #setupModes{margin:8px 0}
   #seasonRosterHelp{margin-bottom:6px;max-width:none}
   #setupPairs{gap:4px;margin:6px 0 0}
@@ -2167,7 +2150,7 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <label for="music">Music<output id="musicLevel"></output></label><input id="music" type="range" min="0" max="100">
 <label for="effects">Sound effects<output id="effectsLevel"></output></label><input id="effects" type="range" min="0" max="100">
 <button id="silence">Mute all</button></section>
-<section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><div id="lobbyEyebrow"></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><label id="countryPick" hidden>Country <select id="countrySelect"></select></label><div id="tally"></div><div id="options"></div><div id="summary"></div><ul id="raceEffects" aria-label="News effects for this race" hidden></ul><button id="seasonFormatButton" aria-haspopup="dialog" hidden></button><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
+<section class="card" id="panel"><div class="seg"><button id="cupTab">Season</button><button id="quickTab">Single race</button><button id="cupOpen" title="Season standings and schedule" aria-label="Season standings and schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5m9-7h4v2q0 5-5 5M12 14v6m-5 1h10"/></svg></button></div><div id="lobbyEyebrow"></div><h1 id="panelTitle">Pick your marble</h1><p id="pickHelp">One color each. Tap a name to edit.</p><label id="countryPick" hidden>Venue <select id="countrySelect"></select></label><div id="tally"></div><div id="options"></div><div id="summary"></div><ul id="raceEffects" aria-label="News effects for this race" hidden></ul><button id="seasonFormatButton" aria-haspopup="dialog" hidden></button><div id="seasonRail" aria-hidden="true"></div><button class="go" id="go">Start race ▶</button><div id="menuLinks"><button class="garageLink" id="garageButton"><svg viewBox="0 0 24 24"><path d="M3 20V8l9-5 9 5v12M6 20V10h12v10M6 14h12M6 18h12"/></svg>Garage</button><button class="casinoLink" id="casinoButton" hidden>Casino</button><button class="championLink" id="championsOpen">Champions</button></div><small id="noSave" hidden>Storage unavailable · Keep this tab open</small></section>
 <div id="count" hidden></div><div id="race" hidden><b id="roundChip"></b><span id="time"></span><span id="viewSpeed" title="Viewed marble speed" hidden></span><button id="raceView" type="button" aria-label="Switch race camera"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg><span></span></button><button id="speed" style="width:44px" title="Cycle playback speed">1×</button><button id="pause" title="Pause"></button><button id="quit" title="Leave race" aria-label="Leave race" aria-haspopup="dialog">×</button></div>
 <dialog id="leaveRace" aria-labelledby="leaveTitle" aria-describedby="leaveNote">
  <h1 id="leaveTitle">Leave this race?</h1>
@@ -2379,13 +2362,7 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 </div>
 <form id="championForm" hidden autocomplete="off">
 <header><h2 id="pastTitle">Add past champion</h2><span id="pastFormat"></span></header>
-<div id="pastDetails">
 <label>Season<select id="pastSeason" aria-describedby="pastPreview"></select></label>
-<fieldset><legend>Season mode</legend><div class="pastModes">
-<label><input name="pastMode" type="radio" value="standard" checked>Standard</label>
-<label><input name="pastMode" type="radio" value="extreme" id="pastExtreme">X-treme</label>
-</div></fieldset>
-</div>
 <p id="pastPreview" aria-live="polite"></p>
 <div id="pastWinner">
 <label><span id="pastNameLabel">Champion name</span><input id="pastName" required maxlength="40" placeholder="Name"></label>
@@ -2415,13 +2392,10 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 </template>
 <small id="championStorage"></small>
 </dialog>
+<template id="legacyMedal"><svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M4 3H16L22 12 30 3H41L27 19 36 33H24L19 25 12 33H0L14 18Z"/><path fill="#ffc352" d="M19 3H26L22 8ZM37 24L42 33H39L34 27Z"/></svg></template>
 <dialog id="seasonSetup" aria-labelledby="seasonSetupTitle">
 <div id="setupSheet"><div id="setupEyebrow"></div>
 <header><h1 id="seasonSetupTitle">Season format</h1><button id="prizeOpen" type="button" aria-haspopup="dialog" aria-controls="prizePanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3v2q0 5 5 5M17 5h4v2q0 5-5 5M12 14v6m-4 1h8"/></svg>Prize</button><button id="closeSeasonSetup" aria-label="Close season setup">×</button></header>
-<button type="button" id="extremeToggle" role="switch" aria-checked="false" aria-labelledby="extremeName" aria-describedby="extremeHint">
-<svg viewBox="0 0 42 36" aria-hidden="true"><path fill="currentColor" d="M4 3H16L22 12 30 3H41L27 19 36 33H24L19 25 12 33H0L14 18Z"/><path fill="#ffc352" d="M19 3H26L22 8ZM37 24L42 33H39L34 27Z"/></svg>
-<span><b id="extremeName">X-treme mode</b><small id="extremeHint">8 races on Timberfall Ridge · Locks at race 1</small></span><i aria-hidden="true"></i>
-</button>
 <div id="setupModes">
 <button id="formatIndividual" type="button">Individual season<small>Each marble scores its own points.</small></button>
 <button id="formatPairs" type="button">Team season<small>Partners combine their points.</small></button>
@@ -2483,12 +2457,12 @@ body:has(#raceFilm[open]:not(.travel)) :is(#labels,#brand,#tools,#broadcast,#pan
 <dialog id="info" class="card" aria-labelledby="infoTitle">
 <header><h1 id="infoTitle">How to race</h1><button id="close" aria-label="Close help" autofocus>×</button></header>
 <p>Marbles race automatically. Pick your favorites and watch the first one across the line win.</p>
-<details open><summary>Start a race</summary><p>In Single race, pick a country. All ten marbles enter. Select a color to highlight it or choose Watch a race. Your season stays where you left it.</p><p>In Season, choose individual scoring or teams. Enter at least two racers or set your pairs, then start race 1. Your lineup locks at the start.</p></details>
+<details open><summary>Start a race</summary><p>In Single race, pick a venue. All ten marbles enter. Select a color to highlight it or choose Watch a race. Your season stays where you left it.</p><p>In Season, choose individual scoring or teams. Enter at least two racers or set your pairs, then start race 1. Your lineup locks at the start.</p></details>
 <details><summary>Camera, speed and pause</summary><p>Use the camera next to playback speed to switch between Legacy and Chase during any race. Your choice is saved on this browser.</p><p>Select a name in the live order to follow that racer. Select it again to follow the leader. On a phone, tap Order to hide or show the list. Tap Points during a season race to see projected standings.</p><p>Right-click a racer on desktop to open or close a preview. Keep up to three open. Drag to move, or resize from a bottom corner.</p><p>Use the speaker for sound. Pause with the pause button or Space. The speed control cycles through 1×, 2× and 0.5×. After three finishers, the rest of the race runs at 2×.</p></details>
 <details><summary>Points and championships</summary><p>The first marble across the line wins. Finishers can earn one bonus point for top speed and one for the fastest pit stop. Team points combine both partners’ scores.</p><p>Season mode saves eight races on this browser. AOM and cosmetics follow the marble color. Name your marbles before race 1, or rename them in the garage. Names lock when the season starts. Gold sparkles mark the defending champion for the selected season format. The floating numbers around a repeat champion show how many titles they have won. Both members of a champion pair display the pair’s total. Back-to-back champions get a wider halo and more stars. Select the trophy for points and the schedule. If first place is tied on points after race 8, the tied leaders race again on the final course to decide the championship. Single races leave your season untouched.</p></details>
 <details><summary>Garage, AOM and cases</summary><p>Each finisher earns a share of its team’s combined AOM by finish place. Final standings pay a share of wealth to the season entrants. In a team season, each partner takes the full share of the pair’s combined wealth. Mix paint, finishes, liveries, hats and accessories in the team garage. Use Draw to paint directly on a marble. Save &amp; equip keeps its latest drawing, even when you switch liveries. Each case costs 5% of the wallet, with a minimum of 1,000 AOM. Choose Legacy under Livery to restore a marble’s original outfit. Only defending champions glow on the track. Owners share an AOM wallet with their linked marbles. Cosmetic collections belong to each marble. Single races use stock looks and earn no AOM.</p></details>
 <details><summary>Ownership and team orders</summary><p>In both season formats, select an owner in the garage and use Add marbles or Edit group to share AOM. Each ownership group can choose one Number one driver for free between races. The owner or any owned marble can take priority. In the final 5% of the course, a group member directly ahead of that driver by up to 5 m will slow down and make room. Rivals can pass too. Switch it off for equal treatment.</p></details>
-<details><summary>X-treme mode</summary><p>Switch on X-treme mode in Season format before race 1. All eight rounds and any tiebreaker run on Timberfall Ridge. The choice locks at the start of race 1. Each round features a different stunt and a shuffled route. Pit stops and both bonus points follow the usual season rules.</p><p>Clear the hoops for a landing boost. A rim strike costs speed. Blenders spin the pack and launch marbles back onto the dirt. A direct blast slows a racer, while a glancing hit can boost it.</p><p>Watch the gate lights. Amber warns of a slam, and green means the path is clear. Watch the windsock on needle-eye jumps. Once airborne, a marble is committed to its line. Miss the ring and you’ll hit the gravel. Cracked plates kick racers over the dirt bowl. A fall from the single plank ends that marble’s race. Steroid marbles and the last contender before the first finish get a recovery instead.</p></details>
+<details><summary>US - Colorado</summary><p>Each new season visits Timberfall Ridge once. Look for US - Colorado on the calendar or pick it in Single race. The dirt course features one of eight stunts, with jumps and obstacles shuffled along the route. Pit stops and both bonus points follow the usual season rules.</p><p>Clear the hoops for a landing boost. A rim strike costs speed. Blenders spin the pack and launch marbles back onto the dirt. A direct blast slows a racer, while a glancing hit can boost it.</p><p>Watch the gate lights. Amber warns of a slam, and green means the path is clear. Watch the windsock on needle-eye jumps. Once airborne, a marble is committed to its line. Miss the ring and you’ll hit the gravel. Cracked plates kick racers over the dirt bowl. A fall from the single plank ends that marble’s race. Steroid marbles and the last contender before the first finish get a recovery instead.</p></details>
 <details><summary>Pit stops and course features</summary><p>Every course has a four-bay pit wash. Three of the eight season races have two pit washes. Single races have two about 1 in 5 times. Marbles stop at both, with a separate service time at each. Service takes 1–7 seconds once a bay is free. Green means under 2 seconds, yellow under 4, red under 5, and pulsing red 5 or more. Each race stays in one landscape. Each season visits eight venues. View the calendar in Season standings.</p><p>Ride the air lifts through twin tubes, dodge sliding bumpers, and board the Ferris wheel to ride up and over the track. Moving lights mark the speed boosts. Watch the clockwork lift fill up before it crosses on overhead rails. Bucket hoists, swing ferries and spring catapults scoop marbles up as they roll in. The race panel explains nearby effects for the marble you’re watching.</p></details>
 <details><summary>Obstacles and boosts</summary><p>Each standard track mixes six of seventeen road sections. Spinning decks pull marbles sideways, pinball bumpers kick them away, and magnetic gates launch them forward. Breakaway Runs have glass and crate barriers. Swing and Spring Crossings mix swinging paddles and spring launches. Twin bridges split the pack, striped racing lanes accelerate marbles, and swing ferries carry them diagonally. Follow the elevation chart to anticipate climbs and drops. Boost lanes help on steep climbs. Deep water slows the marbles, while shallow rapids push them forward.</p><p>Themed scenery reacts as marbles roll through it, from tumbling fruit carts to spraying hydrants. Seven interactive sections appear each race. Trip the flip gates to swap lanes, knock down domino chains, dodge twin corkscrews and ride the chime scoops. At the power bank, two marbles give up speed and the third gets a boost. Break through walls to open lanes for the pack, trigger spring punches, spin the turnstile on impact, or ride the cyclone and get flung in a random direction. Every third jackpot bumper hit gives an extra kick. Gold rings flash on hard hits. Twin catapults launch marbles toward the middle.</p></details>
 <details><summary>Breakdowns and time limits</summary><p>Gravity, rolling friction, impacts and spinning paddles drive the race. After 2.65 seconds without progress, a marble gets a backward and sideways nudge to free it. No steering required.</p><p>Each marble rolls independently for a breakdown. Single races and the first season race use 3% per starter. From race two, the top five in a full individual championship have a 1% risk, the middle two 3%, and the bottom three 5%. Smaller fields scale these groups to avoid overlap. In team seasons, both marbles use 1% for teams 1–2, 3% for team 3 and 5% for teams 4–5. Either teammate, both or neither can retire. A breakdown scores zero points. Unfinished racers are marked DNF after three minutes. Every new course reshuffles the starting grid and obstacles.</p></details>
@@ -16509,7 +16483,7 @@ function planBreakdowns(racers,map,standings,random=Math.random){
  // Pick visible road throughout the course, away from enclosed lifts and queues.
  const sites=[]
  for(let z=14;z<=map.length-3;z++){
- if(map.extreme&&(map.chasmAt(z)||map.blenders.some(m=>Math.abs(z-m.z)<8)))continue
+ if(map.ridge&&(map.chasmAt(z)||map.blenders.some(m=>Math.abs(z-m.z)<8)))continue
  if(map.pits.some(pit=>z>pit.start-5&&z<pit.end+3))continue
  if(map.lifts.some(l=>z>l.z-6&&z<l.z+l.len+26))continue
  if(map.rides.some(r=>Math.abs(z-r.z)<5.5)||map.gap(z)||map.gap(z+4))continue
@@ -16866,12 +16840,9 @@ function smartSteering(settings,order,map,chunks){
  }
 }
 
-// Timberfall Ridge shares the contact solver, pit crews and scoring with the tour.
-const ridgeVenue={country:'X-treme',city:'Timberfall Ridge',title:'Timberfall Ridge · X-treme'}
-const raceVenueOf=race=>race.extreme?ridgeVenue:districts[race.biome]
+// Timberfall Ridge is Colorado’s dirt course. Its featured stunt comes from
+// the rank of this round’s layout in the saved eight-round calendar.
 const ridgeBlend=(z,a,b)=>{const u=clamp((z-a)/(b-a),0,1);return u*u*(3-2*u)}
-// Each saved calendar contains eight distinct layout numbers. Their ranks
-// give us a shuffled permutation of all eight featured events, even on old saves.
 const ridgeEvents=[
  ['saw','Sawtooth Pass',0xff582b],['press','Crusher Canyon',0xffba24],
  ['meteor','Meteor Shower',0xff6a20],['coil','Lightning Ridge',0x9b78ff],
@@ -17014,7 +16985,7 @@ function ridgeCourse(seed,edition,doublePit,deck=ridgeEvents){
   return [Math.min(s,0),Math.max(s,0)].map(k=>({x:x+w*k,y}))
  }
  const description=featured[1]+' · '+length+' m · '+pits.length+' stop'+(doublePit?'s':'')
- return {seed,extreme:true,length,layout:edition,startStraight,gaps,blenders,mines,sectors,gapAt,at,heightAt,roadRow,
+ return {seed,ridge:true,length,layout:edition,startStraight,gaps,blenders,mines,sectors,gapAt,at,heightAt,roadRow,
   bridge,plank,onPlank,chasmAt,chasms,hazards,headline,featured,description,pits,surfaceHeight:(_,z)=>heightAt(z),gap:()=>0,section:()=>null,
   terrain:[],challenges:[],walls:[],obstacles:[],lifts:[],pads:[],sliders:[],zones:[],specials:[],rides:[],sceneryProps:[]}
 }
@@ -17267,7 +17238,7 @@ function ridgeContact(map,a,time){
 }
 
 function simulation(map,order,random=Math.random,steering=smartMarbleSettings){
- if(map.extreme)for(const hazard of [...map.mines,...map.hazards]){
+ if(map.ridge)for(const hazard of [...map.mines,...map.hazards]){
   hazard.flash=-10;hazard.heard=null
  }
  const world=new C.World({gravity:new C.Vec3(0,-18,10.5)})
@@ -17318,7 +17289,7 @@ function simulation(map,order,random=Math.random,steering=smartMarbleSettings){
  body(block(2*plank.half,.42,plank.end-z),road,0,-.21,(z+plank.end)/2)
  z=plank.end;continue
  }
- if(map.extreme&&map.gapAt(z)){z=map.gapAt(z).end;continue}
+ if(map.ridge&&map.gapAt(z)){z=map.gapAt(z).end;continue}
  const bank=bankStarts.get(z)
  if(bank){bankDeck(bank);z=bank.end;continue}
  let y=map.heightAt(z),end=z+3
@@ -17782,7 +17753,7 @@ function simulation(map,order,random=Math.random,steering=smartMarbleSettings){
  b.force.z-=world.gravity.z*b.mass
  continue
  }
- if(map.extreme){
+ if(map.ridge){
  ridgeDrive(map,a,time)
  continue
  }
@@ -17971,7 +17942,7 @@ function simulation(map,order,random=Math.random,steering=smartMarbleSettings){
    continue
   }
  }
- if(map.extreme&&ridgeContact(map,a,time))continue
+ if(map.ridge&&ridgeContact(map,a,time))continue
  if(site)districtContact(site,b)
  if(a.failurePlan?.reason!==plankFall)contain(b)
  touchTrackProps(sceneryProps,a,time)
@@ -18237,8 +18208,18 @@ const districts=[
  raceVenue('Botswana','Gaborone','🇧🇼',0x44877b,0xdbfa72,0x296964),
  raceVenue('Hungary','Budapest','🇭🇺',0x9acae6,0xffbd56,0x4197b4),
  raceVenue('Singapore','Singapore','🇸🇬',0x192956,0x27efed,0x113456),
- raceVenue('United Arab Emirates','Abu Dhabi','🇦🇪',0x207e89,0xffbf50,0x36b7bd)
+ raceVenue('United Arab Emirates','Abu Dhabi','🇦🇪',0x207e89,0xffbf50,0x36b7bd),
+ {...raceVenue('US - Colorado','Timberfall Ridge','🇺🇸',0x377470,0xff8b38,0x10333a),title:'US - Colorado'}
 ]
+const colorado=10
+// A flag emoji can render as the letters US, duplicating Colorado’s label.
+const venueLabel=venue=>venue===districts[colorado]?venue.title:venue.flag+' '+venue.country
+// Legacy X-treme archives used New York's scenery index for Timberfall.
+const raceVenueOf=race=>districts[race.extreme?colorado:race.biome]
+function raceTitle(race){
+ const venue=raceVenueOf(race)
+ return [venue?.title,race.eventName].filter(Boolean).join(' · ')
+}
 let rotors=[],movers=[],winds=[],camY=0
 function singleRaceHost(random,previous){
  const choices=districts.map((_,i)=>i).filter(i=>i!==previous)
@@ -18247,6 +18228,7 @@ function singleRaceHost(random,previous){
 // Shared, locally drawn cloth and flag textures keep the game offline.
 const flagPaints=new Map()
 function flagPaint(id){
+ if(id===colorado)id=0 // Both US stops fly the same flag.
  if(flagPaints.has(id))return flagPaints.get(id)
  const c=document.createElement('canvas');c.width=480;c.height=288
  const ctx=c.getContext('2d'),red='#e51c35',blue='#092670',snow='#fff'
@@ -19800,8 +19782,9 @@ function doublePitSlots(){
  for(let i=7;i>0;i--){let j=Math.floor(Math.random()*(i+1));[slots[i],slots[j]]=[slots[j],slots[i]]}
  return slots.slice(0,3).sort((a,b)=>a-b)
 }
-// Host order is saved independently of the course geometry. Never redraw a
-// completed round, even when an older season visited the same country twice.
+// Keep completed stops and the current grid intact on reload. New seasons
+// shuffle Colorado among seven other venues. Older calendars can use a
+// future slot without moving the pending race or changing its seed.
 function hostCalendar(state){
  const hosts=state.races.map(r=>r.biome)
  const remaining=new Set(districts.keys())
@@ -19809,11 +19792,17 @@ function hostCalendar(state){
  const saved=Array.isArray(state.hosts)?state.hosts.slice(hosts.length):[]
  if(!saved.length&&!state.results)saved.push(state.pending?.first)
  for(const id of saved)if(remaining.delete(id))hosts.push(id)
- return hosts.concat(shuffleRoad([...remaining],Math.random)).slice(0,seasonRounds)
+ const tour=hosts.concat(shuffleRoad([...remaining],Math.random)).slice(0,seasonRounds)
+ const firstFree=state.races.length+Number(!!state.pending&&!state.results)
+ if(!tour.includes(colorado)&&firstFree<seasonRounds){
+ const slot=firstFree+Math.floor(Math.random()*(seasonRounds-firstFree))
+ tour[slot]=colorado
+ }
+ return tour
 }
 function freshCup(champions=[],teams=null){
  const calendar=shuffleRoad([...circuits.keys()],Math.random).slice(0,seasonRounds)
- return {extreme:false,calendar,hosts:hostCalendar({races:[]}),champions,teams,doublePitRaces:doublePitSlots(),format:null,pairs:null,individualMarbles:null,lastFormat:null,lastTeamPairs:null,lastTeamNames:null,teamNames:null,lastIndividualMarbles:null,recorded:false,races:[],roster:[],pending:null,results:false,news:freshNews(),earned:freshEarned(),earnedSeasons:[],closing:null}
+ return {calendar,hosts:hostCalendar({races:[]}),champions,teams,doublePitRaces:doublePitSlots(),format:null,pairs:null,individualMarbles:null,lastFormat:null,lastTeamPairs:null,lastTeamNames:null,teamNames:null,lastIndividualMarbles:null,recorded:false,races:[],roster:[],pending:null,results:false,news:freshNews(),earned:freshEarned(),earnedSeasons:[],closing:null}
 }
 let cup=freshCup(),seasonMode=true,showTable=false,storageOK=true
 try{
@@ -19834,7 +19823,14 @@ function validTeamNames(names,pairs){
  names.every(name=>name==null||typeof name==='string'&&name.length>0&&name.length<=16&&name.trim()===name)
 }
 function normalizeCup(state){
- state.extreme=state.extreme===true
+ // Convert an old all-ridge season once. Finished rounds retain their
+ // results, and any remaining rounds follow the regular tour.
+ if(state.extreme===true){
+ for(const race of state.races)race.biome=colorado
+ if(state.tiebreak)state.tiebreak.biome=colorado
+ if(!state.races.length)state.hosts=[colorado,...(Array.isArray(state.hosts)?state.hosts:[])]
+ }
+ delete state.extreme
  state.hosts=hostCalendar(state)
  if(!Array.isArray(state.champions))state.champions=[]
  state.earned=cleanEarned(state.earned)??freshEarned()
@@ -20054,12 +20050,11 @@ function teamMark(members){
  return mark
 }
 function canSetFormat(){return seasonMode&&!cup.races.length&&!cup.formatLocked}
-function setSeasonFormat(format,lineup,draft,teamNames=null,extreme=cup.extreme){
+function setSeasonFormat(format,lineup,draft,teamNames=null){
  if(!canSetFormat()||!(format==='pairs'?validPairs(lineup):format==='individual'&&validMarbles(lineup,0)))return false
  if(cup.format==='pairs'&&format!=='pairs')cup.lastTeamPairs=cup.pairs
  if(cup.format==='pairs'&&format!=='pairs')cup.lastTeamNames=cup.teamNames
  if(cup.format==='individual'&&format!=='individual')cup.lastIndividualMarbles=cup.individualMarbles
- cup.extreme=extreme
  cup.format=format
  cup.pairs=format==='pairs'?lineup.map(pair=>pair.slice()):null
  cup.teamNames=format==='pairs'&&teamNames?teamNames.slice():null
@@ -20155,15 +20150,8 @@ function bindSeasonSetup(){
  }
  return selects
  }
- const toggle=$('extremeToggle')
- function showMode(enabled){
- toggle.setAttribute('aria-checked',String(enabled))
- $('extremeHint').textContent=enabled?'8 shuffled routes · Pit stops · Locks at race 1':'8 races on Timberfall Ridge · Locks at race 1'
- }
- toggle.onclick=()=>{if(canSetFormat())showMode(toggle.getAttribute('aria-checked')!=='true')}
  openSeasonSetup=()=>{
  if(!canSetFormat()||dialog.open)return
- showMode(cup.extreme)
  $('setupEyebrow').textContent=seasonLabel(cup.champions.length+1)+'   /   8 races'
  $('setupQuick').hidden=!!cup.format
  format=cup.format??cup.lastFormat??'individual'
@@ -20195,7 +20183,7 @@ function bindSeasonSetup(){
  seen.add(key)
  }
  }
- if(!setSeasonFormat(format,lineup,draft,customNames,toggle.getAttribute('aria-checked')==='true'))return
+ if(!setSeasonFormat(format,lineup,draft,customNames))return
  dialog.close()
  newMap(map.biome,map.seed)
  }
@@ -20246,7 +20234,7 @@ function rankArchivedGrid(entry,standings){
 function archiveRaces(standings){
  const races=cup.races.map(({layout,biome,order,topSpeed,fastestPit,eventName},i)=>({
  eventName,
- layout:layout??cup.calendar[i],biome,extreme:cup.extreme,topSpeed:topSpeed?{...topSpeed}:null,fastestPit:fastestPit?{...fastestPit}:null,
+ layout:layout??cup.calendar[i],biome,topSpeed:topSpeed?{...topSpeed}:null,fastestPit:fastestPit?{...fastestPit}:null,
  order:order.map((result,place)=>({...result,points:racePoints(result,place,topSpeed,fastestPit)}))
  }))
  const entrants=standings.map(({name,members})=>({name,members:members.slice(),names:members.map(nameOf)}))
@@ -20307,7 +20295,7 @@ function recordChampion(){
  const lineup=names.map((colorName,id)=>({name:nameOf(id),color:colors[id],colorName,look:winningLook(id),p1:wins[id]}))
  const grid=standings.map(team=>team.members.map(id=>lineup[id]))
  const winners=members.map(id=>lineup[id])
- const result={points:total,p1:places[0],grid,extreme:cup.extreme,gridRanked:true,raceArchive:archiveRaces(standings),earnings:seasonEarnings().map(({name,cents,race,prize})=>({name,cents,race,prize}))}
+ const result={points:total,p1:places[0],grid,gridRanked:true,raceArchive:archiveRaces(standings),earnings:seasonEarnings().map(({name,cents,race,prize})=>({name,cents,race,prize}))}
  cup.champions.push(winners.length===1?{...winners[0],...result}:
  {name,color:winners[0].color,colorName:winners.map(member=>member.colorName).join(' & '),members:winners,...result})
  cup.recorded=true
@@ -20343,7 +20331,6 @@ function editPastChampion(index){
  $('pastName').value=entry?.name??''
  $('pastPoints').value=entry?.points??''
  $('pastWins').value=p1Label(entry?.p1)?entry.p1:''
- $('pastExtreme').checked=entry?.extreme===true
  $('pastRemove').hidden=!entry
  $('pastColorLabel').textContent=isPair?'First marble color':'Champion color'
  $('pastPartner').hidden=$('pastPartner').disabled=!isPair
@@ -20490,7 +20477,7 @@ function editPastChampion(index){
  return {name:defaultName(id),...previous,...palette[id]}
  }
  const winners=ids.map(member)
- const record={...entry,manual:true,name,...palette[ids[0]],points:number($('pastPoints')),extreme:$('pastExtreme').checked}
+ const record={...entry,manual:true,name,...palette[ids[0]],points:number($('pastPoints'))}
  if($('pastWins').value!=='')record.p1=number($('pastWins'))
  else delete record.p1
  if(isPair){
@@ -20650,7 +20637,7 @@ function renderRaceArchive(entry){
  const field=archiveMarbles(entry)
  function render(race,index){
  const details=document.createElement('details'),first=race.order[0],speed=race.topSpeed
- const venue=race.eventName??raceVenueOf(race)?.title,round=index==null?'Tiebreak':'Round '+(index+1)
+ const venue=raceTitle(race),round=index==null?'Tiebreak':'Round '+(index+1)
  const winner=first.finish!=null?field.get(first.id).name+' · '+first.finish.toFixed(3)+' s':'No finishers'
  details.append(textNode('summary',[round,venue,winner].filter(Boolean).join('  ·  ')))
  const table=document.createElement('table'),head=table.createTHead().insertRow(),body=table.createTBody()
@@ -21750,7 +21737,7 @@ function bindStory(){
  if(c)marbles.append(...c.members.map(m=>championOrb(m,film.portraits)))
  if(scene.rounds){
  const {venue,n,order,time}=card,location=el('small','raceLocation',venue?.city??'Round')
- if(venue&&venue!==ridgeVenue){
+ if(venue){
  const flag=el('canvas','')
  flag.width=100;flag.height=60
  flag.getContext('2d').drawImage(flagPaint(districts.indexOf(venue)).map.image,0,0,100,60)
@@ -21772,7 +21759,7 @@ function bindStory(){
  const skyline=el('div','printSky'),subjects=el('div','printRacers')
  if(venue){
  // Only built-in venue artwork goes into the print. Keep SVG IDs local to the film.
- skyline.innerHTML=venue===ridgeVenue?ridgeArt:panorama(districts.indexOf(venue)).replaceAll('sky'+districts.indexOf(venue),'printSky')
+ skyline.innerHTML=panorama(districts.indexOf(venue)).replaceAll('sky'+districts.indexOf(venue),'printSky')
  }
  subjects.append(...scene.c.members.map(m=>championOrb(m,film.portraits)))
  const caption=el('figcaption','')
@@ -22042,7 +22029,7 @@ function extremeMedal(){
  badge.className='extremeMedal'
  badge.title='X-treme season · Timberfall Ridge'
  badge.setAttribute('role','img');badge.setAttribute('aria-label',badge.title)
- badge.append($('extremeToggle').firstElementChild.cloneNode(true))
+ badge.append($('legacyMedal').content.firstElementChild.cloneNode(true))
  return badge
 }
 function openChampions(format=championFormat??(cup.format==='pairs'?'pairs':'individual'),selected){
@@ -22243,7 +22230,7 @@ function parseSaveBackup(raw){
  const matchingOrder=(order,ids,round)=>order.length===ids.length&&order.every(({id,dns})=>
  ids.includes(id)&&Boolean(dns)===(raceNews(state,id,round)?.kind==='broken'))
  function tiebreak(value){
- if(!object(value)||state.races.length!==8||!integer(value.seed,0xffffffff)||!layout(value.layout)||
+ if(!object(value)||state.races.length!==8||!integer(value.seed,0xffffffff)||!layout(value.layout)||(value.biome===colorado&&value.layout>=ridgeEvents.length)||
  !integer(value.biome,districts.length-1)||(value.destroyer!=null&&typeof value.destroyer!=='boolean')||
  (value.longStart!=null&&typeof value.longStart!=='boolean')||
  (value.doublePit!=null&&typeof value.doublePit!=='boolean')||
@@ -22635,7 +22622,7 @@ function seasonPanel(){
  $('options').hidden=locked||needsFormat;$('tally').hidden=!locked
  if(locked)cupTable('tally')
  $('summary').textContent=(seasonMode?(pairSeason()?'Team race ':'Race ')+Math.min(n+1,8)+' / 8':'Single race')+' · '+map.title
- if(map.extreme||locked&&!pairSeason())$('summary').textContent=map.description
+ if(map.ridge||locked&&!pairSeason())$('summary').textContent=map.description
  const rail=$('seasonRail')
  rail.hidden=!seasonMode;rail.replaceChildren()
  if(seasonMode)for(let i=0;i<8;i++){
@@ -22668,10 +22655,10 @@ function finishCupRace(topSpeed,fastestPit){
  cup.tiebreak.topSpeed=topSpeed
  cup.tiebreak.fastestPit=fastestPit
  }else{
- cup.races.push({eventName:map.featured?.[1],extreme:cup.extreme,layout:map.layout,biome:map.biome,topSpeed,fastestPit,order})
+ cup.races.push({eventName:map.eventName,layout:map.layout,biome:map.biome,topSpeed,fastestPit,order})
  if(cup.races.length===8){
  const tied=championshipTie(cup)
- if(tied.length>1)cup.tiebreak={eventName:map.featured?.[1],extreme:cup.extreme,seed:map.seed,layout:map.layout,biome:map.biome,longStart:map.startStraight>0,doublePit:map.pits.length===2,groups:[tied]}
+ if(tied.length>1)cup.tiebreak={eventName:map.eventName,seed:map.seed,layout:map.layout,biome:map.biome,longStart:map.startStraight>0,doublePit:map.pits.length===2,groups:[tied]}
  }
  }
  cup.results=true;settleRace();settleBets();recordChampion();saveCup()
@@ -22821,7 +22808,8 @@ function openCup(){
  cup.calendar.forEach((_,i)=>{
  let r=cup.races[i],line=document.createElement('div')
  line.className='history'
- const title=cup.extreme?(r&&!r.eventName?ridgeVenue.city:ridgeEvents[ridgeEdition(cup.calendar,i)][1]):r?(districts[r.biome]?.title??'Completed race'):districts[cup.hosts[i]].title
+ const host=cup.hosts[i]
+ const title=r?raceTitle(r)||'Completed race':raceTitle({biome:host,eventName:host===colorado?ridgeEvents[ridgeEdition(cup.calendar,i)][1]:null})
  const winner=r&&r.order[0].finish!=null?(pairSeason()?cupScores([r])[0].name:nameOf(r.order[0].id)):r?.order.every(entry=>entry.dns)?'Skipped':'DNF'
  line.append(textNode('b',(i+1)+' · '+title),textNode('span',r?winner:i===cup.races.length?'Up next':'—'))
  $('raceHistory').append(line)
@@ -22870,8 +22858,8 @@ function bindCup(){
  $('resetCup').onclick=()=>{if(confirm('Clear the current season’s scores and start again?')){$('cupInfo').close();resetCup()}}
  $('cupTab').onclick=()=>{if(!seasonMode)resumeCup();else if(!cup.format)openSeasonSetup();else openCup()}
  $('quickTab').onclick=()=>{if(seasonMode){seasonMode=false;newMap();$('panel').scrollTop=0}}
- // Single race venue picker. Keeps the same seed, so the course and grid stay put and only the venue changes.
- $('countrySelect').replaceChildren(...districts.map((d,i)=>new Option(d.flag+' '+d.country+' · '+d.city,i)))
+ // Keep the seed and original road layout when switching to and from Colorado.
+ $('countrySelect').replaceChildren(...districts.map((d,i)=>new Option(venueLabel(d)+' · '+d.city,i)))
  $('countrySelect').onchange=()=>{if(!seasonMode&&phase==='lobby')newMap(Number($('countrySelect').value),map.seed)}
  $('podiumTab').onclick=()=>{cancelResultSwitch();displayResult(true)}
  $('raceTab').onclick=()=>switchResults(false)
@@ -23011,6 +22999,7 @@ const raceAudio=(()=>{
  [134,1,'sine',[0,7,12,14,9,4,11,7]]
  ]
  styles[9]=styles[3] // Abu Dhabi uses the existing coastal race music.
+ styles[colorado]=styles[0] // Keep the original Timberfall race music.
  const chords=[[0,4,7,11],[-3,0,4,7],[-5,-1,2,5],[-7,-3,0,4]]
  function musicStep(t,i,step,style,rush){
  let [,key,wave,melody]=style,bar=Math.floor(i/16)%16,s=i%16
@@ -24536,7 +24525,8 @@ const kits=[
  {frame:0x283e34,paint:0x578553,edge:0xf4ee98,alt:0xce695c,spark:0xe6ff72},
  {frame:0x203a43,paint:0x277973,edge:0xffda84,alt:0x99394a,spark:0xffe6ac},
  {frame:0x1d2449,paint:0x1397cb,edge:0x84fffa,alt:0xff3879,spark:0xffdc77},
- {frame:0x143b4a,paint:0x008e95,edge:0xfff3d9,alt:0xe35237,spark:0xffca52}
+ {frame:0x143b4a,paint:0x008e95,edge:0xfff3d9,alt:0xe35237,spark:0xffca52},
+ {frame:0x203f40,paint:0xff7735,edge:0xfff3cd,alt:0x377470,spark:0xffcf54}
 ]
 // Fixture colors pair with the road surface in each district.
 const obstacleFinishes=[
@@ -24549,7 +24539,8 @@ const obstacleFinishes=[
  {body:0x66543a,deck:0x543d2f,trim:0xc0ad72,metal:0x5b6b48,live:0xe1dc91,idle:0x727047,glass:0xa3aa74,water:0x647447},
  {body:0x786656,deck:0x645952,trim:0xcbb377,metal:0x4d786e,live:0xfde5aa,idle:0x8a855d,glass:0xb5bca3,water:0x5a817d},
  {body:0x42487e,deck:0x232944,trim:0x49ede8,metal:0x665994,live:0xffbc57,idle:0x825494,glass:0x89e2fa,water:0x256fa8},
- {body:0x20777b,deck:0x234758,trim:0xffc15b,metal:0xa98c65,live:0x7affed,idle:0x82775f,glass:0xbcece8,water:0x24adbc}
+ {body:0x20777b,deck:0x234758,trim:0xffc15b,metal:0xa98c65,live:0x7affed,idle:0x82775f,glass:0xbcece8,water:0x24adbc},
+ {body:0x663c30,deck:0x423e37,trim:0xffb657,metal:0x748681,live:0xffd485,idle:0x71664e,glass:0xb6bbb4,water:0x45666d}
 ]
 const glassFinishes=new Map()
 function obstacleGlass(id,tube=false){
@@ -25090,7 +25081,7 @@ function trackGate(){
  disc(k.paint,xx,1.1,z,.282,1.08);disc(k.edge,xx,1.46,z,.298,.12)
  disc(k.edge,xx,3.21,z,.17,.14)
  deco.ball(root,k.paint,xx,3.36,z,.172)
- if(!map.extreme)nationalFlag(xx,s,3.2,z,2.45)
+ nationalFlag(xx,s,3.2,z,2.45)
  }
  }
  gate=group(root,0,0,.78)
@@ -25598,7 +25589,7 @@ function terrainSync(){
 function profileY(z){
  let y=map.heightAt(z)
  for(let l of map.lifts)if(z>=l.z&&z<l.z+l.len+23)y=l.h*Math.max(0,Math.min(1,(z-l.z)/10,(l.z+23+l.len-z)/10))
- if(map.extreme){
+ if(map.ridge){
  const gap=map.gapAt(z)
  if(gap){
  const u=(z-gap.z)/(gap.end-gap.z)
@@ -25893,6 +25884,7 @@ function finishChute(){
 'use strict';
 // Small landscape illustrations share each map's palette and skyline.
 function panorama(id){
+ if(id===colorado)return ridgeArt
  const [sky,haze,far,land,water]=[
  ['#669dce','#ffc99c','#707fab','#345176','#549db9'],
  ['#6fbbee','#eefaff','#76a2cb','#225875','#d8f6ff'],
@@ -29820,7 +29812,7 @@ function ribbon(){
  }
  }
  let geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(verts,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();geo.userData.road=true
- let road=new T.Mesh(geo,map.extreme?ridgeDirt():roadMaterial(map.biome));road.receiveShadow=true;root.add(road)
+ let road=new T.Mesh(geo,map.ridge?ridgeDirt():roadMaterial(map.biome));road.receiveShadow=true;root.add(road)
 }
 // Camera-facing glints stay independent of the marble's rolling rotation.
 const titleGlints=(()=>{
@@ -31098,16 +31090,16 @@ function ridgeSync(){
 }
 
 function build(){
- scene.fog.near=map.extreme?43:31
- scene.fog.far=map.extreme?105:76
- scene.background.set(map.extreme?[0x8ddcef,0xffd49d,0xf59a86,0xa0aff0][map.layout%4]:map.biome===8?0x101338:map.biome===9?0x75d3ec:0x9adde9)
- scene.fog.color.set(map.extreme?[0xbdebf5,0xffe6bc,0xffc7aa,0xcacffb][map.layout%4]:map.biome===8?0x343568:map.biome===9?0xffdeba:0xbdebf5)
+ scene.fog.near=map.ridge?43:31
+ scene.fog.far=map.ridge?105:76
+ scene.background.set(map.ridge?[0x8ddcef,0xffd49d,0xf59a86,0xa0aff0][map.layout%4]:map.biome===8?0x101338:map.biome===9?0x75d3ec:0x9adde9)
+ scene.fog.color.set(map.ridge?[0xbdebf5,0xffe6bc,0xffc7aa,0xcacffb][map.layout%4]:map.biome===8?0x343568:map.biome===9?0xffdeba:0xbdebf5)
  if(root){root.traverse(o=>{if(o.isSprite&&(o.parent?.userData.kind||o.material.map===pitGlowMap))o.material.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry?.userData.road)o.geometry.dispose()});scene.remove(root)}
  rotors=[];movers=[];winds=[];roadFlows.length=0;speedBoosters.length=0;camY=0;root=group(scene);spinners=[];balls=[];fx=[]
  let random=rng(map.seed+7)
  ribbon()
  startLights=[];flecks=[];fleckIndex=0;lastImpact=-1
- if(map.extreme){
+ if(map.ridge){
  terrainBuild();ridgeLandscape();ridgeStunts();map.pits.forEach(buildPitWash)
  }else{
  followGrade=true;trackSides();followGrade=false;terrainBuild()
@@ -31132,7 +31124,7 @@ function build(){
  finishBatches();syncRoadChallenges(true);sync();updateSpeedBoosters(0)
 }
 function sync(){
- if(map.extreme)ridgeSync()
+ if(map.ridge)ridgeSync()
  if(map.districtEvent)map.districtEvent.update()
  terrainSync();syncRoadChallenges();syncRides();syncTrackProps();animateFlecks();map.pits.forEach(syncPitWash)
  for(let {p,g} of movers){
@@ -31251,7 +31243,7 @@ try{
  const saved=localStorage.getItem(viewPreferenceKey)
  if(saved==='chase'||saved==='legacy')preferredView=saved
 }catch{}
-function raceView(){return preferredView??(map.extreme?'chase':'legacy')}
+function raceView(){return preferredView??(map.ridge?'chase':'legacy')}
 function chaseViewActive(){return (phase==='race'||phase==='count')&&raceView()==='chase'}
 function showRaceView(){
  const button=$('raceView'),chase=raceView()==='chase'
@@ -31332,25 +31324,26 @@ function newMap(first,stored,replay=false){
  let previous=map?.biome
  const tie=replay?cup.tiebreak:null
  let seed=tie?.seed??stored??crypto.getRandomValues(new Uint32Array(1))[0],rand=rng(seed)
- let layout=tie?.layout??(stored!=null&&!seasonMode?map.layout:seasonMode?cup.calendar[Math.min(cup.races.length-(cup.results?1:0),7)]:map?(map.layout+1+Math.floor(rand()*(circuits.length-1)))%circuits.length:seed%circuits.length)
+ const slot=Math.min(cup.races.length-(cup.results?1:0),seasonRounds-1)
+ const layout=tie?.layout??(seasonMode?cup.calendar[slot]:stored!=null?map.singleLayout:map?(map.layout+1+Math.floor(rand()*(circuits.length-1)))%circuits.length:seed%circuits.length)
  // Replays keep the geometry of the finale, including saved finales from before the longer start.
  const longStart=tie?tie.longStart===true:!seasonMode||!cup.results||cup.pending?.longStart===true
  // Older saves always used a single pit, even on a seed that now selects two.
  const savedTrack=tie||(seasonMode&&stored!=null&&cup.pending?.seed===seed?cup.pending:null)
  // Season races use the season's planned double-pit slots. Single races and older saves keep the random roll.
- const slot=Math.min(cup.races.length-(cup.results?1:0),7)
  const doublePit=savedTrack?savedTrack.doublePit===true:seasonMode&&!tie&&Array.isArray(cup.doublePitRaces)?cup.doublePitRaces.includes(slot):doublePitFor(seed)
- if(seasonMode&&cup.extreme){
- const two=tie?doublePit:(cup.doublePitRaces?.includes(slot)??doublePit)
- // Calendar order also rotates the supporting cast. Every featured
- // machine runs in three other rounds without repeating an event card.
- const deck=cup.calendar.map((_,i)=>ridgeEvents[ridgeEdition(cup.calendar,i)])
- map=ridgeCourse(seed,ridgeEdition(cup.calendar,slot),two,deck)
- }else map=course(seed,layout,longStart?openingStraight:0,doublePit)
- map.tiebreak=!!tie
  order=tie?tiebreakMarbles():seasonMode?entrantGroups(cup).flat():marbleIds.slice()
  for(let i=order.length-1;i>0;i--){let j=Math.floor(rand()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- map.biome=map.extreme?0:tie?.biome??(seasonMode?cup.hosts[slot]:districts[first]?first:singleRaceHost(rand,previous))
+ const host=tie?.biome??(seasonMode?cup.hosts[slot]:districts[first]?first:singleRaceHost(rand,previous))
+ if(host===colorado){
+ // Rebuild the same stunt and supporting obstacles for a reload or playoff.
+ const deck=seasonMode?cup.calendar.map((_,i)=>ridgeEvents[ridgeEdition(cup.calendar,i)]):shuffleRoad(ridgeEvents.slice(),rng(seed))
+ const edition=tie?.layout??(seasonMode?ridgeEdition(cup.calendar,slot):ridgeEvents.indexOf(deck[0]))
+ map=ridgeCourse(seed,edition,doublePit,deck)
+ }else map=course(seed,layout,longStart?openingStraight:0,doublePit)
+ map.biome=host
+ map.tiebreak=!!tie
+ if(!seasonMode)map.singleLayout=layout
  if(seasonMode){
  map.newsRound=tie?seasonRounds+1:Math.max(1,cup.races.length+(cup.results?0:1))
  map.newsAbsences=order.filter(id=>raceNews(cup,id,map.newsRound)?.kind==='broken')
@@ -31358,19 +31351,20 @@ function newMap(first,stored,replay=false){
  order=order.filter(id=>!absent.has(id))
  if(!tie)ensureRaceNews()
  }
- map.title=map.extreme?'X-treme · '+map.featured[1]:raceVenueOf(map).title
- if(!map.extreme){
+ map.eventName=map.featured?.[1]
+ map.title=raceTitle(map)
+ if(!map.ridge){
  map.sceneryProps=placeTrackProps(map)
  map.districtEvent=districtSite(map)
  }
  // Keep the original save key so pre-update seasons resume with their starting scenery.
  if(seasonMode&&!tie){cup.pending={seed,first:map.biome,longStart,doublePit:map.pits.length===2};saveCup()}
- $('track').textContent=map.extreme?ridgeVenue.city:districts[map.biome].flag+' '+districts[map.biome].country
+ $('track').textContent=venueLabel(districts[map.biome])
  $('track').title=map.title
  $('courseLength').textContent=map.length+' m'
- $('venueArt').innerHTML=map.extreme?ridgeArt:panorama(map.biome)
+ $('venueArt').innerHTML=panorama(map.biome)
  map.preview=coursePreview(map)
- $('slopeLine').style.stroke=map.extreme?'#ff8b38':'#'+districts[map.biome].trim.toString(16).padStart(6,'0')
+ $('slopeLine').style.stroke='#'+districts[map.biome].trim.toString(16).padStart(6,'0')
  lobby()
 }
 function lobby(){
@@ -31392,7 +31386,7 @@ function lobby(){
 }
 // Inter-round atlas. Project the same great circle for the globe rotation,
 // the route and its moving tip, including journeys across the date line.
-const tourCities=[[-74,40.71],[24.94,60.17],[-75.7,45.42],[151.2,-33.87],[-77.04,-12.05],[139.7,35.68],[25.92,-24.63],[19.04,47.5],[103.85,1.29],[54.38,24.45]]
+const tourCities=[[-74,40.71],[24.94,60.17],[-75.7,45.42],[151.2,-33.87],[-77.04,-12.05],[139.7,35.68],[25.92,-24.63],[19.04,47.5],[103.85,1.29],[54.38,24.45],[-105.55,39.55]]
 function tourVector(lon,lat){
  const a=lon*Math.PI/180,b=lat*Math.PI/180
  return new THREE.Vector3(Math.sin(a)*Math.cos(b),Math.sin(b),Math.cos(a)*Math.cos(b))
@@ -31471,9 +31465,8 @@ let raceFilm=null
 $('gpBrand').prepend($('storyBrand').firstElementChild.cloneNode(true))
 function playRaceFilm(travel,done){
  if(raceFilm)return
- if(map.extreme&&travel){done();return}
  cancelResultSwitch()
- const round=cup.races.length+1,host=travel?cup.hosts[round-1]:map.biome,venue=map.extreme?ridgeVenue:districts[host]
+ const round=cup.races.length+1,host=travel?cup.hosts[round-1]:map.biome,venue=districts[host]
  const dialog=$('raceFilm'),title=$('gpTitle')
  const reduced=stillGlints.matches
  const f=raceFilm={travel,done,reduced,start:0,dur:reduced?1.3:travel?3.5:5,elapsed:0}
@@ -31482,10 +31475,9 @@ function playRaceFilm(travel,done){
  $('gpRound').textContent=seasonMode?'Season '+seasonNumberOf(cup)+'  /  Round '+String(round).padStart(2,'0')+' of 08':'Single race'
  title.textContent=travel?venue.city:venue.country
  $('gpDetail').lastElementChild.textContent=travel?'Next stop  /  '+venue.country:venue.city+'  /  '+map.length+' m'
- $('gpFlag').hidden=!!map.extreme
- if(!map.extreme)$('gpFlag').getContext('2d').drawImage(flagPaint(host).map.image,0,0)
+ $('gpFlag').getContext('2d').drawImage(flagPaint(host).map.image,0,0)
  if(travel)f.atlas=tourRoute(map.biome,host)
- else $('gpCaption').textContent=map.extreme?map.featured[1]+'  /  '+map.pits.length+(map.pits.length===1?' stop':' stops'):map.landmarks.find(m=>m.z===6)?.name??venue.city
+ else $('gpCaption').textContent=map.ridge?map.featured[1]+'  /  '+map.pits.length+(map.pits.length===1?' stop':' stops'):map.landmarks.find(m=>m.z===6)?.name??venue.city
  raceAudio.reset()
  raceAudio.unlock()
  const mix=raceAudio.settings()
@@ -31538,7 +31530,7 @@ function drawRaceFilm(dt,now){
  camera.position.set(-5*(1-k),2.6+18.3*rise,7.8+7.2*k)
  camera.lookAt(-1.5*(1-k),.44*(1-k),2.8*k)
  camera.setViewOffset(w,h,-97*k,0,w,h)
- }else if(map.extreme){
+ }else if(map.ridge){
  const z=map.headline,x=map.at(z).x
  ridgeMachineSync(f.elapsed)
  camera.position.set(x+7-12*t,12+4*t,z-18+11*t)
@@ -31604,7 +31596,7 @@ function showTiebreakIntro(){
 }
 let raceStartSeasonRanks=new Map()
 function beginCountdown(){
- if(map.extreme)ridgeMachineSync(sim.time)
+ if(map.ridge)ridgeMachineSync(sim.time)
  // The garage can change after the lobby has already built this simulation.
  if(seasonMode)sim.configureOrders(marbleIds.filter(root=>cup.teams[root].numberOneId!=null)
  .map(root=>({priority:cup.teams[root].numberOneId,members:membersOf(root)})))
@@ -32060,9 +32052,9 @@ function standings(){
  $('roundChip').textContent=map.tiebreak?'Tiebreaker':seasonMode?(pairSeason()?'Teams ':'Race ')+(cup.races.length+1)+' / 8':'Single race'
  $('time').textContent=desktop?raceClock(sim.time):(map.tiebreak?'TB · ':seasonMode?'R'+(cup.races.length+1)+' · ':'')+sim.time.toFixed(2)+' s'
  const bestStop=currentFastestPit(true)
- const sector=map.extreme&&map.sectors.findLast(([z])=>z<=(target?.b.position.z??0))
- $('stuntSector').hidden=!map.extreme
- if(map.extreme){
+ const sector=map.ridge&&map.sectors.findLast(([z])=>z<=(target?.b.position.z??0))
+ $('stuntSector').hidden=!map.ridge
+ if(map.ridge){
  const badge=$('stuntSector'),ring=target?.ringHit
  let label=sector?.[1]??'Holeshot',tint=''
  if(ring?.side===0&&sim.time-ring.time<1.6){
@@ -32472,7 +32464,7 @@ function frameCamera(dt){
  let ground=map.heightAt(camZ+1.5),slope=(map.heightAt(camZ+6)-map.heightAt(camZ-3))/9
  gradeView+=(Math.abs(slope)-gradeView)*(1-Math.exp(-dt*2.7))
  let flight=racing&&!lift?Math.max(0,Math.min(target.wheelSeat?5.8:target.scoopSeat?3.1:2.4,target.b.position.y-R-map.surfaceHeight(target.b.position.x,target.b.position.z))):0
- const focusHeight=tracking||(map.extreme&&racing)?subject.y-R:ground+raised+flight*.52
+ const focusHeight=tracking||(map.ridge&&racing)?subject.y-R:ground+raised+flight*.52
  camY+=(focusHeight-camY)*smooth
  let distance=pre?Math.max(19.9,21.5/Math.max(.25,aspect-(mobile?0:350/w))):Math.max(22,22/aspect)*(1+speedZoom)
  // Leave room for the riverbanks beside the racing line.
@@ -32509,12 +32501,12 @@ function frameCamera(dt){
  }
  camera.lookAt(camX,camY,aim);camera.updateMatrixWorld()
  // Keep abrupt drops and rebounds inside the space between the two HUD bars.
- if(map.extreme&&racing&&!retirement){
+ if(map.ridge&&racing&&!retirement){
   const {x,y}=focusScreen.copy(balls[target.id].position).project(camera)
   const dx=x-clamp(x,mobile?-.85:-.49,.86),dy=y-clamp(y,-.63,.65)
   if(dx||dy)camera.setViewOffset(w,h,camera.view.offsetX+dx*w/2,shift-dy*h/2,w,h)
  }
- const lightY=map.extreme?camY:0
+ const lightY=map.ridge?camY:0
  sun.target.position.set(camX,lightY,camZ);sun.position.set(camX-12,lightY+27,camZ+10)
  let occupied=[]
  for(let a of rank){
